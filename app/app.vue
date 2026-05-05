@@ -22,7 +22,7 @@
         </div>
       </div>
 
-      <div class="h-full overflow-y-auto px-4">
+      <div class="h-full overflow-y-auto px-4 pb-50 overflow-x-hidden">
         <NuxtPage />
       </div>
     </main>

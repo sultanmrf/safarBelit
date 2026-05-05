@@ -1,0 +1,49 @@
+<template>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="32"
+    height="32"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    :class="[sizeClass, iconColor, classCustom]"
+    class="inline-block align-middle -top-[1px]"
+  >
+  <path xmlns="http://www.w3.org/2000/svg" fill="currentColor" d="M8.125 7.092L12 1.937l3.875 5.155l6.139 2.07l-3.941 5.336l.156 6.056L12 18.733l-6.229 1.82l.156-6.08l-3.915-5.312z"/>
+  </svg>
+
+
+  <span v-if="text" :class="textClass" class="text-white">
+    {{ text }}
+  </span>
+</template>
+
+<script setup lang="ts">
+import { computed } from "vue";
+
+const props = withDefaults(
+  defineProps<{
+    size?: "sm" | "md" | "lg";
+    text?: string;
+    textClass?: string;
+    iconColor?: string;
+    classCustom?: string;
+  }>(),
+  {
+    size: "md",
+    text: "",
+    textClass: "text-white",
+    iconColor: "text-white",
+    classCustom: "",
+  },
+);
+
+const sizeClass = computed(() => {
+  return {
+    sm: "w-5 h-5",
+    md: "w-7 h-7",
+    lg: "w-9 h-9",
+  }[props.size];
+});
+</script>
+
+<style></style>

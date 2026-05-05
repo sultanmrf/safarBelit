@@ -4,7 +4,7 @@
 
 :root {
   --primary-color: #192aea;
-  --primary-color-40: #192aea66; /* 40% opacity in HEX */
+  --primary-color-40: #192aea66;
   --primary-color-100: #192aea;
 
   --secondary-color: #0077db;
@@ -23,34 +23,35 @@
 @layer base {
   h1 {
     @apply font-bold;
-    font-size: 26px;
+    font-size: clamp(24px, calc(24px + 2vw), 26px);
   }
 
   h2 {
     @apply font-semibold;
-    font-size: 22px;
+    font-size: clamp(20px, calc(20px + 2vw), 22px);
   }
 
   h3 {
     @apply font-semibold;
-    font-size: 20px;
+    font-size: clamp(18px, calc(18px + 1.8vw), 20px);
   }
 
   h4 {
     @apply font-medium;
-    font-size: 18px;
+    font-size: clamp(16px, calc(16px + 1.5vw), 18px);
   }
 
   h5 {
     @apply font-medium;
-    font-size: 16px;
+    font-size: clamp(14px, calc(14px + 1.2vw), 16px);
   }
 
   h6 {
     @apply font-medium;
-    font-size: 14px;
+    font-size: clamp(12px, calc(12px + 1vw), 14px);
   }
 }
+
 
 @theme {
   --font-sans: "IRANSansX", sans-serif;
@@ -62,7 +63,7 @@
   --color-secondary: var(--secondary-color);
   --color-mokamel: var(--mokamel-color);
 
-  --color-text: var(--text-color);
+  --color-dark-main: var(--text-color);
   --color-background: var(--background-color);
 
   --color-gray-1: var(--gray-1-color);
@@ -76,6 +77,6 @@ body {
   direction: rtl;
   font-size: 16px;
   font-weight: 500;
-  color: var(--text-color);
+  color: var(--color-dark-main);
   background-color: var(--primary-color);
 }
