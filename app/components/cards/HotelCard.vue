@@ -1,7 +1,7 @@
 <template>
   <ULink :to="link" class="hotel-card block">
     <UCard
-      :ui="{ body: 'p-0' }"
+      :ui="{ body: 'sm:p-0 p-0' }"
       class="w-[260px] overflow-hidden bg-white ring-0 rounded-2xl"
     >
       <NuxtImg
@@ -9,7 +9,7 @@
         :alt="title"
         width="260"
         format="webp"
-        class="hotel-card__image w-full h-[170px] object-cover rounded-2xl"
+        class="hotel-card__image w-full h-[180px] object-cover rounded-2xl"
       />
 
       <div

@@ -19,7 +19,7 @@
               :src="banner.image"
               :alt="banner.alt || 'بنر تبلیغاتی'"
               height="170"
-              class="w-full h-full object-cover rounded-lg"
+              class="w-full h-full object-cover rounded-xl"
             />
             <!-- <div
             v-if="banner.title || banner.description"
