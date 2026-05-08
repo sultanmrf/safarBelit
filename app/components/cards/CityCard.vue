@@ -8,13 +8,13 @@
         :src="src"
         :alt="title"
         format="webp"
-        class="w-[120px] md:w-[180px] md:h-[230px] h-[150px] object-cover rounded-xl"
+        class="w-[120px] h-[150px] md:w-[180px] md:h-[230px] object-cover rounded-xl"
       />
 
       <div class="flex items-center justify-center py-2 px-1">
-        <span class="text-sm font-medium text-gray-900 text-center">
+        <h3 class="text-sm font-semibold text-gray-900 text-center truncate">
           {{ title }}
-        </span>
+        </h3>
       </div>
     </UCard>
   </ULink>

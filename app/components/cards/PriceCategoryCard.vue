@@ -14,9 +14,9 @@
         class="w-full h-[100px] object-cover rounded-xl"
       />
       <div class="flex items-center justify-center flex-1">
-        <span class="text-md font-medium text-gray-10 mt-2">
+        <p class="text-sm text-gray-10 mt-2 truncate">
           {{ title }}
-        </span>
+        </p>
       </div>
     </UCard>
   </ULink>

@@ -1,7 +1,7 @@
 <template>
-  <section class="inline-flex flex-col gap-1 mb-4">
-    <h2 class="section-title my-3">انتخاب براساس قیمت</h2>
-    <div class="section-body inline-flex gap-4">
+  <section class="section-category-price inline-flex flex-col gap-1 mb-4">
+    <h2 class="section-category-price__title my-3">انتخاب براساس قیمت</h2>
+    <div class="section-category-price__body inline-flex gap-4">
       <PriceCategoryCard
         v-for="(city, index) in listCities"
         :key="index"

@@ -80,3 +80,19 @@ body {
   color: var(--color-dark-main);
   background-color: var(--primary-color);
 }
+
+::-webkit-scrollbar{
+  width: 5px;
+  height: 5px;
+}
+
+@layer utilities {
+  .cut-ellipse {
+    mask-image: radial-gradient(ellipse 100px 80px at center top, transparent 60%, black 61%);
+    -webkit-mask-image: radial-gradient(ellipse 100px 80px at center top, transparent 60%, black 61%);
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: center top;
+    -webkit-mask-position: center top;
+  }
+}

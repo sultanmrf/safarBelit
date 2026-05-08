@@ -1,8 +1,8 @@
 <template>
-  <section class="flex-col gap-1 mb-4">
-    <h2 class="section-title my-3">رزرو هتل در محبوب‌ترین شهرها</h2>
+  <section class="section-popular-hotels flex-col gap-1 mb-4">
+    <h2 class="section-popular-hotels__title my-3">رزرو هتل در محبوب‌ترین شهرها</h2>
 
-    <div class="section-body">
+    <div class="section-popular-hotels__body">
       <BaseSlider
         :items="listCities"
         :classSwiperSlide="['!w-auto']"

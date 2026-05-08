@@ -2,14 +2,13 @@
   <ULink :to="link" class="hotel-card block">
     <UCard
       :ui="{ body: 'sm:p-0 p-0' }"
-      class="w-[260px] overflow-hidden bg-white ring-0 rounded-2xl"
+      class="w-[225px] overflow-hidden bg-white ring-0 rounded-2xl"
     >
       <NuxtImg
         :src="src"
         :alt="title"
-        width="260"
         format="webp"
-        class="hotel-card__image w-full h-[180px] object-cover rounded-2xl"
+        class="hotel-card__image w-[225px] h-[140px] object-cover rounded-2xl"
       />
 
       <div
@@ -17,23 +16,23 @@
       >
         <div class="flex w-[50%]">
           <IconsStar
-            size="sm"
+            size="xs"
             icon-color="text-yellow-400"
             v-for="i in stars"
             :key="i"
           />
         </div>
 
-        <span class="w-[50%] text-nowrap">
+        <span class="w-[50%] text-nowrap text-[10px]">
           {{ rate }} / {{ reviews }} (رضایت کاربران)
         </span>
       </div>
 
-      <h3 class="hotel-card__title font-bold text-lg text-gray-800 mb-2">
+      <h3 class="hotel-card__title font-bold text-lg text-gray-800 mb-2 truncate">
         {{ title }}
       </h3>
 
-      <p class="hotel-card__address text-sm text-gray-500 mb-2">
+      <p class="hotel-card__address text-sm text-gray-500 mb-2 truncate">
         {{ address }}
       </p>
 

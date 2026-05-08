@@ -1,28 +1,37 @@
 <template>
-  <section class="flex flex-col gap-1 mb-4">
-    <div class="section-header flex">
-      <div class="section-title flex items-center">
-        <h2>هتل های شکار</h2>
-        <NuxtImg
-          src="images/icons/shekar.webp"
-          class="object-contain w-[20px] h-[20px]"
-        />
+  <section class="section-shikar-tours flex flex-col gap-1 mb-4">
+    <div
+      class="section-shikar-tours__header flex justify-between items-center"
+    >
+      <div class="section-shikar-tours__title flex flex-col">
+        <div class="flex flex-2 items-center">
+          <h2>تور های شکار</h2>
+          <NuxtImg
+            src="images/icons/shekar.webp"
+            class="object-contain w-[20px] h-[20px]"
+          />
+        </div>
+        <p class="text-xs sm:text-sm">قیمت منصفانه نسبت به کیفیت و امکانات</p>
       </div>
-      <p class="text-sm">قیمت منصفانه نسبت به کیفیت و امکانات</p>
 
-      <UButton variant="soft" class="ms-auto"> مشاهده همه </UButton>
+      <UButton
+        to="/tours"
+        label="مشاهده همه"
+        color="neutral"
+        variant="outline"
+      />
     </div>
 
-    <div class="section-body">
-      <BaseSlider
-        :items="listHotels"
+    <div class="section-shikar-tours__body">
+      <SwiperBaseSlider
+        :items="listtours"
         :classSwiperSlide="['!w-auto']"
         :breakpoints="{
           0: { slidesPerView: 'auto', spaceBetween: 12 },
         }"
       >
         <template #default="{ item }">
-          <HotelCard
+          <CardsHotelCard
             :title="item.title"
             :src="item.src"
             :link="item.link"
@@ -34,16 +43,13 @@
             class="my-3"
           />
         </template>
-      </BaseSlider>
+      </SwiperBaseSlider>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import HotelCard from "../cards/HotelCard.vue";
-import BaseSlider from "../swiper/BaseSlider.vue";
-
-let listHotels = [
+let listtours = [
   {
     link: "/search?q=LessThanOneMillion",
     title: "هتل الماس 2 مشهد",
@@ -64,7 +70,7 @@ let listHotels = [
     reviews: 50,
     stars: 3,
   },
-    {
+  {
     link: "/search?q=LessThanOneMillion",
     title: "هتل الماس 2 مشهد",
     src: "/images/hotels/hotel4.webp",
@@ -74,7 +80,7 @@ let listHotels = [
     reviews: 50,
     stars: 3,
   },
-    {
+  {
     link: "/search?q=LessThanOneMillion",
     title: "هتل الماس 2 مشهد",
     src: "/images/hotels/hotel3.webp",
@@ -84,7 +90,7 @@ let listHotels = [
     reviews: 50,
     stars: 3,
   },
-      {
+  {
     link: "/search?q=LessThanOneMillion",
     title: "هتل الماس 2 مشهد",
     src: "/images/hotels/hotel2.webp",
