@@ -9,24 +9,29 @@
         }"
       >
         <template #default="{ item }">
-          <div
-            class="ticket-card flex items-center justify-between p-6 bg-gray-100 w-[300px] h-[80px] max-w-lg mx-auto"
+          <div class="before:content before:border-[1px] before:w-[25px] before:h-[28px] 
+          before:top-[26.1px] before:border-gray-400 before:absolute 
+          before:left-[-0.7rem] before:rounded-full before:z-2 after:content 
+          after:border-[1px] after:border-gray-400 after:w-[25px] after:h-[28px] after:top-[26.1px] after:absolute 
+          after:right-[-0.7rem] after:rounded-full after:z-2"
           >
-            <div class="flex-shrink-0">
-              <component
-                :is="item.icon"
-                size="lg"
-                iconColor="text-primary"
-              />
-            </div>
-
             <div
-              class="border-r-2 border-dashed border-gray-300 h-12 mx-4"
-            ></div>
+              class="ticket-card flex items-center border border-gray-400 justify-between p-6 bg-gray-100 w-[300px] h-[80px] max-w-lg mx-auto"
+            >
+              <div class="flex-shrink-0">
+                <component :is="item.icon" size="lg" iconColor="text-primary" />
+              </div>
 
-            <div class="flex flex-col gap-1">
-              <h3 class="text-md font-bold text-gray-900">{{ item.title }}</h3>
-              <p class="text-gray-600 text-sm">{{ item.description }}</p>
+              <div
+                class="border-r-2 border-dashed border-gray-300 h-12 mx-4"
+              ></div>
+
+              <div class="flex flex-col gap-1">
+                <h3 class="text-lg">
+                  {{ item.title }}
+                </h3>
+                <p class="text-gray-600 text-sm">{{ item.description }}</p>
+              </div>
             </div>
           </div>
         </template>
@@ -36,25 +41,33 @@
 </template>
 
 <script setup lang="ts">
+
+import IconsHotel from '../icons/Hotel.vue'
+
 let listServices = [
   {
     title: "پاسخگویی در لحظه",
     description: "خیلی سریع رزروت رو انجام بده",
-    icon: "IconsHotel",
+    icon: IconsHotel,
   },
-   {
+  {
     title: "پاسخگویی در لحظه",
     description: "خیلی سریع رزروت رو انجام بده",
-    icon: "IconsHotel",
+    icon: IconsHotel,
   },
-   {
+  {
     title: "پاسخگویی در لحظه",
     description: "خیلی سریع رزروت رو انجام بده",
-    icon: "IconsHotel",
+    icon: IconsHotel,
   },
 ];
 </script>
 <style>
+
+.section-services__body .swiper-slide {
+  overflow: hidden;
+}
+
 .ticket-card {
   --r: 14px;
 

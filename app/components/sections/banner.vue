@@ -48,8 +48,11 @@ let banners = [
 </script>
 
 <style scoped>
-/* .base-slider :deep(.swiper-wrapper) {
-  margin-left: 25px;  
-  margin-right: 25px;
-} */
+.base-slider :deep(.swiper-pagination-bullet) {
+  background: #ffffffa9;
+  opacity: 1;
+}
+.base-slider :deep(.swiper-pagination-bullet-active) {
+  background: #fff !important;
+}
 </style>

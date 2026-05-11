@@ -16,8 +16,6 @@
   --gray-1-color: #e0e0e0;
   --gray-2-color: #959ea6;
   --gray-3-color: #f5f5f5;
-
-  --color-mokamel: 255 176 0;
 }
 
 @layer base {
@@ -81,6 +79,9 @@ body {
   background-color: var(--primary-color);
 }
 
+p{
+  @apply text-sm;
+}
 ::-webkit-scrollbar{
   width: 5px;
   height: 5px;
@@ -95,4 +96,7 @@ body {
     mask-position: center top;
     -webkit-mask-position: center top;
   }
+}
+.swiper-pagination{
+  @apply !bottom-3;
 }

@@ -2,12 +2,15 @@
   <div class="relative h-screen w-full bg-primary overflow-hidden">
     <LayoutHeader class="fixed top-0 left-0 w-full z-0" />
 
-     <div
-      class="absolute top-[256px] left-1/2 -translate-x-1/2 z-10
-             w-[85px] h-[85px] bg-transparent rounded-full flex items-center justify-center" 
-             :style="{transform: `translateY(${panelTranslateY}px)`}"
+    <div
+      class="absolute top-70 left-1/2 -translate-x-1/2 z-10 w-[130px] h-[50px] backdrop-blur-sm bg-transparent flex items-center justify-center"
+      :style="{ transform: `translateY(${panelTranslateY}px)` }"
     >
-      <NuxtImg src="/images/icons/smile.webp" class="object-contain" />
+      <NuxtImg
+        src="/images/icons/smile.webp"
+        width="80"
+        class="object-contain"
+      />
     </div>
 
     <main
@@ -22,11 +25,11 @@
       @mousedown="startMouseDrag"
       @touchstart="startTouchDrag"
     >
-
       <div
-        class="h-full overflow-y-auto max-w-7xl mx-auto px-4 pb-50 overflow-x-hidden pt-15"
+        class="h-full overflow-y-auto max-w-7xl mx-auto px-4 pb-[281px] overflow-x-hidden pt-15"
       >
         <NuxtPage />
+        <LayoutFooter />
       </div>
     </main>
   </div>
@@ -34,7 +37,7 @@
 
 <script setup lang="ts">
 const { panelTranslateY, isDragging, startMouseDrag, startTouchDrag } =
-  useDragPanel(282);
+  useDragPanel(167);
 </script>
 
 <style scoped>

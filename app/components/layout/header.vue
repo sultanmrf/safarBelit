@@ -9,7 +9,7 @@
         <div class="header-logo-image">
           <NuxtImg
             src="/images/logo/logo-white.png"
-            alt="Safar Bellet Logo"
+            alt="سفر بلیط"
             width="50"
             height="50"
             format="webp"
