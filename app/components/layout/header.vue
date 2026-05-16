@@ -1,5 +1,5 @@
 <template>
-  <header class="header-root w-full bg-primary text-white py-10 relative z-10">
+  <header class="header-root w-full bg-primary text-white py-10 fixed z-10">
     <!-- container -->
     <div
       class="header-container container mx-auto px-4 flex flex-col items-center"
@@ -30,17 +30,16 @@
         <div class="header-trip-tabs mb-2">
           <div class="grid grid-cols-3 gap-2">
             <UButton
-              to="/hotels"
               variant="solid"
               color="primary"
               class="rounded-lg justify-center"
+              @click="openOptions"
             >
               <IconsHotel
                 size="sm"
                 icon-color="text-white"
                 text="هتل"
-                text-class="text-base
- font-semibold"
+                text-class="text-base font-semibold"
               />
             </UButton>
 
@@ -108,5 +107,9 @@
 </template>
 
 <script setup lang="ts">
-const search = ref("");
+
+const overlay = useOverlayManager();
+const openOptions = () => {
+  overlay.open("searchPanel");
+};
 </script>

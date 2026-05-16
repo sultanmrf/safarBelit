@@ -29,5 +29,7 @@ const listCities = [
   { title: "شیراز", link: "/hotels/shiraz", src: "/images/cities/shiraz.jpg" },
   { title: "شیراز", link: "/hotels/shiraz", src: "/images/cities/shiraz.jpg" },
   { title: "شیراز", link: "/hotels/shiraz", src: "/images/cities/shiraz.jpg" },
+  { title: "شیراز", link: "/hotels/shiraz", src: "/images/cities/shiraz.jpg" },
+  { title: "شیراز", link: "/hotels/shiraz", src: "/images/cities/shiraz.jpg" },
 ];
 </script>

@@ -26,6 +26,9 @@ const listCities = [
   { title: "شمال", link: "/tours/shomal", src: "/images/tours/shomal.jpg" },
   { title: "اصفهان", link: "/tours/isfahan", src: "/images/tours/isfahan.jpg" },
   { title: "اصفهان", link: "/tours/isfahan", src: "/images/tours/isfahan.jpg" },
+  { title: "اصفهان", link: "/tours/isfahan", src: "/images/tours/isfahan.jpg" },
+  { title: "اصفهان", link: "/tours/isfahan", src: "/images/tours/isfahan.jpg" },
+  { title: "اصفهان", link: "/tours/isfahan", src: "/images/tours/isfahan.jpg" },
 ];
 
 </script>

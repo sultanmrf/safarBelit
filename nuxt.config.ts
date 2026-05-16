@@ -7,6 +7,7 @@ export default defineNuxtConfig({
     "swiper/css",
     "swiper/css/pagination",
     "swiper/css/autoplay",
+    "v-calendar/style.css", 
   ],
   compatibilityDate: "2025-07-15",
   vite: {
@@ -14,6 +15,7 @@ export default defineNuxtConfig({
   },
   devtools: { enabled: true },
   ui: {
+    colorMode: false,
     theme: {
       colors: {
         primary: "#192aea",
@@ -24,5 +26,11 @@ export default defineNuxtConfig({
         color: "primary",
       },
     },
+    icons: {
+      dynamic: false,
+    },
+  },
+  typescript: {
+    strict: true,
   },
 });

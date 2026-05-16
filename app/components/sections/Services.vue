@@ -60,6 +60,11 @@ let listServices = [
     description: "خیلی سریع رزروت رو انجام بده",
     icon: IconsHotel,
   },
+  {
+    title: "پاسخگویی در لحظه",
+    description: "خیلی سریع رزروت رو انجام بده",
+    icon: IconsHotel,
+  },
 ];
 </script>
 <style>

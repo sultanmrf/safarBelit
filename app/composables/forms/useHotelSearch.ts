@@ -1,0 +1,47 @@
+import { useForm, useField } from "vee-validate";
+import { hotelSearchSchema } from "@/validation/hotel-search.schema";
+
+export function useHotelSearchForm() {
+  const { handleSubmit } = useForm({
+    validationSchema: hotelSearchSchema,
+    validateOnMount: false,
+    validateOnChange: true,
+  });
+
+  const { value: city, errorMessage: cityError } = useField("city");
+  const { value: checkin, errorMessage: checkinError } = useField("checkin");
+  const { value: checkout, errorMessage: checkoutError } = useField("checkout");
+  const { value: guests, errorMessage: guestsError } = useField<number>(
+    "guests",
+    undefined,
+    {
+      initialValue: 1,
+    },
+  );
+
+  const submit = handleSubmit((values) => {
+    console.log("Hotel search:", values);
+  });
+
+  function increaseGuests() {
+    guests.value++;
+  }
+
+  function decreaseGuests() {
+    if (guests.value > 1) guests.value--;
+  }
+
+  return {
+    city,
+    checkin,
+    checkout,
+    guests,
+    cityError,
+    checkinError,
+    checkoutError,
+    guestsError,
+    submit,
+    increaseGuests,
+    decreaseGuests,
+  };
+}

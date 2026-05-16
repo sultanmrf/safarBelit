@@ -19,7 +19,6 @@
 
   <SectionsDescriptionContent :title="content.title" :description="content.descrition" />
 
-
   <section class="section-help-banner flex flex-col lg:flex-row w-full gap-4">
   <NuxtImg src="/images/banners/banner-home1.webp" class="object-cover w-full md:w-[50%] h-full rounded-xl flex-1"/>
   <NuxtImg src="/images/banners/banner-home2.webp" class="object-cover w-full md:w-[50%] h-full rounded-xl flex-1"/>

@@ -100,5 +100,15 @@ let listtours = [
     reviews: 40,
     stars: 3,
   },
+    {
+    link: "/search?q=LessThanOneMillion",
+    title: "هتل الماس 2 مشهد",
+    src: "/images/hotels/hotel2.webp",
+    address: "خیابان امام رضا 10",
+    price: "1,500,000",
+    rate: 4.8,
+    reviews: 40,
+    stars: 3,
+  },
 ];
 </script>
