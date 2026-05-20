@@ -33,15 +33,19 @@
       </div>
     </main>
 
-    <SearchPanel/>
+    <SearchPanel />
   </UApp>
 </template>
 
 <script setup lang="ts">
-import SearchPanel from './components/search/SearchPanel.vue';
+import SearchPanel from "./components/search/SearchPanel.vue";
+// import { useUiStore } from "~~/stores/ui";
 
+// const storeUi = useUiStore();
 const { panelTranslateY, isDragging, startMouseDrag, startTouchDrag } =
   useDragPanel(167);
+
+// provide("typeSearchOpen", storeUi.typeSearchOpen);
 </script>
 
 <style scoped>

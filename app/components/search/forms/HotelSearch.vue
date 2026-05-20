@@ -25,21 +25,15 @@ const countGuests = computed(() => {
   return guests.value + " نفر ";
 });
 
-const cities = ['تهران', 'مشهد', 'اصفهان', 'شیراز', 'کیش']
-const selectedCity = ref('')
+const people = [
+  { label: "Wade Cooper", value: "wade" },
+  { label: "Arlene Mccoy", value: "arlene" },
+  { label: "Devon Webb", value: "devon" },
+];
 </script>
 
 <template>
   <form class="space-y-5" @submit.prevent="submit">
- 
-    <USelectMenu
-    v-model="selectedCity"
-    :options="cities"
-    searchable
-    placeholder="انتخاب شهر"
-    class="w-full"
-  />
-
     <UiInputsSearchField
       v-model="city"
       placeholder="شهر مقصد یا هتل"
@@ -109,4 +103,110 @@ const selectedCity = ref('')
       جستجوی هتل
     </UButton>
   </form>
+
+  <section class="section-hotels-iran mt-10">
+    <h2 class="section-hotels-iran__title">هتل های ایران</h2>
+
+    <div
+      class="section-hotels-iran__body grid grid-cols-2 gap-4 mt-13 gap-y-13"
+    >
+      <NuxtLink to="/hotels/mashhad">
+        <UCard
+          variant="outline"
+          class="border border-gray-2 relative overflow-visible"
+          :ui="{ header: 'pt-7 pb-3 sm:px-6' }"
+        >
+          <template #title>
+            <NuxtImg
+              src="/images/icons/azadi-tower.webp"
+              :quality="80"
+              class="w-15 h-15 absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white top-[-3px] object-cover z-1"
+            />
+            <h3 class="text-center text-nowrap">هتل های مشهد</h3>
+          </template>
+          <template #footer>
+            <div class="flex justify-between items-center">
+              <span class="text-sm">از 1980 هزار تومان</span>
+              <IconsAngleLeft size="sm" icon-color="text-dark-main" />
+            </div>
+          </template>
+        </UCard>
+      </NuxtLink>
+
+      <NuxtLink to="/hotels/tehran">
+        <UCard
+          variant="outline"
+          class="border border-gray-2 relative overflow-visible"
+          :ui="{ header: 'pt-7 pb-3 sm:px-6' }"
+        >
+          <template #title>
+            <NuxtImg
+              src="/images/icons/azadi-tower.webp"
+              :quality="80"
+              class="w-15 h-15 absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white top-[-3px] object-cover z-1"
+            />
+            <h3 class="text-center text-nowrap">هتل های تهران</h3>
+          </template>
+          <template #footer>
+            <div class="flex justify-between items-center">
+              <span class="text-sm">از 1980 هزار تومان</span>
+              <IconsAngleLeft size="sm" icon-color="text-dark-main" />
+            </div>
+          </template>
+        </UCard>
+      </NuxtLink>
+
+      <NuxtLink to="/hotels/kish">
+        <UCard
+          variant="outline"
+          class="border border-gray-2 relative overflow-visible"
+          :ui="{ header: 'pt-7 pb-3 sm:px-6' }"
+        >
+          <template #title>
+            <NuxtImg
+              src="/images/icons/azadi-tower.webp"
+              :quality="80"
+              class="w-15 h-15 absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white top-[-3px] object-cover z-1"
+            />
+            <h3 class="text-center text-nowrap">هتل های کیش</h3>
+          </template>
+          <template #footer>
+            <div class="flex justify-between items-center">
+              <span class="text-sm">از 1980 هزار تومان</span>
+              <IconsAngleLeft size="sm" icon-color="text-dark-main" />
+            </div>
+          </template>
+        </UCard>
+      </NuxtLink>
+
+      <NuxtLink to="/hotels/shiraz">
+        <UCard
+          variant="outline"
+          class="border border-gray-2 relative overflow-visible"
+          :ui="{ header: 'pt-7 pb-3 sm:px-6' }"
+        >
+          <template #title>
+            <NuxtImg
+              src="/images/icons/azadi-tower.webp"
+              :quality="80"
+              class="w-15 h-15 absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white top-[-3px] object-cover z-1"
+            />
+            <h3 class="text-center text-nowrap">هتل های شیراز</h3>
+          </template>
+          <template #footer>
+            <div class="flex justify-between items-center">
+              <span class="text-sm">از 1980 هزار تومان</span>
+              <IconsAngleLeft size="sm" icon-color="text-dark-main" />
+            </div>
+          </template>
+        </UCard>
+      </NuxtLink>
+    </div>
+  </section>
 </template>
+
+<style>
+.u-popover-container {
+  z-index: 9999 !important;
+}
+</style>

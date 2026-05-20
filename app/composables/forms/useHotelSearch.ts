@@ -2,6 +2,8 @@ import { useForm, useField } from "vee-validate";
 import { hotelSearchSchema } from "@/validation/hotel-search.schema";
 
 export function useHotelSearchForm() {
+  const { post, error } = useApi();
+
   const { handleSubmit } = useForm({
     validationSchema: hotelSearchSchema,
     validateOnMount: false,
@@ -19,8 +21,12 @@ export function useHotelSearchForm() {
     },
   );
 
-  const submit = handleSubmit((values) => {
-    console.log("Hotel search:", values);
+  const submit = handleSubmit(async (values) => {
+    const result = await post("/hotels/search", values);
+
+    if (!result) return;
+
+    console.log("Hotels:", result);
   });
 
   function increaseGuests() {

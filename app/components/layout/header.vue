@@ -33,7 +33,7 @@
               variant="solid"
               color="primary"
               class="rounded-lg justify-center"
-              @click="openOptions"
+              @click="openOptions('hotel')"
             >
               <IconsHotel
                 size="sm"
@@ -44,10 +44,10 @@
             </UButton>
 
             <UButton
-              to="/tours"
               variant="solid"
               color="warning"
               class="rounded-lg justify-center"
+              @click="openOptions('tour')"
             >
               <IconsSuitcase
                 size="sm"
@@ -59,10 +59,10 @@
             </UButton>
 
             <UButton
-              to="/villa"
               variant="solid"
               color="info"
               class="rounded-lg justify-center"
+              @click="openOptions('villa')"
             >
               <IconsSuitcase
                 size="sm"
@@ -107,9 +107,12 @@
 </template>
 
 <script setup lang="ts">
-
 const overlay = useOverlayManager();
-const openOptions = () => {
+// let typeSearchOpen = inject("typeSearchOpen");
+
+const openOptions = (type: string) => {
+  // debugger;
+  // typeSearchOpen = type;
   overlay.open("searchPanel");
 };
 </script>

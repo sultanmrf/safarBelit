@@ -1,10 +1,11 @@
-import { defineStore } from "pinia";
+// import { defineStore } from "pinia";
 
-export const useUiStore = defineStore("ui", {
-  state: () => ({
-    openSearchPanel: null,
-  }),
-  actions: {
+// export const useUiStore = defineStore("uiStore", {
+//   state: () => ({
+//     openSearchPanel: null,
+//     typeSearchOpen: shallowRef(null)
+//   }),
+//   actions: {
    
-  },
-});
+//   },
+// });

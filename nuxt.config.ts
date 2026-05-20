@@ -7,7 +7,6 @@ export default defineNuxtConfig({
     "swiper/css",
     "swiper/css/pagination",
     "swiper/css/autoplay",
-    "v-calendar/style.css", 
   ],
   compatibilityDate: "2025-07-15",
   vite: {
@@ -32,5 +31,10 @@ export default defineNuxtConfig({
   },
   typescript: {
     strict: true,
+  },
+   runtimeConfig: {
+    public: {
+      apiBase: "http://localhost:8000/api",
+    },
   },
 });

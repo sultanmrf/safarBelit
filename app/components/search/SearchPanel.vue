@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import HotelSearch from "./forms/HotelSearch.vue";
+import TourSearch from "./forms/TourSearch.vue";
+import VillaSearch from "./forms/VillaSearch.vue";
 
 const overlay = useOverlayManager();
 
@@ -7,6 +9,8 @@ const isVisible = computed({
   get: () => overlay.isOpen("searchPanel"),
   set: (val) => (val ? overlay.open("searchPanel") : overlay.close()),
 });
+
+let type = ref("villa");
 </script>
 
 <template>
@@ -24,111 +28,25 @@ const isVisible = computed({
               <IconsArrowRight size="md" icon-color="text-dark" />
             </UButton>
 
-            <span class="font-bold text-md">رزرو هتل</span>
+            <span class="font-bold text-md" v-if="type == 'hotel'"
+              >رزرو هتل</span
+            >
+            <span class="font-bold text-md" v-if="type == 'tour'"
+              >رزرو تور</span
+            >
+            <span class="font-bold text-md" v-if="type == 'villa'"
+              >رزرو ویلا و باغ ویلا</span
+            >
+
           </div>
         </template>
 
-        <HotelSearch />
+        <HotelSearch v-if="type == 'hotel'" />
 
-        <section
-          class="section-hotels-iran mt-10"
-        >
-          <h2 class="section-hotels-iran__title">هتل های ایران</h2>
+        <TourSearch v-if="type == 'tour'" />
 
-          <div class="section-hotels-iran__body grid grid-cols-2 gap-4 mt-13 gap-y-13">
-            <NuxtLink to="/hotels/mashhad">
-              <UCard
-                variant="outline"
-                class="border border-gray-2 relative overflow-visible"
-                :ui="{ header: 'pt-7 pb-3 sm:px-6' }"
-              >
-                <template #title>
-                  <NuxtImg
-                    src="/images/icons/azadi-tower.webp"
-                    :quality="80"
-                    class="w-15 h-15 absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white top-[-3px] object-cover z-1"
-                  />
-                  <h3 class="text-center text-nowrap">هتل های مشهد</h3>
-                </template>
-                <template #footer>
-                  <div class="flex justify-between items-center">
-                    <span class="text-sm">از 1980 هزار تومان</span>
-                    <IconsAngleLeft size="sm" icon-color="text-dark-main" />
-                  </div>
-                </template>
-              </UCard>
-            </NuxtLink>
+        <VillaSearch v-if="type == 'villa'" />
 
-            <NuxtLink to="/hotels/tehran">
-              <UCard
-                variant="outline"
-                class="border border-gray-2 relative overflow-visible"
-                :ui="{ header: 'pt-7 pb-3 sm:px-6' }"
-              >
-                <template #title>
-                  <NuxtImg
-                    src="/images/icons/azadi-tower.webp"
-                    :quality="80"
-                    class="w-15 h-15 absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white top-[-3px] object-cover z-1"
-                  />
-                  <h3 class="text-center text-nowrap">هتل های تهران</h3>
-                </template>
-                <template #footer>
-                  <div class="flex justify-between items-center">
-                    <span class="text-sm">از 1980 هزار تومان</span>
-                    <IconsAngleLeft size="sm" icon-color="text-dark-main" />
-                  </div>
-                </template>
-              </UCard>
-            </NuxtLink>
-
-            <NuxtLink to="/hotels/kish">
-              <UCard
-                variant="outline"
-                class="border border-gray-2 relative overflow-visible"
-                :ui="{ header: 'pt-7 pb-3 sm:px-6' }"
-              >
-                <template #title>
-                  <NuxtImg
-                    src="/images/icons/azadi-tower.webp"
-                    :quality="80"
-                    class="w-15 h-15 absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white top-[-3px] object-cover z-1"
-                  />
-                  <h3 class="text-center text-nowrap">هتل های کیش</h3>
-                </template>
-                <template #footer>
-                  <div class="flex justify-between items-center">
-                    <span class="text-sm">از 1980 هزار تومان</span>
-                    <IconsAngleLeft size="sm" icon-color="text-dark-main" />
-                  </div>
-                </template>
-              </UCard>
-            </NuxtLink>
-
-            <NuxtLink to="/hotels/shiraz">
-              <UCard
-                variant="outline"
-                class="border border-gray-2 relative overflow-visible"
-                :ui="{ header: 'pt-7 pb-3 sm:px-6' }"
-              >
-                <template #title>
-                  <NuxtImg
-                    src="/images/icons/azadi-tower.webp"
-                    :quality="80"
-                    class="w-15 h-15 absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white top-[-3px] object-cover z-1"
-                  />
-                  <h3 class="text-center text-nowrap">هتل های شیراز</h3>
-                </template>
-                <template #footer>
-                  <div class="flex justify-between items-center">
-                    <span class="text-sm">از 1980 هزار تومان</span>
-                    <IconsAngleLeft size="sm" icon-color="text-dark-main" />
-                  </div>
-                </template>
-              </UCard>
-            </NuxtLink>
-          </div>
-        </section>
       </UCard>
     </template>
   </USlideover>
