@@ -1,7 +1,7 @@
 <template>
-  <section class="section-shikar-hotels flex flex-col gap-1 mb-4">
+  <section class="section-shikar-hotels flex flex-col gap-1 mb-8">
     <div
-      class="section-shikar-hotels__header flex justify-between items-center"
+      class="section-shikar-hotels__header flex justify-between items-center mb-2"
     >
       <div class="section-shikar-hotels__title flex flex-col">
         <div class="flex flex-2 items-center">
@@ -11,7 +11,9 @@
             class="object-contain w-[20px] h-[20px]"
           />
         </div>
-        <p class="text-xs sm:text-sm">قیمت منصفانه نسبت به کیفیت و امکانات</p>
+        <p class="text-sm sm:text-md mt-1 mt-1">
+          قیمت منصفانه نسبت به کیفیت و امکانات
+        </p>
       </div>
 
       <UButton

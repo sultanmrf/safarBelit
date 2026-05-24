@@ -1,8 +1,7 @@
 <template>
   <div class="base-slider relative overflow-hidden">
-    <div class="absolute bottom-5 left-2 z-2" v-if="props.autoplay">
-      <div
-        class="relative w-10 h-10 flex items-center justify-center"
+    <div class="absolute bottom-5 left-2 z-2" v-if="props.autoplay && timer">
+      <div class="relative w-10 h-10 flex items-center justify-center"
       >
         <div
           class="absolute inset-0 bg-white rounded-full shadow"
@@ -67,6 +66,7 @@ type SliderProps<T> = {
   autoplay?: SwiperOptions["autoplay"];
   breakpoints?: SwiperOptions["breakpoints"];
   classSwiperSlide?: string[];
+  timer: false;
 };
 
 const props = withDefaults(defineProps<SliderProps<any>>(), {
@@ -74,6 +74,7 @@ const props = withDefaults(defineProps<SliderProps<any>>(), {
   spaceBetween: 12,
   autoplay: false,
   loop: false,
+  timer: false
 });
 
 const modules: SwiperOptions["modules"] = [Pagination, Autoplay, Navigation];

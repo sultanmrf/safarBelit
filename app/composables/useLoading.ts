@@ -1,10 +1,8 @@
-import { ref } from 'vue'
+export const useLoading = () => {
+  const isLoading = useState<boolean>("_loading", () => false);
 
-const isLoading = ref(false)
+  const start = () => (isLoading.value = true);
+  const stop = () => (isLoading.value = false);
 
-export function useLoading() {
-  const start = () => { isLoading.value = true }
-  const stop = () => { isLoading.value = false }
-
-  return { isLoading, start, stop }
-}
+  return { isLoading, start, stop };
+};

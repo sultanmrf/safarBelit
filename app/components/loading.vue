@@ -1,5 +1,8 @@
 <template>
-  <div class="container backdrop-blur-md" v-if="isLoading">
+  <div
+    v-if="isLoading"
+    class="fixed inset-0 bg-black/20 backdrop-blur-md flex items-center justify-center z-[9999]"
+  >
     <div class="loader">
       <div class="cube"></div>
       <div class="cube"></div>
@@ -10,21 +13,10 @@
 </template>
 
 <script setup>
-let { isLoading } = useLoading();
+const { isLoading } = useLoading();
 </script>
 
 <style scoped>
-.container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  height: 100dvh;
-  width: 100%;
-  position: absolute;
-  z-index: 100;
-}
-
 .loader {
   display: grid;
   grid-template-columns: repeat(2, 50px);
@@ -52,16 +44,8 @@ let { isLoading } = useLoading();
   }
 }
 
-.cube:nth-child(1) {
-  animation-delay: 0s;
-}
-.cube:nth-child(2) {
-  animation-delay: 0.2s;
-}
-.cube:nth-child(3) {
-  animation-delay: 0.4s;
-}
-.cube:nth-child(4) {
-  animation-delay: 0.6s;
-}
+.cube:nth-child(1) { animation-delay: 0s; }
+.cube:nth-child(2) { animation-delay: 0.2s; }
+.cube:nth-child(3) { animation-delay: 0.4s; }
+.cube:nth-child(4) { animation-delay: 0.6s; }
 </style>

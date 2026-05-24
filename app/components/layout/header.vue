@@ -108,11 +108,11 @@
 
 <script setup lang="ts">
 const overlay = useOverlayManager();
-// let typeSearchOpen = inject("typeSearchOpen");
+import { useUiStore } from "~~/stores/ui";
+const storeUi = useUiStore();
 
 const openOptions = (type: string) => {
-  // debugger;
-  // typeSearchOpen = type;
+  storeUi.typeSearchOpen = type;
   overlay.open("searchPanel");
 };
 </script>

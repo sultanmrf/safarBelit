@@ -17,7 +17,7 @@ export default defineAppConfig({
           color: "primary",
           variant: "solid",
           class:
-            "text-white bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+            "text-white bg-primary hover:bg-primary/90 active:bg-primary/90 disabled:bg-primary aria-disabled:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
         },
         {
           color: "primary",

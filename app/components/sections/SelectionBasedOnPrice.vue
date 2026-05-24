@@ -1,5 +1,5 @@
 <template>
-  <section class="section-category-price inline-flex flex-col gap-1 mb-4">
+  <section class="section-category-price inline-flex flex-col gap-1 mb-6">
     <h2 class="section-category-price__title my-3">انتخاب براساس قیمت</h2>
     <div class="section-category-price__body inline-flex gap-4">
       <PriceCategoryCard

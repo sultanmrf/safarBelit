@@ -23,6 +23,8 @@ const model = computed({
   set: (v) => emit("update:modelValue", v),
 });
 
+let errorClass = "border border-red-600 placeholder:text-red-600 placeholder:text-[10px]";
+
 </script>
 
 <template>
@@ -58,14 +60,13 @@ const model = computed({
       <input
         v-else
         v-model="model"
-        :placeholder="placeholder"
+        :placeholder="error ?? placeholder"
         :disabled="disabled"
         :class="[
           'h-14 w-full rounded-xl px-3',
-          'border border-neutral-400',
-          'bg-[#F9FAFC] placeholder:text-[#BAC3CA]',
+          'bg-[#F9FAFC]',
           'focus:outline-none',
-          inputClass,
+          inputClass, error ? errorClass : 'border border-neutral-400 placeholder:text-[#BAC3CA]'
         ]"
       />
 
@@ -77,8 +78,8 @@ const model = computed({
       </div>
     </div>
 
-    <p v-if="error" class="text-red-500 text-xs mt-1">
+    <!-- <p v-if="error" class="text-red-500 text-xs mt-1">
       {{ error }}
-    </p>
+    </p> -->
   </div>
 </template>

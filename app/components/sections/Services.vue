@@ -1,5 +1,5 @@
 <template>
-  <section class="section-services flex flex-col gap-1 mb-4">
+  <section class="section-services flex flex-col gap-1 mb-10">
     <div class="section-services__body">
       <SwiperBaseSlider
         :items="listServices"
@@ -16,7 +16,7 @@
           after:right-[-0.7rem] after:rounded-full after:z-2"
           >
             <div
-              class="ticket-card flex items-center border border-gray-400 justify-between p-6 bg-gray-100 w-[300px] h-[80px] max-w-lg mx-auto"
+              class="ticket-card rounded-lg flex items-center border border-gray-400 justify-between p-6 bg-gray-100 w-[300px] h-[80px] max-w-lg mx-auto"
             >
               <div class="flex-shrink-0">
                 <component :is="item.icon" size="lg" iconColor="text-primary" />
@@ -88,6 +88,5 @@ let listServices = [
     radial-gradient(var(--r) at 100% 50%, #0000 98%, #000) right / 51% 100%
       no-repeat;
 
-  border-radius: 16px;
 }
 </style>

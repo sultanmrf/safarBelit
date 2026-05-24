@@ -49,7 +49,7 @@ const swapCities = () => {
 
 <template>
   <form class="space-y-5" @submit.prevent="submit">
-    <div class="flex flex-col items-center relative gap-3">
+    <div class="flex flex-col items-center relative gap-4">
       <UiInputsSearchField
         v-model="cityOrigin"
         placeholder="شهر مبدا"
@@ -65,7 +65,7 @@ const swapCities = () => {
         variant="ghost"
         color="neutral"
         @click="swapCities"
-        class="p-1 absolute left-[30px] top-[40px] z-1 bg-white border border-gray-2 rounded-full hover:bg-white"
+        class="p-1 absolute left-[30px] top-[45px] z-1 bg-white border border-gray-2 rounded-full hover:bg-white"
         :class="isRotating ? 'animate-rotate' : ''"
       >
         <IconsSorting

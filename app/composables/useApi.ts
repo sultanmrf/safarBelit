@@ -3,56 +3,45 @@ import { useLoading } from "~/composables/useLoading";
 export function useApi() {
   const config = useRuntimeConfig();
   const { start, stop } = useLoading();
-
   const error = ref<any>(null);
 
-  const request = async <T>(
-    url: string,
-    options: any = {},
-  ): Promise<T | null> => {
+  const request = async <T>(url: string, options: any = {}): Promise<T | null> => {
     try {
-      start();
       error.value = null;
+      start();
 
       const response = await $fetch<T>(url, {
         baseURL: config.public.apiBase,
-
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",
           ...options.headers,
         },
-
         ...options,
       });
 
       return response;
+
     } catch (err: any) {
-      error.value = err?.data || err;
-      stop();
+      error.value = err?.data || err?.message || err;
       return null;
+
     } finally {
       stop();
     }
   };
 
   const get = <T>(url: string, options = {}) =>
-    request<T>(url, { ...options, method: "GET" });
+    request<T>(url, { method: "GET", ...options });
 
   const post = <T>(url: string, body?: any, options = {}) =>
-    request<T>(url, { ...options, method: "POST", body });
+    request<T>(url, { method: "POST", body, ...options });
 
   const put = <T>(url: string, body?: any, options = {}) =>
-    request<T>(url, { ...options, method: "PUT", body });
+    request<T>(url, { method: "PUT", body, ...options });
 
   const del = <T>(url: string, options = {}) =>
-    request<T>(url, { ...options, method: "DELETE" });
+    request<T>(url, { method: "DELETE", ...options });
 
-  return {
-    error,
-    get,
-    post,
-    put,
-    del,
-  };
+  return { error, get, post, put, del };
 }

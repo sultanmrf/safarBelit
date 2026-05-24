@@ -1,19 +1,25 @@
 <template>
-<SwiperBaseSlider
+  <SwiperBaseSlider
     :items="banners"
     :pagination="{ clickable: true }"
+    :autoplay="{
+      delay: 2500,
+      disableOnInteraction: false,
+    }"
+    :timer="false"
     :breakpoints="{
       0: { slidesPerView: 1, spaceBetween: 12 },
-      768: { slidesPerView: 2, spaceBetween: 12 },
+      768: { slidesPerView: 1, spaceBetween: 12 },
     }"
+    class="mb-8"
   >
     <template #default="{ item }">
-        <NuxtImg
-          :src="item.image"
-          :alt="item.alt || 'بنر تبلیغاتی'"
-          height="170"
-          class="w-full h-full object-cover rounded-xl"
-        />
+      <NuxtImg
+        :src="item.image"
+        :alt="item.alt || 'بنر تبلیغاتی'"
+        height="170"
+        class="w-full h-full object-cover rounded-3xl"
+      />
     </template>
   </SwiperBaseSlider>
 </template>

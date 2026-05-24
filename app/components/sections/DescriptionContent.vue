@@ -1,5 +1,5 @@
 <template>
-  <section class="section-description-content flex flex-col gap-1 mb-4">
+  <section class="section-description-content flex flex-col gap-1 mb-8">
     <div
       class="overflow-hidden transition-all duration-1000 ease-in-out"
       :class="showMoreContent ? 'max-h-[1000px]' : 'max-h-30'"

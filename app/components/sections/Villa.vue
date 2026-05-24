@@ -1,8 +1,6 @@
 <template>
-  <section class="section-shikar-villa flex flex-col gap-1 mb-4">
-    <div
-      class="section-shikar-villa__header flex justify-between items-center"
-    >
+  <section class="section-shikar-villa flex flex-col gap-1 mb-10">
+    <div class="section-shikar-villa__header flex justify-between items-center">
       <div class="section-shikar-villa__title flex flex-col">
         <div class="flex flex-2 items-center">
           <h2>ویلا های اطراف مشهد</h2>
@@ -11,7 +9,9 @@
             class="object-contain w-[20px] h-[20px]"
           />
         </div>
-        <p class="text-xs sm:text-sm">یه ویلا استخردار بگیر و آخر هفته رو خوش بگذرون</p>
+        <p class="text-sm sm:text-md mt-1">
+          یه ویلا استخردار بگیر و آخر هفته رو خوش بگذرون
+        </p>
       </div>
 
       <UButton
@@ -51,7 +51,6 @@
 </template>
 
 <script setup lang="ts">
-
 let listvilla = [
   {
     link: "/villa",
@@ -65,7 +64,7 @@ let listvilla = [
     reviews: 92,
     stars: 1,
   },
-    {
+  {
     link: "/villa",
     title: "ویلا سه خوابه استخر دار",
     src: "/images/hotels/hotel1.webp",
@@ -77,7 +76,7 @@ let listvilla = [
     reviews: 92,
     stars: 1,
   },
-    {
+  {
     link: "/villa",
     title: "ویلا دو خوابه استخر دار",
     src: "/images/hotels/hotel1.webp",
@@ -89,7 +88,7 @@ let listvilla = [
     reviews: 20,
     stars: 1,
   },
-    {
+  {
     link: "/villa",
     title: "ویلا دو خوابه استخر دار",
     src: "/images/hotels/hotel1.webp",
@@ -101,7 +100,7 @@ let listvilla = [
     reviews: 50,
     stars: 1,
   },
-    {
+  {
     link: "/villa",
     title: "ویلا دو خوابه استخر دار",
     src: "/images/hotels/hotel1.webp",
@@ -113,7 +112,7 @@ let listvilla = [
     reviews: 50,
     stars: 1,
   },
-    {
+  {
     link: "/villa",
     title: "ویلا دو خوابه استخر دار",
     src: "/images/hotels/hotel1.webp",

@@ -177,10 +177,10 @@ const footerCols = [
 ];
 
 const socialLinks = [
-  { label: "Instagram", href: "#", src: "/images/icons/instagram.webp" },
-  { label: "LinkedIn", href: "#", src: "/images/icons/linkedin.webp" },
-  { label: "Aparat", href: "#", src: "/images/icons/aparat.webp" },
   { label: "Youtube", href: "#", src: "/images/icons/youtube.webp" },
+  { label: "Aparat", href: "#", src: "/images/icons/aparat.webp" },
+  { label: "LinkedIn", href: "#", src: "/images/icons/linkedin.webp" },
+  { label: "Instagram", href: "#", src: "/images/icons/instagram.webp" },
 ];
 
 const trustBadges = [

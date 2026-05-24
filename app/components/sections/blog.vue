@@ -1,15 +1,15 @@
 <template>
-  <section class="section-blog flex flex-col gap-1 mb-4">
+  <section class="section-blog flex flex-col gap-1 mb-8">
     <div class="section-blog__body">
       <SwiperBaseSlider
         :items="listvilla"
         :loop="true"
-        :pagination="{ clickable: true }"
+        :timer="true"
         :autoplay="{
-          delay: 4000,
+          delay: 3000,
           disableOnInteraction: false,
-          pauseOnMouseEnter: true,
         }"
+        :pagination="{ clickable: true }"
         :breakpoints="{
           0: { slidesPerView: 1, spaceBetween: 12 },
           768: { slidesPerView: 2, spaceBetween: 12 },
@@ -81,7 +81,6 @@ let listvilla = [
   },
 ];
 </script>
-
 
 <style scoped>
 @media (min-width: 768px) {
