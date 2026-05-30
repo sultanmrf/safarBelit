@@ -1,19 +1,28 @@
 <template>
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="32"
-    height="32"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    :class="[sizeClass, iconColor, classCustom]"
-    class="inline-block align-middle -top-[1px]"
-  >
-<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m7 10l5 5m0 0l5-5"/>
-  </svg>
+  <div class="icon">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="32"
+      height="32"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      :class="[sizeClass, iconColor, classCustom]"
+      class="inline-block align-middle -top-[1px]"
+    >
+      <path
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.5"
+        d="m7 10l5 5m0 0l5-5"
+      />
+    </svg>
 
-  <span v-if="text" :class="textClass" class="text-white">
-    {{ text }}
-  </span>
+    <span v-if="text" :class="textClass" class="text-white">
+      {{ text }}
+    </span>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -31,7 +40,7 @@ const props = withDefaults(
     size: "md",
     text: "",
     textClass: "text-white",
-    iconColor: "text-white",
+    iconColor: "text-dark-main",
     classCustom: "",
   },
 );

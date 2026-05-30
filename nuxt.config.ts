@@ -7,12 +7,13 @@ export default defineNuxtConfig({
     "swiper/css",
     "swiper/css/pagination",
     "swiper/css/autoplay",
+    'vue3-persian-datetime-picker/dist/style.css'
   ],
   compatibilityDate: "2025-07-15",
   vite: {
     plugins: [tailwindcss()],
   },
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   ui: {
     colorMode: false,
     theme: {

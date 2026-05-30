@@ -1,119 +1,115 @@
-<!-- components/filter/content/StarRating.vue -->
 <template>
-  <div class="star-filter flex flex-col h-full">
-    <!-- هدر -->
-    <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200">
-      <button class="p-1" @click="$emit('close')">
-        <UIcon name="i-heroicons-x-mark" class="w-5 h-5 text-gray-500" />
-      </button>
-      <h2 class="text-base font-semibold text-gray-900">
-        ستاره هتل
-      </h2>
-      <!-- spacer برای تراز وسط عنوان -->
-      <span class="w-5" />
-    </div>
-
-    <!-- بدنه -->
-    <div class="flex-1 px-4 py-4 space-y-3">
-      <div class="grid grid-cols-2 gap-3">
-        <button
-          v-for="option in topOptions"
-          :key="option.value"
-          type="button"
-          class="flex flex-col items-start justify-center rounded-lg border px-4 py-3 transition-colors"
-          :class="isSelected(option.value) ? 'border-blue-500 bg-blue-50' : 'border-gray-200 bg-white'"
-          @click="toggle(option.value)"
-        >
-          <span class="text-sm font-medium text-gray-900">
-            {{ option.label }}
-          </span>
-          <span class="mt-1 text-xs text-gray-500">
-            هتل
-          </span>
-        </button>
+  <div class="flex flex-col h-full bg-white">
+    <div class="flex-1">
+      <!-- بخش بصری جایگزین نمودار (Histogram Placeholder) -->
+      <div class="flex items-end justify-between h-20 gap-1 px-2 mb-2">
+        <div
+          v-for="i in 25"
+          :key="i"
+          class="flex-1 bg-blue-100 rounded-t-sm transition-all duration-500"
+          :style="{ height: `${Math.random() * 80 + 20}%` }"
+        ></div>
       </div>
 
-      <button
-        type="button"
-        class="flex flex-col items-start justify-center rounded-lg border px-4 py-3 transition-colors w-full"
-        :class="isSelected(bottomOption.value) ? 'border-blue-500 bg-blue-50' : 'border-gray-200 bg-white'"
-        @click="toggle(bottomOption.value)"
-      >
-        <span class="text-sm font-medium text-gray-900">
-          {{ bottomOption.label }}
-        </span>
-        <span class="mt-1 text-xs text-gray-500">
-          هتل
-        </span>
-      </button>
+      <!-- Range Slider اصلی -->
+      <div class="relative px-2">
+        <USlider
+          v-model="range"
+          :min="minLimit"
+          :max="maxLimit"
+          :step="100000"
+          size="lg"
+          class="price-slider"
+        />
+      </div>
+
+      <!-- نمایش مقادیر انتخاب شده -->
+      <div class="flex justify-between mt-6">
+        <div
+          class="flex flex-col items-center flex-1 p-3 bg-gray-50 rounded-2xl border border-gray-100"
+        >
+          <span class="text-[10px] text-gray-500 mb-1">تا قیمت</span>
+          <div class="flex items-center gap-1">
+            <span class="font-bold text-gray-900">{{
+              formatPrice(range[1])
+            }}</span>
+            <span class="text-[10px] text-gray-400">تومان</span>
+          </div>
+        </div>
+
+        <div class="flex items-center px-4 text-gray-300">
+          <UIcon name="i-heroicons-minus" />
+        </div>
+
+        <div
+          class="flex flex-col items-center flex-1 p-3 bg-gray-50 rounded-2xl border border-gray-100"
+        >
+          <span class="text-[10px] text-gray-500 mb-1">از قیمت</span>
+          <div class="flex items-center gap-1">
+            <span class="font-bold text-gray-900">{{
+              formatPrice(range[0])
+            }}</span>
+            <span class="text-[10px] text-gray-400">تومان</span>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- فوتر -->
-    <div class="flex gap-3 px-4 py-3 border-t border-gray-200">
+    <div class="flex items-center gap-3" v-if="prop.filterType !== 'filters'">
       <UButton
-        color="neutral"
         variant="outline"
-        class="flex-1 border-gray-300 text-red-500"
-        @click="clear"
+        color="error"
+        class="px-6 py-2.5 mt-4 h-13 rounded-xl border-red-200 text-red-500 font-medium"
+        @click="resetRange"
       >
         حذف فیلتر
       </UButton>
-      <UButton
-        color="primary"
-        class="flex-1"
-        @click="apply"
-      >
-        مشاهده نتیجه
-      </UButton>
+
+      <BtnPrimary class="flex-1" @click="$emit('apply', range)">
+        مشاهده ۱۲۳ نتیجه
+      </BtnPrimary>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
-  modelValue?: number[]; // مثلا [3,4,5]
-}>();
+import BtnPrimary from "~/components/ui/BtnPrimary.vue";
+
+const minLimit = 30000;
+const maxLimit = 5000000;
+
+// استفاده از defineModel برای ارتباط دوطرفه با والد (آرایه‌ای شامل حداقل و حداکثر)
+const range = defineModel<[number, number]>({
+  default: [440000, 5000000],
+});
+
+const prop = defineProps<{ filterType?: "filters" | "stars" | "sort" | "price" | "search"}>();
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', value: number[]): void;
-  (e: 'apply', value: number[]): void;
-  (e: 'clear'): void;
-  (e: 'close'): void;
+  apply: [value: [number, number]];
 }>();
 
-const selected = ref<number[]>(props.modelValue ?? []);
-
-const topOptions = [
-  { label: '۴ ستاره', value: 4 },
-  { label: '۵ ستاره', value: 5 }
-];
-
-const bottomOption = { label: '۳ ستاره و کمتر', value: 3 };
-
-const isSelected = (value: number) => selected.value.includes(value);
-
-const toggle = (value: number) => {
-  if (isSelected(value)) {
-    selected.value = selected.value.filter(v => v !== value);
-  } else {
-    selected.value = [...selected.value, value];
-  }
-  emit('update:modelValue', selected.value);
+const formatPrice = (value: number) => {
+  return value.toLocaleString("fa-IR");
 };
 
-const clear = () => {
-  selected.value = [];
-  emit('update:modelValue', []);
-  emit('clear');
-};
-
-const apply = () => {
-  emit('apply', selected.value);
+const resetRange = () => {
+  range.value = [minLimit, maxLimit];
 };
 </script>
 
 <style scoped>
-/* .flex flex-col items-start justify-center rounded-lg border px-4 py-3 transition-colors {
-  @apply ;
-} */
+.dir-rtl {
+  direction: rtl;
+}
+
+/* سفارشی‌سازی اسلایدر برای شباهت بیشتر به طرح */
+:deep(.price-slider) {
+  --ui-primary: #3b82f6; /* رنگ آبی برند شما */
+}
+
+/* افکت روی میله‌های دمو وقتی اسلایدر تغییر می‌کند (اختیاری) */
+.bg-blue-100 {
+  opacity: 0.6;
+}
 </style>

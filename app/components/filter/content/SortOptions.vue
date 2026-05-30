@@ -1,99 +1,60 @@
-<!-- components/filter/content/SortOptions.vue -->
 <template>
-  <div class="sort-filter flex flex-col h-full">
-    <!-- هدر -->
-    <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200">
-      <button class="p-1" @click="$emit('close')">
-        <UIcon name="i-heroicons-x-mark" class="w-5 h-5 text-gray-500" />
-      </button>
-      <h2 class="text-base font-semibold text-gray-900">
-        مرتب‌سازی
-      </h2>
-      <span class="w-5" />
-    </div>
-
-    <!-- بدنه -->
-    <div class="flex-1 divide-y divide-gray-200">
-      <button
-        v-for="option in options"
-        :key="option.value"
-        type="button"
-        class="flex items-center justify-between w-full px-4 py-3 text-right"
-        @click="select(option.value)"
-      >
-        <div class="flex items-center gap-3">
-          <!-- رادیو سفارشی -->
-          <span
-            class="flex items-center justify-center w-5 h-5 rounded-full border"
-            :class="isSelected(option.value) ? 'border-blue-500' : 'border-gray-300'"
+  <div class="flex flex-col h-full bg-white dir-rtl" dir="rtl">
+    <div class="flex-1">
+      <ul class="divide-y divide-gray-100">
+        <li 
+          v-for="option in sortOptions" 
+          :key="option.value"
+          @click="selectOption(option.value)"
+          class="flex items-center justify-between p-3 cursor-pointer active:bg-gray-50 transition-colors"
+        >
+          <!-- متن گزینه (سمت راست) -->
+          <span 
+            class="text-sm font-medium transition-colors"
+            :class="modelValue === option.value ? 'text-blue-600' : 'text-gray-700'"
           >
-            <span
-              v-if="isSelected(option.value)"
-              class="w-3 h-3 rounded-full bg-blue-500"
-            />
-          </span>
-          <span class="text-sm text-gray-900">
             {{ option.label }}
           </span>
-        </div>
-      </button>
-    </div>
 
-    <!-- فوتر -->
-    <div class="flex gap-3 px-4 py-3 border-t border-gray-200">
-      <UButton
-        color="neutral"
-        variant="outline"
-        class="flex-1 border-gray-300 text-red-500"
-        @click="clear"
-      >
-        حذف فیلتر
-      </UButton>
-      <UButton
-        color="primary"
-        class="flex-1"
-        @click="apply"
-      >
-        مشاهده نتیجه
-      </UButton>
+          <!-- Radio Indicator (سمت چپ طبق تصویر) -->
+          <div 
+            class="w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all"
+            :class="modelValue === option.value ? 'border-blue-500' : 'border-gray-300'"
+          >
+            <div 
+              v-if="modelValue === option.value"
+              class="w-3.5 h-3.5 bg-blue-500 rounded-full"
+            />
+          </div>
+        </li>
+      </ul>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
-  modelValue?: string;
-}>();
+interface SortOption {
+  label: string;
+  value: string;
+}
 
-const emit = defineEmits<{
-  (e: 'update:modelValue', value: string | undefined): void;
-  (e: 'apply', value: string | undefined): void;
-  (e: 'clear'): void;
-  (e: 'close'): void;
-}>();
+// استفاده از قابلیت فوق‌العاده defineModel در Nuxt 4 برای دوطرفه کردن ساده‌تر داده‌ها
+const modelValue = defineModel<string>({ default: 'default' });
 
-const selected = ref<string | undefined>(props.modelValue ?? 'default');
-
-const options = [
-  { label: 'پیش‌فرض', value: 'default' },
+const sortOptions: SortOption[] = [
+  { label: 'پیش فرض', value: 'default' },
   { label: 'کمترین قیمت', value: 'price_asc' },
   { label: 'بیشترین قیمت', value: 'price_desc' }
 ];
 
-const isSelected = (value: string) => selected.value === value;
-
-const select = (value: string) => {
-  selected.value = value;
-  emit('update:modelValue', selected.value);
-};
-
-const clear = () => {
-  selected.value = undefined;
-  emit('update:modelValue', undefined);
-  emit('clear');
-};
-
-const apply = () => {
-  emit('apply', selected.value);
+// متد انتخاب گزینه
+const selectOption = (value: string) => {
+  modelValue.value = value; // مستقیماً مقدار را آپدیت می‌کند و به والد می‌فرستد
 };
 </script>
+
+<style scoped>
+.dir-rtl {
+  direction: rtl;
+}
+</style>

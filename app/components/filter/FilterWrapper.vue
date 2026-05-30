@@ -1,78 +1,107 @@
-<!-- components/filter/FilterWrapper.vue -->
-<template>
-  <div class="flex gap-2 overflow-x-auto p-2" dir="rtl">
-    <!-- دکمه‌ها -->
-    <FilterButton label="فیلترها" icon="i-heroicons-adjustments-horizontal" @click="openModal('filters')" />
-    <FilterButton label="مرتب‌سازی" icon="i-heroicons-arrows-up-down" has-dropdown @click="openModal('sort')" />
-    <FilterButton label="ستاره هتل" icon="i-heroicons-star" has-dropdown @click="openModal('stars')" />
-    <FilterButton label="بازه قیمتی" icon="i-heroicons-banknotes" has-dropdown @click="openModal('price')" />
-
-    <!-- ساید-اوور -->
-    <!-- در موبایل side="bottom" بهترین تجربه کاربری را دارد -->
-    <USlideover v-model="isModalOpen" side="bottom" class="h-[90vh]">
-      <template #body>
-        <component
-          :is="currentComponent"
-          v-bind="componentProps"
-          @close="isModalOpen = false"
-          @apply="handleApply"
-          @clear="handleClear"
-        />
-      </template>
-    </USlideover>
-  </div>
-</template>
-
 <script setup lang="ts">
-import { shallowRef } from 'vue';
-import FilterButton from './FilterButton.vue';
-import StarRating from './content/StarRating.vue';
-import SortOptions from './content/SortOptions.vue';
-import PriceRange from './content/PriceRange.vue';
-
-// وضعیت فیلترها (این‌ها را می‌توانی به یک Composable جداگانه منتقل کنی)
-const filters = reactive({
-  stars: [] as number[],
-  sort: 'default',
-  price: { min: undefined, max: undefined }
-});
+import { ref, computed, provide } from "vue";
+const overlay = useOverlayManager();
 
 const isModalOpen = ref(false);
-const currentComponent = shallowRef(null);
-const componentProps = ref({});
+const activeFilterType = ref<
+  "stars" | "sort" | "price" | "filters" | "search" | null
+>(null);
 
-const openModal = (type: string) => {
-  switch (type) {
-    case 'stars':
-      currentComponent.value = StarRating;
-      componentProps.value = { modelValue: filters.stars };
-      break;
-    case 'sort':
-      currentComponent.value = SortOptions;
-      componentProps.value = { modelValue: filters.sort };
-      break;
-    case 'price':
-      currentComponent.value = PriceRange;
-      componentProps.value = { modelValue: filters.price };
-      break;
-    default:
-      currentComponent.value = null;
-  }
+const { filters, applyFilters } = useFilters();
+
+const priceRange = computed<[number, number]>({
+  get: () => [filters.price_min ?? 0, filters.price_max ?? 5000000],
+  set: ([min, max]) => {
+    filters.price_min = min;
+    filters.price_max = max;
+  },
+});
+
+const openModal = (type: "filters" | "stars" | "sort" | "price" | "search") => {
+  activeFilterType.value = type;
+  overlay.open("FilterPanel");
   isModalOpen.value = true;
 };
 
-// هندل کردن اکشن‌ها
-const handleApply = (value: any) => {
-  console.log('فیلتر اعمال شد:', value);
-  isModalOpen.value = false;
-  // در اینجا می‌توانی منطق API Call یا Store را اضافه کنی
-};
+const isVisible = computed({
+  get: () => overlay.isOpen("FilterPanel"),
+  set: (val) => (val ? overlay.open("FilterPanel") : overlay.close()),
+});
 
-const handleClear = () => {
-  console.log('فیلتر پاک شد');
-  // بازگرداندن به مقادیر پیش‌فرض
-  filters.stars = [];
-  filters.sort = 'default';
-  filters.price = { min: undefined, max: undefined };
+const onApply = async () => {
+  await applyFilters(); 
+  isVisible.value = false;
 };
 </script>
+
+<template>
+  <div class="flex gap-2 overflow-x-auto my-4 scrollbar-hide">
+    <FilterButton label="فیلترها" icon="filter" @click="openModal('filters')" />
+    <FilterButton label="مرتب سازی" icon="sort" @click="openModal('sort')" />
+    <FilterButton label="بازه قیمتی" :has-dropdown="true" @click="openModal('price')" />
+    <FilterButton label="تعداد ستاره" :has-dropdown="true" @click="openModal('stars')" />
+    <FilterButton label="جستجوی نام هتل" :has-dropdown="true" @click="openModal('search')" />
+  </div>
+
+  <USlideover
+    v-model:open="isVisible"
+    :ui="{ content: '!max-w-none w-full' }"
+    :side="activeFilterType == 'filters' ? 'right' : 'bottom'"
+  >
+    <template #content>
+      <UCard class="flex flex-col flex-1 overflow-y-auto">
+        <template #header>
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-md" v-if="activeFilterType == 'filters'">فیلتر ها</span>
+            <span class="font-bold text-md" v-if="activeFilterType == 'sort'">مرتب سازی</span>
+            <span class="font-bold text-md" v-if="activeFilterType == 'price'">بازه قیمتی</span>
+            <span class="font-bold text-md" v-if="activeFilterType == 'stars'">تعداد ستاره</span>
+            <span class="font-bold text-md" v-if="activeFilterType == 'search'">جستجوی نام هتل</span>
+
+            <UButton
+              variant="ghost"
+              color="neutral"
+              @click="isVisible = false"
+              class="!ps-0"
+            >
+              <IconsXmark size="sm" icon-color="text-gray-2" />
+            </UButton>
+          </div>
+        </template>
+
+        <FilterContentPriceRange
+          v-if="activeFilterType == 'price'"
+          :filter-type="activeFilterType"
+          v-model="priceRange"
+        />
+
+        <FilterContentSortOptions
+          v-if="activeFilterType == 'sort'"
+          :filter-type="activeFilterType"
+          v-model="filters.sort"
+          @close="isVisible = false"
+        />
+
+        <FilterContentStarRating
+          v-if="activeFilterType == 'stars'"
+          :filter-type="activeFilterType"
+          v-model="filters.starRating"
+        />
+
+        <FilterContentSearch
+          v-if="activeFilterType == 'search'"
+          :filter-type="activeFilterType"
+          v-model="filters.search"
+        />
+
+        <Filter
+          v-if="activeFilterType == 'filters'"
+          v-model:search="filters.search"
+          v-model:stars="filters.starRating"
+          v-model:priceRange="priceRange"
+          @apply="onApply"
+        />
+      </UCard>
+    </template>
+  </USlideover>
+</template>

@@ -30,10 +30,15 @@ const people = [
   { label: "Arlene Mccoy", value: "arlene" },
   { label: "Devon Webb", value: "devon" },
 ];
+
+const checkIn = ref("");
 </script>
 
 <template>
   <form class="space-y-5" @submit.prevent="submit">
+    <ClientOnly>
+      <PersianDatePicker v-model="checkIn" format="jYYYY/jMM/jDD" />
+    </ClientOnly>
     <UiInputsSearchField
       v-model="city"
       placeholder="شهر مقصد یا هتل"

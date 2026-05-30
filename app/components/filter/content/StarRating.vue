@@ -1,135 +1,108 @@
-<!-- components/filter/content/PriceRange.vue -->
 <template>
-  <div class="price-filter flex flex-col h-full">
-    <!-- هدر -->
-    <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200">
-      <button class="p-1" @click="$emit('close')">
-        <UIcon name="i-heroicons-x-mark" class="w-5 h-5 text-gray-500" />
-      </button>
-      <h2 class="text-base font-semibold text-gray-900">
-        بازه قیمتی
-      </h2>
-      <span class="w-5" />
-    </div>
-
-    <!-- بدنه -->
-    <div class="flex-1 px-4 py-4 space-y-4">
-      <!-- ورودی‌ها -->
+  <div class="flex flex-col h-full bg-white">
+    <div class="flex-1">
       <div class="grid grid-cols-2 gap-3">
-        <div class="flex flex-col gap-1">
-          <span class="text-xs text-gray-500">حداقل قیمت (تومان)</span>
-          <UInput
-            v-model="minLocal"
-            type="number"
-            inputmode="numeric"
-            placeholder="از"
-          />
-        </div>
-        <div class="flex flex-col gap-1">
-          <span class="text-xs text-gray-500">حداکثر قیمت (تومان)</span>
-          <UInput
-            v-model="maxLocal"
-            type="number"
-            inputmode="numeric"
-            placeholder="تا"
-          />
-        </div>
-      </div>
-
-      <!-- رنج‌های پیشنهادی -->
-      <div class="space-y-2">
-        <p class="text-xs text-gray-500">
-          رنج‌های پیشنهادی
-        </p>
-        <div class="flex flex-wrap gap-2">
-          <button
-            v-for="preset in presets"
-            :key="preset.label"
-            type="button"
-            class="rounded-full border border-gray-200 px-3 py-1 text-xs text-gray-700 bg-white transition-colors"
-            @click="applyPreset(preset)"
+        <button
+          v-for="item in starOptions"
+          :key="item.value"
+          @click="toggleStar(item.value)"
+          class="relative flex flex-col items-center justify-center p-4 rounded-xl border-2 transition-all duration-200 group"
+          :class="[
+            isSelected(item.value) 
+              ? 'border-blue-500 bg-blue-50/50 shadow-sm' 
+              : 'border-gray-100 hover:border-gray-200 bg-white'
+          ]"
+        >
+          <div 
+            v-if="isSelected(item.value)"
+            class="absolute top-2 left-2 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center"
           >
-            {{ preset.label }}
-          </button>
-        </div>
+            <UIcon name="i-heroicons-check" class="text-white text-[10px]" />
+          </div>
+
+          <span 
+            class="text-sm font-bold mb-1"
+            :class="isSelected(item.value) ? 'text-blue-700' : 'text-gray-800'"
+          >
+            {{ item.label }}
+          </span>
+
+          <span class="text-xs text-gray-500">
+            {{ item.count }} هتل
+          </span>
+        </button>
       </div>
     </div>
 
-    <!-- فوتر -->
-    <div class="flex gap-3 px-4 py-3 border-t border-gray-200">
+    <div class="flex items-center gap-3" v-if="prop.filterType !== 'filters'">
       <UButton
-        color="neutral"
         variant="outline"
-        class="flex-1 border-gray-300 text-red-500"
-        @click="clear"
+        color="error"
+        class="px-6 py-2.5 mt-4 h-13 rounded-xl border-red-200 text-red-500 font-medium"
+        @click="clearFilters"
       >
         حذف فیلتر
       </UButton>
-      <UButton
-        color="primary"
+
+      <BtnPrimary
         class="flex-1"
-        @click="apply"
+        @click="$emit('apply')"
       >
-        مشاهده نتیجه
-      </UButton>
+        مشاهده {{ totalResults }} نتیجه
+      </BtnPrimary>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-type RangeValue = {
-  min?: number;
-  max?: number;
-};
+import BtnPrimary from '~/components/ui/BtnPrimary.vue';
 
-const props = defineProps<{
-  modelValue?: RangeValue;
-}>();
+interface StarOption {
+  label: string;
+  count: number;
+  value: number;
+}
+
+const selectedStars = defineModel<number[]>({ default: [] });
+const prop = defineProps<{ filterType?: "filters" | "stars" | "sort" | "price" | "search"}>();
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', value: RangeValue): void;
-  (e: 'apply', value: RangeValue): void;
-  (e: 'clear'): void;
-  (e: 'close'): void;
+  'apply': [];
+  'close': [];
 }>();
 
-const minLocal = ref<string>(props.modelValue?.min?.toString() ?? '');
-const maxLocal = ref<string>(props.modelValue?.max?.toString() ?? '');
-
-const presets = [
-  { label: 'تا ۵۰۰ هزار', min: 0, max: 500_000 },
-  { label: '۵۰۰ تا ۱ میلیون', min: 500_000, max: 1_000_000 },
-  { label: '۱ تا ۲ میلیون', min: 1_000_000, max: 2_000_000 }
+const starOptions: StarOption[] = [
+  { label: '۵ ستاره', count: 9, value: 5 },
+  { label: '۴ ستاره', count: 12, value: 4 },
+  { label: '۳ ستاره و کمتر', count: 85, value: 3 },
 ];
 
-const sync = () => {
-  const value: RangeValue = {
-    min: minLocal.value ? Number(minLocal.value) : undefined,
-    max: maxLocal.value ? Number(maxLocal.value) : undefined
-  };
-  emit('update:modelValue', value);
+
+const totalResults = computed(() => {
+  if (selectedStars.value.length === 0) return 0;
+  return starOptions
+    .filter(opt => selectedStars.value.includes(opt.value))
+    .reduce((sum, opt) => sum + opt.count, 0);
+});
+
+const isSelected = (value: number) => selectedStars.value.includes(value);
+
+const toggleStar = (value: number) => {
+  const index = selectedStars.value.indexOf(value);
+  if (index === -1) {
+    selectedStars.value.push(value); 
+  } else {
+    selectedStars.value.splice(index, 1); 
+  }
 };
 
-watch([minLocal, maxLocal], sync);
-
-const applyPreset = (preset: { min?: number; max?: number }) => {
-  minLocal.value = preset.min?.toString() ?? '';
-  maxLocal.value = preset.max?.toString() ?? '';
-  sync();
-};
-
-const clear = () => {
-  minLocal.value = '';
-  maxLocal.value = '';
-  emit('update:modelValue', {});
-  emit('clear');
-};
-
-const apply = () => {
-  sync();
-  emit('apply', {
-    min: minLocal.value ? Number(minLocal.value) : undefined,
-    max: maxLocal.value ? Number(maxLocal.value) : undefined
-  });
+const clearFilters = () => {
+  selectedStars.value = [];
 };
 </script>
+
+<style scoped>
+.dir-rtl {
+  direction: rtl;
+}
+</style>

@@ -25,7 +25,9 @@ let typeSearchOpen = computed(() => storeUi.typeSearchOpen);
               variant="ghost"
               color="neutral"
               @click="isVisible = false"
-              class="ps-0"
+           :ui="{
+    base: '!p-0'
+  }"
             >
               <IconsArrowRight size="md" icon-color="text-dark" />
             </UButton>

@@ -5,6 +5,8 @@
       color="primary"
       class="mt-4 text-center block text-md h-13 rounded-xl w-full"
     >
+      <slot />
+
       {{ text }}
     </UButton>
   </NuxtLink>

@@ -107,10 +107,12 @@
 </template>
 
 <script setup lang="ts">
-const overlay = useOverlayManager();
 import { useUiStore } from "~~/stores/ui";
-const storeUi = useUiStore();
 
+const overlay = useOverlayManager();
+const storeUi = useUiStore();
+let search = ref<string | null>("");
+  
 const openOptions = (type: string) => {
   storeUi.typeSearchOpen = type;
   overlay.open("searchPanel");

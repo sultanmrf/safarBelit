@@ -1,4 +1,5 @@
 import type { Hotel } from "~~/types/hotel";
+import type { HotelFilters } from "~~/types/filter";
 
 export const useHotelRepository = () => {
   const api = useApi();
@@ -6,5 +7,10 @@ export const useHotelRepository = () => {
   const getAll = () => api.get<Hotel[]>("/hotels");
   const getBySlug = (slug: string) => api.get<Hotel>(`/hotels/${slug}`);
 
-  return { getAll, getBySlug };
+  const filter = (query: HotelFilters = {}, citySlug?: string) => {
+    const path = citySlug ? `/hotels/${citySlug}` : "/hotels";
+    return api.get<Hotel[]>(path, { params: query });
+  };
+
+  return { getAll, getBySlug, filter };
 };

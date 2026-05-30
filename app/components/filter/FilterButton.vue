@@ -1,18 +1,24 @@
-
 <template>
-  <UButton
-    color="neutral"
-    variant="outline"
-    class="rounded-lg px-4 py-2"
-    @click="$emit('click')"
-  >
-    <!-- <UIcon :name="icon" class="w-4 h-4" /> -->
+  <UButton color="neutral" variant="outline" class="rounded-lg p-2 h-10 text-nowrap">
+    <component v-if="hasDropdown === false" :is="currentComponent" icon-color="text-gray-2"/>
     <span>{{ label }}</span>
-    <!-- <UIcon v-if="hasDropdown" name="i-heroicons-chevron-down" class="w-3 h-3" /> -->
+    <IconsArrowDown v-if="hasDropdown" size="sm" icon-color="text-gray-2"/>
   </UButton>
 </template>
 
 <script setup lang="ts">
-defineProps<{ label: string; icon: string; hasDropdown?: boolean }>();
-defineEmits(['click']);
+import IconFilter from "../icons/filter.vue";
+import IconSort from "../icons/sort.vue";
+
+const props = defineProps<{
+  label: string;
+  icon?: string;
+  hasDropdown?: boolean;
+}>();
+const currentComponent = shallowRef<any>(null);
+
+onMounted(() => {
+  if (props.icon === "filter") currentComponent.value = IconFilter;
+  if (props.icon === "sort") currentComponent.value = IconSort;
+});
 </script>

@@ -1,25 +1,27 @@
 <template>
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="32"
-    height="32"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    :class="[sizeClass, iconColor, classCustom]"
-    class="inline-block align-middle -top-[1px]"
-  >
-    <path
+  <div class="icon">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="32"
+      height="32"
+      viewBox="0 0 24 24"
       fill="currentColor"
-      fill-rule="evenodd"
-      d="M13.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H4a.75.75 0 0 1 0-1.5h14.19l-4.72-4.72a.75.75 0 0 1 0-1.06"
-      clip-rule="evenodd"
-    />
-    <
-  </svg>
+      :class="[sizeClass, iconColor, classCustom]"
+      class="inline-block align-middle -top-[1px]"
+    >
+      <path
+        fill="currentColor"
+        fill-rule="evenodd"
+        d="M13.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l4.72-4.72H4a.75.75 0 0 1 0-1.5h14.19l-4.72-4.72a.75.75 0 0 1 0-1.06"
+        clip-rule="evenodd"
+      />
+      <
+    </svg>
 
-  <span v-if="text" :class="textClass" class="text-dark-main">
-    {{ text }}
-  </span>
+    <span v-if="text" :class="textClass" class="text-dark-main">
+      {{ text }}
+    </span>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -37,7 +39,7 @@ const props = withDefaults(
     size: "md",
     text: "",
     textClass: "text-white",
-    iconColor: "text-white",
+    iconColor: "text-dark-main",
     classCustom: "",
   },
 );

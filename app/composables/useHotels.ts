@@ -1,4 +1,3 @@
-// composables/useHotels.ts
 import { useHotelsStore } from "~~/stores/hotels";
 import { useHotelRepository } from "~~/repositories/hotel.repository";
 

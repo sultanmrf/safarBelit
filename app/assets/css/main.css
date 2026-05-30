@@ -76,7 +76,14 @@ body {
   font-weight: 500;
   color: var(--color-dark-main);
   direction: rtl;
+}
+
+body.bg-home-body {
   background-color: var(--primary-color);
+}
+
+body.bg-default-body {
+  background-color: #ffffff;
 }
 
 ::-webkit-scrollbar {
