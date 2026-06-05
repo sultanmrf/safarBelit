@@ -5,10 +5,16 @@ export function useApi() {
   const { start, stop } = useLoading();
   const error = ref<any>(null);
 
-  const request = async <T>(url: string, options: any = {}): Promise<T | null> => {
+  const request = async <T>(
+    url: string,
+    options: any = {},
+  ): Promise<T | null> => {
+
+    const showLoading = options.showLoading !== false;
+
     try {
       error.value = null;
-      start();
+      if (showLoading) start();
 
       const response = await $fetch<T>(url, {
         baseURL: config.public.apiBase,
@@ -21,13 +27,11 @@ export function useApi() {
       });
 
       return response;
-
     } catch (err: any) {
       error.value = err?.data || err?.message || err;
       return null;
-
     } finally {
-      stop();
+      if (showLoading) stop();
     }
   };
 

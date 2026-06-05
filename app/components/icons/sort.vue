@@ -1,58 +1,11 @@
 <template>
-  <div class="icon">
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="32"
-      height="32"
-      viewBox="0 0 48 48"
-      fill="currentColor"
-      :class="[sizeClass, iconColor, classCustom]"
-      class="inline-block align-middle -top-[1px]"
-    >
-      <path
-        fill="none"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="4"
-        d="M23 9h20M5 16l8-8m0 0v34m10-23h16M23 29h12M23 39h8"
-      />
-    </svg>
-
-    <span v-if="text" :class="textClass" class="text-dark-main">
-      {{ text }}
-    </span>
-  </div>
+  <NuxtImg
+    src="/images/icons/sort.webp"
+    alt="filter"
+    format="webp"
+    class="w-6 h-6 object-cover"
+  />
 </template>
 
-<script setup lang="ts">
-import { computed } from "vue";
+<script setup lang="ts"></script>
 
-const props = withDefaults(
-  defineProps<{
-    size?: "xs" | "sm" | "md" | "lg";
-    text?: string;
-    textClass?: string;
-    iconColor?: string;
-    classCustom?: string;
-  }>(),
-  {
-    size: "md",
-    text: "",
-    textClass: "text-white",
-    iconColor: "text-dark-main",
-    classCustom: "",
-  },
-);
-
-const sizeClass = computed(() => {
-  return {
-    xs: "w-4 h-4",
-    sm: "w-5 h-5",
-    md: "w-7 h-7",
-    lg: "w-9 h-9",
-  }[props.size];
-});
-</script>
-
-<style></style>

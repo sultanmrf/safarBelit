@@ -1,9 +1,10 @@
-export type HotelSortType = "default" | "less_price" | "big_price";
+export type HotelSortType = "default" | "price_asc" | "price_desc";
 
 export interface HotelFilters {
   sort?: HotelSortType;
   price_min?: number;
   price_max?: number;
   search?: string;
-  starRating?: number[]; 
+  types: string[];
+  starRating?: number[];
 }

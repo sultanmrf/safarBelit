@@ -20,7 +20,7 @@ let typeSearchOpen = computed(() => storeUi.typeSearchOpen);
     <template #content>
       <UCard class="flex flex-col flex-1 overflow-y-auto">
         <template #header>
-          <div class="flex items-center">
+          <div class="flex items-center gap-2">
             <UButton
               variant="ghost"
               color="neutral"

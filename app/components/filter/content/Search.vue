@@ -39,7 +39,7 @@
             class="text-gray-400 hover:text-gray-600 transition"
             @click="clearSearch"
           >
-            <IconsXmark size="xs"/>
+            <IconsXmark size="xs" />
           </button>
         </template>
       </UInput>
@@ -49,27 +49,30 @@
       <UButton
         variant="outline"
         color="error"
-        class="px-6 py-2.5  mt-4 h-13 rounded-xl border-red-200 text-red-500 font-medium"
+        class="px-6 py-2.5 mt-4 h-13 rounded-xl text-nowrap border-red-200 text-red-500 font-medium"
         @click="clearSearch"
       >
         حذف فیلتر
       </UButton>
 
-      <BtnPrimary
-        class="flex-1"
+      <UButton
+        variant="solid"
+        color="primary"
+        class="px-6 py-2.5 mt-4 h-13 rounded-xl text-center  text-nowrap justify-center w-full font-medium"
         @click="applySearch"
       >
         مشاهده {{ resultCount }} نتیجه
-      </BtnPrimary>
+      </UButton>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import BtnPrimary from "~/components/ui/BtnPrimary.vue";
 
 const search = defineModel<string>({ default: "" });
-const prop = defineProps<{ filterType?: "filters" | "stars" | "sort" | "price" | "search"}>();
+const prop = defineProps<{
+  filterType?: "filters" | "stars" | "sort" | "price" | "search";
+}>();
 
 const emit = defineEmits<{
   apply: [value: string];

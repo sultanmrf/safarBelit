@@ -3,6 +3,7 @@ export interface BaseEntity {
   title: string
   slug: string
   thumbnail: string
+  types: string
   gallery?: string[]
   price: number
   discountPrice?: number

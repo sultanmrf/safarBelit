@@ -1,5 +1,5 @@
 <template>
-  <UButton color="neutral" variant="outline" class="rounded-lg p-2 h-10 text-nowrap">
+  <UButton color="neutral" variant="outline" class="rounded-lg p-2 h-10 text-nowrap text-nowrap">
     <component v-if="hasDropdown === false" :is="currentComponent" icon-color="text-gray-2"/>
     <span>{{ label }}</span>
     <IconsArrowDown v-if="hasDropdown" size="sm" icon-color="text-gray-2"/>

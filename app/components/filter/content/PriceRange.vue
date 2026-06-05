@@ -59,21 +59,26 @@
       <UButton
         variant="outline"
         color="error"
-        class="px-6 py-2.5 mt-4 h-13 rounded-xl border-red-200 text-red-500 font-medium"
+        class="px-6 py-2.5 mt-4 h-13 rounded-xl border-red-200  text-nowrap text-red-500 font-medium"
         @click="resetRange"
       >
         حذف فیلتر
       </UButton>
 
-      <BtnPrimary class="flex-1" @click="$emit('apply', range)">
+      
+      <UButton
+        variant="solid"
+        color="primary"
+        class="px-6 py-2.5 mt-4 h-13 rounded-xl text-center  text-nowrap justify-center w-full font-medium"
+        @click="applyPricin"
+      >
         مشاهده ۱۲۳ نتیجه
-      </BtnPrimary>
+      </UButton>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import BtnPrimary from "~/components/ui/BtnPrimary.vue";
 
 const minLimit = 30000;
 const maxLimit = 5000000;
@@ -95,6 +100,10 @@ const formatPrice = (value: number) => {
 
 const resetRange = () => {
   range.value = [minLimit, maxLimit];
+};
+
+const applyPricin = () => {
+  emit("apply", range.value);
 };
 </script>
 

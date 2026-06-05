@@ -1,59 +1,16 @@
 <script setup lang="ts">
-import HotelCardLg from "~/components/cards/HotelCardLg.vue";
+import { computed, onMounted } from "vue";
 import type { BreadcrumbItem } from "@nuxt/ui";
+
+import HotelCardLg from "~/components/cards/HotelCardLg.vue";
 import BookingSummaryCard from "~/components/cards/BookingSummaryCard.vue";
+import type { Hotel } from "~~/types/hotel";
+import type { HotelFilters } from "~~/types/filter";
+import HotelCardSkeleton from "~/components/skeleton/HotelCardSkeleton.vue";
 
 const items: BreadcrumbItem[] = [
-  {
-    label: "رزرو هتل",
-    to: "/hotels",
-  },
-  {
-    label: "هتل های مشهد",
-    to: "/hotels/mashhad",
-  },
-];
-
-const hotels = [
-  {
-    image: "/images/hotels/hotel1.webp",
-    title: "هتل الماس ۲ مشهد",
-    location: "مشهد، خیابان امام رضا، امام رضا ۸",
-    rating: 4.8,
-    reviewsCount: 92,
-    features: ["ترانسفر استقبال رایگان", "اقامت با صبحانه"],
-    discount: 24,
-    oldPrice: 1498000,
-    price: 1200000,
-    stars: 5,
-    capacity: "۱ شب، ۲ نفر",
-  },
-  {
-    image: "/images/hotels/hotel1.webp",
-    title: "هتل الماس ۲ مشهد",
-    location: "مشهد، خیابان امام رضا، امام رضا ۸",
-    rating: 4.8,
-    reviewsCount: 92,
-    features: ["ترانسفر استقبال رایگان", "اقامت با صبحانه"],
-    discount: 24,
-    oldPrice: 1498000,
-    price: 1200000,
-    stars: 5,
-    capacity: "۱ شب، ۲ نفر",
-  },
-  {
-    image: "/images/hotels/hotel1.webp",
-    title: "هتل الماس ۲ مشهد",
-    location: "مشهد، خیابان امام رضا، امام رضا ۸",
-    rating: 4.8,
-    reviewsCount: 92,
-    features: ["ترانسفر استقبال رایگان", "اقامت با صبحانه"],
-    discount: 24,
-    oldPrice: 1498000,
-    price: 1200000,
-    stars: 5,
-    capacity: "۱ شب، ۲ نفر",
-  },
+  { label: "رزرو هتل", to: "/hotels" },
+  { label: "هتل های مشهد", to: "/hotels/mashhad" },
 ];
 
 const content = {
@@ -62,42 +19,67 @@ const content = {
     "سفر همیشه با خودش یک «حال خوش» داره، با لبریز از انرژی هستی و دل به جاده می‌زنی یا سفر می‌کنی تا این «حال خوش» را در جایی دورتر و زیر آسمانی آبی‌تر پیدا کنی. اگر اینجایی، یعنی به دنبال همین «حال خوش سفر» آمده‌ای! اینجا دستت برای اجاره ویلا در هر جای ایران، از شمال تا جنوب، از شرق تا غرب ایران زیبا و با هر امکاناتی باز است؛ به فکر اجاره ویلا در شمال برای خوشگذرانی لب دریا هستی؟ یک کلبه جنگلی دنج یا ویلا استخردار برای سفر با دوستان می‌خواهی؟…",
 };
 
-const { filters, applyFilters, resetFilters } = useFilters();
-
-const priceRange = computed<[number, number]>({
-  get: () => [filters.price_min ?? 30000, filters.price_max ?? 5000000],
-  set: ([min, max]) => {
-    filters.price_min = min;
-    filters.price_max = max;
-  },
-});
+const { filters, applyFilters, resetFilters, priceRange } = useFilters();
+const { hotels, pending, error, fetchHotels } = useHotels();
 
 const filterItems = [
-  {
-    label: "ستاره هتل",
-    slot: "stars",
-  },
-  {
-    label: "جستجوی نام هتل",
-    slot: "search",
-  },
-  {
-    label: "بازه قیمتی",
-    slot: "price",
-  },
+  { label: "جستجوی نام هتل", slot: "search" },
+  { label: "ستاره هتل", slot: "stars" },
+  { label: "نوع هتل", slot: "types" },
+  { label: "بازه قیمتی", slot: "price" },
 ];
 
 const openItems = filterItems.map((_, index) => String(index));
 
+const toHotelFilters = (): HotelFilters => ({
+  search: filters.search || undefined,
+  starRating: filters.starRating?.length ? filters.starRating : undefined,
+  types: filters.types?.length ? filters.types : undefined,
+  price_min: filters.price_min ?? undefined,
+  price_max: filters.price_max ?? undefined,
+});
+
+const runSearch = async () => {
+  await applyFilters();
+  await fetchHotels(toHotelFilters());
+};
+
+onMounted(async () => {
+  await fetchHotels(toHotelFilters());
+});
+
+const hotelTypeLabels: Record<string, string> = {
+  apartment: "هتل آپارتمان",
+  suite: "سوئیت آپارتمان",
+  villa: "ویلا باغ",
+};
+
 const selectedFilterChips = computed(() => {
-  const chips: Array<{ label: string; onRemove: () => void }> = [];
+  const chips: Array<{ label: string; onRemove: () => void | Promise<void> }> =
+    [];
 
   if (filters.starRating?.length) {
     filters.starRating.forEach((star: number) => {
       chips.push({
         label: `${star} ستاره`,
-        onRemove: () => {
-          filters.starRating = filters.starRating.filter((item: number) => item !== star);
+        onRemove: async () => {
+          filters.starRating = filters.starRating.filter(
+            (item: number) => item !== star,
+          );
+          await runSearch();
+        },
+      });
+    });
+  }
+
+  if (filters.types?.length) {
+    filters.types.forEach((type: string) => {
+      debugger;
+      chips.push({
+        label: hotelTypeLabels[type] ?? type,
+        onRemove: async () => {
+          filters.types = filters.types.filter((t: string) => t !== type);
+          await runSearch();
         },
       });
     });
@@ -106,8 +88,9 @@ const selectedFilterChips = computed(() => {
   if (filters.search) {
     chips.push({
       label: `نام: ${filters.search}`,
-      onRemove: () => {
+      onRemove: async () => {
         filters.search = "";
+        await runSearch();
       },
     });
   }
@@ -117,10 +100,13 @@ const selectedFilterChips = computed(() => {
 
   if (hasCustomPrice) {
     chips.push({
-      label: `${filters.price_min?.toLocaleString("fa-IR")} تا ${filters.price_max?.toLocaleString("fa-IR")} تومان`,
-      onRemove: () => {
+      label: `${filters.price_min?.toLocaleString(
+        "fa-IR",
+      )} تا ${filters.price_max?.toLocaleString("fa-IR")} تومان`,
+      onRemove: async () => {
         filters.price_min = 30000;
         filters.price_max = 5000000;
+        await runSearch();
       },
     });
   }
@@ -130,8 +116,20 @@ const selectedFilterChips = computed(() => {
 
 const handleResetFilters = async () => {
   resetFilters();
-  await applyFilters();
+  await runSearch();
 };
+
+const mapHotelCard = (hotel: Hotel) => ({
+  title: hotel.title ?? hotel.title,
+  thumbnail: hotel.thumbnail ?? hotel.thumbnail,
+  stars: hotel.stars,
+  rating: hotel.rating,
+  reviewCount: hotel.reviewCount ?? hotel.reviewCount ?? 0,
+  address: hotel.address,
+  amenities: hotel.amenities ?? hotel.amenities ?? [],
+  price: hotel.price,
+  discountPrice: hotel.discountPrice ?? hotel.discountPrice,
+});
 </script>
 
 <template>
@@ -145,19 +143,22 @@ const handleResetFilters = async () => {
 
   <SectionsBanner />
 
-  <FilterWrapper class="lg:hidden" />
+  <FilterWrapper />
 
   <div class="grid grid-cols-12 gap-4 mb-6">
     <aside
-      class="section-sidebar-filter p-2 hidden lg:block col-span-2 border border-gray-1 rounded-xl bg-white"
+      class="section-sidebar-filter p-2 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-18"
     >
       <div
         class="section-sidebar-filter_header flex flex-col border-b border-gray-1 py-2"
       >
-        <div class="section-sidebar-filter-header_title flex justify-between items-center">
+        <div
+          class="section-sidebar-filter-header_title flex justify-between items-center"
+        >
           <p>فیلتر های هتل</p>
 
           <UButton
+            v-if="selectedFilterChips.length"
             variant="ghost"
             color="error"
             @click="handleResetFilters"
@@ -214,6 +215,7 @@ const handleResetFilters = async () => {
                   <FilterContentSearch
                     v-model="filters.search"
                     filter-type="filters"
+                    @update:model-value="runSearch"
                   />
                 </div>
               </template>
@@ -223,6 +225,17 @@ const handleResetFilters = async () => {
                   <FilterContentStarRating
                     v-model="filters.starRating"
                     filter-type="filters"
+                    @apply="runSearch"
+                  />
+                </div>
+              </template>
+
+              <template #types>
+                <div class="pb-4">
+                  <FilterContentTypeHotel
+                    v-model="filters.types"
+                    filter-type="filters"
+                    @apply="runSearch"
                   />
                 </div>
               </template>
@@ -232,6 +245,7 @@ const handleResetFilters = async () => {
                   <FilterContentPriceRange
                     v-model="priceRange"
                     filter-type="filters"
+                    @update:model-value="runSearch"
                   />
                 </div>
               </template>
@@ -242,12 +256,19 @@ const handleResetFilters = async () => {
     </aside>
 
     <div
-      class="col-span-12 lg:col-span-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8"
+      class="col-span-12 lg:col-span-9 grid gap-4 mb-8 [grid-template-columns:repeat(auto-fill,minmax(18.5rem,1fr))] justify-start"
     >
+      <HotelCardSkeleton v-if="pending" v-for="n in 9" :key="n" />
+
+      <div v-else-if="error" class="text-red-500">
+        خطا در دریافت اطلاعات هتل‌ها
+      </div>
+
       <HotelCardLg
+        v-else
         v-for="hotel in hotels"
-        :key="hotel.title"
-        v-bind="hotel"
+        :key="(hotel as any).slug ?? (hotel as any).id"
+        v-bind="mapHotelCard(hotel)"
       />
     </div>
   </div>

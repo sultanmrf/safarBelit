@@ -1,13 +1,20 @@
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
+  app: {
+    head: {
+      htmlAttrs: {
+        dir: "rtl",
+        lang: "fa",
+      },
+    },
+  },
   modules: ["@nuxt/ui", "@nuxt/image", "@pinia/nuxt"],
   css: [
     "~/assets/css/main.css",
     "swiper/css",
     "swiper/css/pagination",
     "swiper/css/autoplay",
-    'vue3-persian-datetime-picker/dist/style.css'
   ],
   compatibilityDate: "2025-07-15",
   vite: {
@@ -33,9 +40,9 @@ export default defineNuxtConfig({
   typescript: {
     strict: true,
   },
-   runtimeConfig: {
+  runtimeConfig: {
     public: {
-      apiBase: "http://localhost:8000/api",
+      apiBase: "/api",
     },
   },
 });

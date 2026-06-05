@@ -27,12 +27,6 @@ const countGuests = computed(() => {
   return guests.value + " نفر ";
 });
 
-const people = [
-  { label: "Wade Cooper", value: "wade" },
-  { label: "Arlene Mccoy", value: "arlene" },
-  { label: "Devon Webb", value: "devon" },
-];
-
 const isRotating = ref(false);
 
 const swapCities = () => {

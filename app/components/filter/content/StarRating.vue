@@ -38,24 +38,25 @@
       <UButton
         variant="outline"
         color="error"
-        class="px-6 py-2.5 mt-4 h-13 rounded-xl border-red-200 text-red-500 font-medium"
+        class="px-6 py-2.5 mt-4 h-13 rounded-xl border-red-200 text-nowrap text-red-500 font-medium"
         @click="clearFilters"
       >
         حذف فیلتر
       </UButton>
 
-      <BtnPrimary
-        class="flex-1"
-        @click="$emit('apply')"
+      <UButton
+        variant="solid"
+        color="primary"
+        class="px-6 py-2.5 mt-4 h-13 rounded-xl text-center text-nowrap justify-center w-full font-medium"
+        @click="applyRating"
       >
         مشاهده {{ totalResults }} نتیجه
-      </BtnPrimary>
+      </UButton>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import BtnPrimary from '~/components/ui/BtnPrimary.vue';
 
 interface StarOption {
   label: string;
@@ -67,9 +68,8 @@ const selectedStars = defineModel<number[]>({ default: [] });
 const prop = defineProps<{ filterType?: "filters" | "stars" | "sort" | "price" | "search"}>();
 
 const emit = defineEmits<{
-  'apply': [];
-  'close': [];
-}>();
+  apply: [value: number[]]
+}>()
 
 const starOptions: StarOption[] = [
   { label: '۵ ستاره', count: 9, value: 5 },
@@ -94,10 +94,18 @@ const toggleStar = (value: number) => {
   } else {
     selectedStars.value.splice(index, 1); 
   }
+
+    console.log('selectedStars:', selectedStars.value)
+  emit('apply', [...selectedStars.value])
+
 };
 
 const clearFilters = () => {
   selectedStars.value = [];
+};
+
+const applyRating = () => {
+  emit("apply", selectedStars.value)
 };
 </script>
 
