@@ -16,6 +16,14 @@
   --gray-1-color: #e0e0e0;
   --gray-2-color: #959ea6;
   --gray-3-color: #f5f5f5;
+
+   --vpd-color-primary: #your-primary-color;
+  --vpd-color-primary-dark: #your-primary-dark;
+
+  --vpd-font-family: "IRANSansX", sans-serif;
+
+  --vpd-width: 300px;
+  --vpd-z-index: 999;
 }
 
 @layer base {

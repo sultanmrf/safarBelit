@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useVillaSearchForm } from "~/composables/forms/useVillaSearch";
+import { useVillaSearchForm } from "~/composables/search/useVillaSearch";
 
 const {
   city,

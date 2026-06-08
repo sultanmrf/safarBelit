@@ -11,7 +11,6 @@ interface Props {
   error?: string;
   options?: string[]
 }
-
 const props = defineProps<Props>();
 
 const emit = defineEmits<{
@@ -70,6 +69,7 @@ let errorClass = "border border-red-600 placeholder:text-red-600 placeholder:tex
         ]"
       />
 
+      
       <div
         v-if="$slots.inner"
         class="absolute left-3 top-1/2 -translate-y-1/2 flex items-center"

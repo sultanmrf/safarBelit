@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useTourSearchForm } from "~/composables/forms/useTourSearch";
+import { useTourSearchForm } from "~/composables/search/useTourSearch";
 
 const {
   cityOrigin,

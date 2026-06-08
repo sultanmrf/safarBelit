@@ -6,7 +6,12 @@
       class="mx-auto max-w-[1400px] px-4 h-16 flex items-center justify-between"
     >
       <div class="flex lg:hidden items-center lg:gap-2 order-2 lg:order-1">
-        <UButton variant="ghost" color="neutral" class="shadow-none">
+        <UButton
+          variant="ghost"
+          color="neutral"
+          class="shadow-none"
+          @click="isSearchOpen = true"
+        >
           <IconsSearch size="lg" />
         </UButton>
 
@@ -14,7 +19,7 @@
           variant="ghost"
           color="neutral"
           class="shadow-none !px-0"
-          @click="isVisible = true"
+          @click="isMenuOpen = true"
         >
           <IconsMenu size="lg" />
         </UButton>
@@ -55,6 +60,7 @@
           variant="ghost"
           color="neutral"
           class="hidden lg:flex rounded-full shadow-none"
+          @click="isSearchOpen = true"
         >
           <IconsSearch size="md" />
         </UButton>
@@ -67,95 +73,41 @@
       </div>
     </div>
 
-    <USlideover
-      v-model:open="isVisible"
-      title="منوی سفر بلیط"
-      dir="rtl"
-      side="left"
-    >
-      <template #header>
-        <div class="flex items-center w-full justify-between flex-row-reverse gap-2">
-          <UButton
-            variant="ghost"
-            color="neutral"
-            @click="isVisible = false"
-            :ui="{
-              base: '!p-0',
-            }"
-          >
-            <IconsArrowLeft size="md" icon-color="text-dark" />
-          </UButton>
+<!-- منوی موبایل -->
+<NavbarMobileMenu v-model:open="isMenuOpen" />
 
-          <span class="font-bold text-md"> لیست منو</span>
-        </div>
-      </template>
-      <template #body>
-          <UNavigationMenu
-            :items="itemsMenuSm"
-            orientation="vertical"
-            class="w-full"
-            dir="rtl"
-            :ui="{
-              link: 'py-3 border-b border-gray-50',
-              linkLabel:
-                'text-base font-medium text-dark-main ps-2 before:content before:bg-primary before:rounded-full before:top-[45%] before:w-2 before:h-2 before:absolute before:right-0',
-            }"
-          />
-      </template>
-    </USlideover>
+<!-- سرچ دسکتاپ -->
+<NavbarSearchModal v-if="!isMobile" v-model:open="isSearchOpen" @select="onSelectResult" />
+
+<!-- سرچ موبایل -->
+<NavbarSearchDrawer v-if="isMobile" v-model:open="isSearchOpen" @select="onSelectResult" />
+
   </div>
 </template>
 
 <script setup lang="ts">
 import type { NavigationMenuItem } from "@nuxt/ui";
+import NavbarSearchDrawer from "./NavbarSearchDrawer.vue";
+import NavbarSearchModal from "./NavbarSearchModal.vue";
+import NavbarMobileMenu from "./NavbarMobileMenu.vue";
+import { useGlobalSearch } from "~/composables/search/useGlobalSearch";
 
 const overlay = useOverlayManager();
-const isVisible = computed({
+const isMenuOpen = computed({
   get: () => overlay.isOpen("menuNavbar"),
   set: (val) => (val ? overlay.open("menuNavbar") : overlay.close()),
 });
 
-const itemsMenuSm = ref<NavigationMenuItem[]>([
-  {
-    label: "رزرو هتل",
-    children: [
-      { label: "هتل های مشهد", to: "/hotels/mashhad" },
-      { label: "هتل های تهران", to: "/hotels/tehran" },
-      { label: "هتل های شیراز", to: "/hotels/shiraz" },
-      { label: "هتل های کیش", to: "/hotels/kish" },
-    ],
-  },
-  {
-    label: "رزرو تور",
-    children: [
-      { label: "تور مشهد", to: "/tours/mashhad" },
-      { label: "تور تهران", to: "/tours/tehran" },
-      { label: "تور شیراز", to: "/tours/shiraz" },
-      { label: "تور کیش", to: "/tours/kish" },
-    ],
-  },
-  {
-    label: "رزرو ویلا",
-    children: [
-      { label: "ویلا شمال", to: "/villas/north" },
-      { label: "ویلا تهران", to: "/villas/tehran" },
-      { label: "ویلا شیراز", to: "/villas/shiraz" },
-      { label: "ویلا کیش", to: "/villas/kish" },
-    ],
-  },
-  {
-    label: "مجله سفر‌بلیط",
-    to: "/blogs",
-  },
-  {
-    label: "درباره ما",
-    to: "/about-us",
-  },
-  {
-    label: "تماس با ما",
-    to: "/contact-us",
-  },
-]);
+const isSearchOpen = ref(false);
+const { width } = useWindowSize();
+const isMobile = computed(() => width.value < 1024);
+const { goToResult, clearSearch } = useGlobalSearch();
+
+function onSelectResult(item: any) {
+  goToResult(item);
+  isSearchOpen.value = false;
+  clearSearch();
+}
 
 const itemsMenuLg = ref<NavigationMenuItem[]>([
   {
@@ -198,10 +150,8 @@ const itemsMenuLg = ref<NavigationMenuItem[]>([
     to: "/about-us",
     class: "border-l border-gray-3 hidden lg:flex",
   },
-  {
-    label: "تماس با ما",
-    to: "/contact-us",
-    class: "hidden lg:flex",
-  },
+  { label: "تماس با ما", to: "/contact-us", class: "hidden lg:flex" },
 ]);
+
+
 </script>

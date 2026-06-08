@@ -5,6 +5,7 @@
 
     <main class="mx-auto max-w-[1400px] px-4 mt-20">
       <NuxtPage />
+      <!-- <LayoutFooter class="mx-auto fixed bottom-0 left-0 w-full"/> -->
     </main>
 
     <SearchPanel />
@@ -15,10 +16,10 @@
 import SearchPanel from "./components/search/SearchPanel.vue";
 import { useUiStore } from "~~/stores/ui";
 
-const {isLoading , start , stop} = useLoading(),
-      storeUi = useUiStore(),
-      router = useRouter(),
-      route = useRoute();
+const { isLoading, start, stop } = useLoading(),
+  storeUi = useUiStore(),
+  router = useRouter(),
+  route = useRoute();
 
 provide("typeSearchOpen", storeUi.typeSearchOpen);
 

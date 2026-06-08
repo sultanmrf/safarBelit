@@ -101,13 +101,12 @@
       </div>
     </div>
 
-    <Navbar v-if="route.path !== '/'"/>
+    <LazyLayoutNavbar v-if="route.path !== '/'"/>
   </header>
 </template>
 
 <script setup lang="ts">
 import { useUiStore } from "~~/stores/ui";
-import Navbar from "./Navbar.vue";
 
 const route = useRoute();
 const overlay = useOverlayManager();

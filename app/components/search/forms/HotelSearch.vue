@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useHotelSearchForm } from "~/composables/forms/useHotelSearch";
+import { useHotelSearchForm } from "~/composables/search/useHotelSearch";
 
 const {
   city,
@@ -32,6 +32,11 @@ const people = [
 ];
 
 const checkIn = ref("");
+
+const DatePicker = defineAsyncComponent(
+  () => import("vue3-persian-datetime-picker"),
+);
+const today = new Date().toISOString().split("T")[0];
 </script>
 
 <template>
@@ -50,7 +55,7 @@ const checkIn = ref("");
     </UiInputsSearchField>
 
     <div class="grid grid-cols-2 gap-3">
-      <UiInputsSearchField
+      <!-- <UiInputsSearchField
         v-model="checkin"
         placeholder="تاریخ ورود"
         :error="checkinError"
@@ -58,7 +63,24 @@ const checkIn = ref("");
         <template #icon>
           <NuxtImg :src="listIcons.iconDateIn" class="w-[16px] h-[19px]" />
         </template>
-      </UiInputsSearchField>
+      </UiInputsSearchField> -->
+
+      <ClientOnly>
+        <DatePicker
+          v-model="checkIn"
+          placeholder="تاریخ ورود"
+          :min="today"
+          format="jYYYY jMMMM jDD"
+          display-format="jYYYY/jMM/jDD"
+          class="w-4 h-4.75"
+        >
+        <div slot="label">
+    <span style="font-size: 20px">«</span>
+    <span>END</span>
+    <span style="font-size: 20px">»</span>
+  </div>
+      </DatePicker>
+      </ClientOnly>
 
       <UiInputsSearchField
         v-model="checkout"

@@ -24,6 +24,8 @@
     "yup": "^1.7.1"
   },
   "devDependencies": {
-    "@nuxt/image": "^2.0.0"
+    "@nuxt/image": "^2.0.0",
+    "@vueuse/core": "^14.3.0",
+    "@vueuse/nuxt": "^14.3.0"
   }
 }

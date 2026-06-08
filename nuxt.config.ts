@@ -9,7 +9,7 @@ export default defineNuxtConfig({
       },
     },
   },
-  modules: ["@nuxt/ui", "@nuxt/image", "@pinia/nuxt"],
+  modules: ["@nuxt/ui", "@nuxt/image", "@pinia/nuxt", "@vueuse/nuxt"],
   css: [
     "~/assets/css/main.css",
     "swiper/css",
