@@ -1,0 +1,73 @@
+<template>
+  <div
+    class="room-card bg-white rounded-2xl overflow-hidden border border-gray-300"
+  >
+    <div class="room-card__media aspect-[4/3] overflow-hidden p-4">
+      <NuxtImg
+        :src="room.thumbnail"
+        :alt="room.title"
+        class="room-card__image w-full h-full object-cover rounded-xl"
+        loading="lazy"
+        sizes="(max-width: 768px) 100vw, 400px"
+      />
+    </div>
+
+    <div class="room-card__body p-4 flex flex-col gap-3">
+      <h3 class="room-card__title text-lg font-bold text-gray-900 text-right">
+        {{ room.title }}
+      </h3>
+
+      <div class="room-card__meta flex flex-col gap-2">
+        <div
+          class="room-card__capacity flex items-center gap-2 text-sm text-gray-600"
+        >
+          <IconsUsers size="sm" />
+          <span class="room-card__capacity-label"
+            >{{ room.capacity }}نفر (بدون نفر اضافه)</span
+          >
+        </div>
+
+        <div
+          class="room-card__meal flex items-center gap-2 text-sm text-gray-600"
+        >
+          <IconsFood size="sm" />
+          <span class="room-card__meal-label">همراه ۳ وعده غذایی</span>
+        </div>
+      </div>
+
+      <hr class="room-card__divider border-gray-3" />
+
+      <div class="room-card__footer flex flex-col gap-3">
+        <div class="room-card__pricing flex flex-col gap-0.5">
+          <span class="room-card__pricing-meta text-xs text-gray-400"
+            >۱ شب، {{ room.capacity }} نفر</span
+          >
+          <div
+            class="room-card__price-row flex items-baseline justify-end gap-1"
+          >
+            <span class="room-card__price text-xl font-black">
+              {{ getRoomPrice(room).toLocaleString("fa-IR") }}
+            </span>
+            <span class="room-card__currency text-xs text-gray-500">تومان</span>
+          </div>
+        </div>
+
+        <UButton
+          block
+          :disabled="!room.isAvailable"
+          class="room-card__cta bg-mokamel hover:bg-amber-400 text-gray-900 font-bold text-base rounded-xl py-3 cursor-pointer disabled:opacity-50"
+        >
+          رزرو اتاق
+        </UButton>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import type { Room } from "~~/types/room";
+
+defineProps<{
+  room: Room;
+}>();
+</script>

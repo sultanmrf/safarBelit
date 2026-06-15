@@ -1,4 +1,3 @@
-
 import { useForm, useField } from "vee-validate";
 import { villaSearchSchema } from "@/validation/villa-search.schema";
 
@@ -30,6 +29,10 @@ export function useVillaSearchForm() {
     console.log("Hotels:", result);
   });
 
+  const countGuests = computed(() => {
+    return guests.value + " نفر ";
+  });
+
   function increaseGuests() {
     guests.value++;
   }
@@ -47,6 +50,7 @@ export function useVillaSearchForm() {
     checkinError,
     checkoutError,
     guestsError,
+    countGuests,
     submit,
     increaseGuests,
     decreaseGuests,

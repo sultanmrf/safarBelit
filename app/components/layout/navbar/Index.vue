@@ -1,6 +1,6 @@
 <template>
   <div
-    class="w-full bg-white border-b border-gray-100 shadow-sm sticky top-0 z-50"
+    class="w-full bg-white border-b border-gray-100 shadow-sm z-10 fixed top-0"
   >
     <div
       class="mx-auto max-w-[1400px] px-4 h-16 flex items-center justify-between"

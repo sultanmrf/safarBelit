@@ -1,13 +1,19 @@
 <template>
   <UApp class="relative h-screen w-full bg-primary overflow-x-hidden">
-    <LayoutHeader class="mx-auto fixed top-0 left-0 w-full" />
+    <header>
+      <LayoutHeader
+        class="mx-auto fixed top-0 left-0 w-full"
+        v-if="isMobile && route.path == '/'"
+      />
+      <LazyLayoutNavbar v-if="(!isMobile && route.path == '/') || route.path !== '/'"/>
+    </header>
     <Loading v-if="isLoading" />
 
-    <main class="mx-auto max-w-[1400px] px-4 mt-20">
+    <main class="mx-auto max-w-[1400px] px-4 mt-[84px]">
       <NuxtPage />
-      <!-- <LayoutFooter class="mx-auto fixed bottom-0 left-0 w-full"/> -->
     </main>
 
+    <LayoutFooter v-if="(!isMobile && route.path == '/') || route.path !== '/'"/>
     <SearchPanel />
   </UApp>
 </template>
@@ -22,6 +28,9 @@ const { isLoading, start, stop } = useLoading(),
   route = useRoute();
 
 provide("typeSearchOpen", storeUi.typeSearchOpen);
+
+const { width } = useWindowSize();
+const isMobile = computed(() => width.value < 1024);
 
 router.beforeEach(() => {
   start();

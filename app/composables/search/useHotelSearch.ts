@@ -26,7 +26,10 @@ export function useHotelSearchForm() {
 
     if (!result) return;
 
-    console.log("Hotels:", result);
+  });
+
+  const countGuests = computed(() => {
+    return guests.value + " نفر ";
   });
 
   function increaseGuests() {
@@ -46,6 +49,7 @@ export function useHotelSearchForm() {
     checkinError,
     checkoutError,
     guestsError,
+    countGuests,
     submit,
     increaseGuests,
     decreaseGuests,

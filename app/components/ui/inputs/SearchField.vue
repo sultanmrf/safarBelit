@@ -9,7 +9,7 @@ interface Props {
   inputClass?: string;
   disabled?: boolean;
   error?: string;
-  options?: string[]
+  options?: string[];
 }
 const props = defineProps<Props>();
 
@@ -22,15 +22,36 @@ const model = computed({
   set: (v) => emit("update:modelValue", v),
 });
 
-let errorClass = "border border-red-600 placeholder:text-red-600 placeholder:text-[10px]";
+import type { SelectMenuItem } from "@nuxt/ui";
+import type { error } from "#build/ui";
 
+const items = ref<SelectMenuItem[]>([
+  {
+    label: "مشهد",
+    id: "backlog",
+  },
+  {
+    label: "تهران",
+    id: "todo",
+  },
+  {
+    label: "شیراز",
+    id: "in_progress",
+  },
+  {
+    label: "کیش",
+    id: "done",
+  },
+]);
+
+let errorClass = "border border-red-600 placeholder:text-[12px]";
 </script>
 
 <template>
   <div class="w-full">
     <div class="relative w-full">
       <div
-        class="absolute right-3 h-[15px] top-[-3px] -translate-y-1/2 flex items-center bg-white z-[1] p-1"
+        class="absolute right-3 h-3.75 -top-0.75 -translate-y-1/2 flex items-center bg-white z-1 p-1"
       >
         <slot name="icon" />
       </div>
@@ -38,38 +59,36 @@ let errorClass = "border border-red-600 placeholder:text-red-600 placeholder:tex
       <USelectMenu
         v-if="props.type === 'select'"
         v-model="model"
-        :options="props.options"
-        option-attribute="label"
-        value-attribute="value"
-        :searchable="{
-          enabled: true,
-          filter: (option, search) =>
-            option.label.toLowerCase().includes(search.toLowerCase()),
+        value-key="id"
+        :items="items"
+        :trailing-icon="false"
+        :placeholder="placeholder"
+        :search-input="{
+          placeholder: 'انتخاب شهر یا هتل',
         }"
-        placeholder="انتخاب شهر"
-         :class="[
-          'h-14 w-full rounded-xl px-3 justify-end pe-3',
-          'border border-neutral-400',
-          'bg-[#F9FAFC] placeholder:text-[#BAC3CA]',
+        :class="[
+          'h-14 w-full text-xs rounded-xl px-3 justify-end pe-3',
+          'bg-[#F9FAFC]',
           'focus:outline-none',
           inputClass,
+          error ? errorClass : 'border border-neutral-400 ',
         ]"
       />
 
       <input
         v-else
         v-model="model"
-        :placeholder="error ?? placeholder"
+        :placeholder="placeholder"
         :disabled="disabled"
         :class="[
-          'h-14 w-full rounded-xl px-3',
+          'h-14 w-full text-xs rounded-xl px-3',
           'bg-[#F9FAFC]',
           'focus:outline-none',
-          inputClass, error ? errorClass : 'border border-neutral-400 placeholder:text-[#BAC3CA]'
+          inputClass,
+          error ? errorClass : 'border border-neutral-400',
         ]"
       />
 
-      
       <div
         v-if="$slots.inner"
         class="absolute left-3 top-1/2 -translate-y-1/2 flex items-center"
@@ -78,8 +97,8 @@ let errorClass = "border border-red-600 placeholder:text-red-600 placeholder:tex
       </div>
     </div>
 
-    <!-- <p v-if="error" class="text-red-500 text-xs mt-1">
+    <p v-if="error" class="text-red-500 text-xs mt-1">
       {{ error }}
-    </p> -->
+    </p>
   </div>
 </template>

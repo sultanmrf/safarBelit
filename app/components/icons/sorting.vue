@@ -1,5 +1,5 @@
 <template>
-  <<div class="icon flex items-center gap-2">
+  <div class="icon flex items-center gap-2">
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="32"
@@ -20,7 +20,7 @@
     <span v-if="text" :class="textClass" class="text-white">
       {{ text }}
     </span>
-  </div>>
+  </div>
 </template>
 
 <script setup lang="ts">

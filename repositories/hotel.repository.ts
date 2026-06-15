@@ -9,7 +9,6 @@ export const useHotelRepository = () => {
   const getBySlug = (slug: string) => api.get<Hotel>(`/hotels/${slug}`, {showLoading: false});
 
   const filter = (query: HotelFilters = {}) => {
-    debugger;
     return api.get<Hotel[]>("/hotels", { params: query , showLoading: false});
   };
 

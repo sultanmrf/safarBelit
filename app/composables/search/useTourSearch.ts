@@ -1,4 +1,3 @@
-
 import { useForm, useField } from "vee-validate";
 import { tourSearchSchema } from "@/validation/tour-search.schema";
 
@@ -11,8 +10,10 @@ export function useTourSearchForm() {
     validateOnChange: true,
   });
 
-  const { value: cityOrigin, errorMessage: cityOriginError } = useField("cityOrigin");
-  const { value: cityDestination, errorMessage: cityDestinationError } = useField("cityDestination");
+  const { value: cityOrigin, errorMessage: cityOriginError } =
+    useField("cityOrigin");
+  const { value: cityDestination, errorMessage: cityDestinationError } =
+    useField("cityDestination");
   const { value: checkin, errorMessage: checkinError } = useField("checkin");
   const { value: checkout, errorMessage: checkoutError } = useField("checkout");
   const { value: guests, errorMessage: guestsError } = useField<number>(
@@ -31,6 +32,10 @@ export function useTourSearchForm() {
     console.log("Hotels:", result);
   });
 
+  const countGuests = computed(() => {
+    return guests.value + " نفر ";
+  });
+
   function increaseGuests() {
     guests.value++;
   }
@@ -38,6 +43,18 @@ export function useTourSearchForm() {
   function decreaseGuests() {
     if (guests.value > 1) guests.value--;
   }
+
+  const isRotating = ref(false);
+  const swapCities = () => {
+    isRotating.value = true;
+
+    setTimeout(() => {
+      isRotating.value = false;
+    }, 400);
+    const temp = cityOrigin.value;
+    cityOrigin.value = cityDestination.value;
+    cityDestination.value = temp;
+  };
 
   return {
     cityOrigin,
@@ -50,6 +67,9 @@ export function useTourSearchForm() {
     checkinError,
     checkoutError,
     guestsError,
+    countGuests,
+    swapCities,
+    isRotating,
     submit,
     increaseGuests,
     decreaseGuests,

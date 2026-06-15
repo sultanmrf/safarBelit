@@ -103,7 +103,6 @@ const totalResults = computed(() => {
 const isSelected = (id: string) => selectedTypes.value.includes(id);
 
 const toggleType = (id: string) => {
-    debugger;
   const index = selectedTypes.value.indexOf(id);
   if (index === -1) {
     selectedTypes.value.push(id);

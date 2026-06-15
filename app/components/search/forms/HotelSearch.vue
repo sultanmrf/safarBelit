@@ -10,6 +10,7 @@ const {
   checkinError,
   checkoutError,
   guestsError,
+  countGuests,
   increaseGuests,
   decreaseGuests,
   submit,
@@ -21,81 +22,77 @@ const listIcons = {
   iconUsers: "/images/icons/tedad-nafar.webp",
 };
 
-const countGuests = computed(() => {
-  return guests.value + " نفر ";
-});
+const formatDisplayDate = (date: string | undefined) => {
+  if (!date) return "";
 
-const people = [
-  { label: "Wade Cooper", value: "wade" },
-  { label: "Arlene Mccoy", value: "arlene" },
-  { label: "Devon Webb", value: "devon" },
-];
+  if (date.includes("/")) return date;
 
-const checkIn = ref("");
-
-const DatePicker = defineAsyncComponent(
-  () => import("vue3-persian-datetime-picker"),
-);
-const today = new Date().toISOString().split("T")[0];
+  try {
+    const gDate = new Date(date);
+    return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      numberingSystem: "latn",
+    }).format(gDate);
+  } catch (e) {
+    return date;
+  }
+};
 </script>
 
 <template>
-  <form class="space-y-5" @submit.prevent="submit">
-    <ClientOnly>
-      <PersianDatePicker v-model="checkIn" format="jYYYY/jMM/jDD" />
-    </ClientOnly>
+  <form class="form-section-search-hotel space-y-5" @submit.prevent="submit">
     <UiInputsSearchField
       v-model="city"
       placeholder="شهر مقصد یا هتل"
       :error="cityError"
+      type="select"
     >
       <template #icon>
         <IconsMap size="sm" icon-color="text-gray-2" />
       </template>
     </UiInputsSearchField>
 
-    <div class="grid grid-cols-2 gap-3">
-      <!-- <UiInputsSearchField
-        v-model="checkin"
-        placeholder="تاریخ ورود"
-        :error="checkinError"
-      >
-        <template #icon>
-          <NuxtImg :src="listIcons.iconDateIn" class="w-[16px] h-[19px]" />
-        </template>
-      </UiInputsSearchField> -->
-
-      <ClientOnly>
-        <DatePicker
-          v-model="checkIn"
+    <div class="form-section-hotel__date grid grid-cols-2 gap-3">
+      <div class="form-section-hotel__date__in">
+        <UiInputsSearchField
+          :model-value="formatDisplayDate(checkin)"
           placeholder="تاریخ ورود"
-          :min="today"
-          format="jYYYY jMMMM jDD"
-          display-format="jYYYY/jMM/jDD"
-          class="w-4 h-4.75"
+          :error="checkinError"
+          input-class="input-checkin"
+          readonly
+          @update:model-value="checkin = $event"
         >
-        <div slot="label">
-    <span style="font-size: 20px">«</span>
-    <span>END</span>
-    <span style="font-size: 20px">»</span>
-  </div>
-      </DatePicker>
-      </ClientOnly>
+          <template #icon>
+            <NuxtImg :src="listIcons.iconDateIn" class="w-4 h-4.75" />
+          </template>
+        </UiInputsSearchField>
 
-      <UiInputsSearchField
-        v-model="checkout"
-        placeholder="تاریخ خروج"
-        :error="checkoutError"
-      >
-        <template #icon>
-          <NuxtImg :src="listIcons.iconDateOut" class="w-[16px] h-[19px]" />
-        </template>
-      </UiInputsSearchField>
+        <UiDatePicker v-model="checkin" custom-input=".input-checkin" />
+      </div>
+
+      <div class="form-section-hotel__date__out">
+        <UiDatePicker v-model="checkout" custom-input=".input-checkout" />
+
+        <UiInputsSearchField
+          placeholder="تاریخ خروج"
+          input-class="input-checkout"
+          :error="checkoutError"
+          :model-value="formatDisplayDate(checkout)"
+          readonly
+          @update:model-value="checkout = $event"
+        >
+          <template #icon>
+            <NuxtImg :src="listIcons.iconDateOut" class="w-4 h-4.75" />
+          </template>
+        </UiInputsSearchField>
+      </div>
     </div>
 
     <UiInputsSearchField :error="guestsError" :disabled="true">
       <template #icon>
-        <NuxtImg :src="listIcons.iconUsers" class="w-[16px] h-[19px]" />
+        <NuxtImg :src="listIcons.iconUsers" class="w-4 h-4.75" />
         <span class="text-gray-2 absolute right-1 top-7 block text-nowrap">{{
           countGuests
         }}</span>

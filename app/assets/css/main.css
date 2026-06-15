@@ -17,7 +17,7 @@
   --gray-2-color: #959ea6;
   --gray-3-color: #f5f5f5;
 
-   --vpd-color-primary: #your-primary-color;
+  --vpd-color-primary: #your-primary-color;
   --vpd-color-primary-dark: #your-primary-dark;
 
   --vpd-font-family: "IRANSansX", sans-serif;
@@ -86,10 +86,6 @@ body {
   direction: rtl;
 }
 
-body.bg-home-body {
-  background-color: var(--primary-color);
-}
-
 body.bg-default-body {
   background-color: #ffffff;
 }
@@ -115,5 +111,25 @@ body.bg-default-body {
     -webkit-mask-repeat: no-repeat;
     mask-position: center top;
     -webkit-mask-position: center top;
+  }
+
+  .search-mask {
+    mask-image:
+      radial-gradient(circle at -1.7% 50%, transparent 36.8px, black 39px),
+      radial-gradient(circle at 101.7% 50%, transparent 36.8px, black 39px);
+
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in; 
+
+    mask-repeat: no-repeat;
+    -webkit-mask-image:
+      radial-gradient(circle at -1.7% 50%, transparent 36.8px, black 39px),
+      radial-gradient(circle at 101.7% 50%, transparent 36.8px, black 39px);
+  }
+}
+
+@media (max-width: 996px) {
+  body.bg-home-body {
+    background-color: var(--primary-color);
   }
 }

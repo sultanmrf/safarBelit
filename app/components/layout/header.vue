@@ -1,7 +1,6 @@
 <template>
-  <header class="header-root w-full bg-primary fixed z-10">
+  <div class="header-root w-full bg-primary fixed z-10">
     <div
-    v-if="route.path == '/'"
       class="header-container text-white mx-auto max-w-[1400px] px-4 flex flex-col items-center py-10"
     >
       <div class="header-logo-section flex items-center gap-2 mb-6">
@@ -100,9 +99,7 @@
         </div>
       </div>
     </div>
-
-    <LazyLayoutNavbar v-if="route.path !== '/'"/>
-  </header>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -112,7 +109,6 @@ const route = useRoute();
 const overlay = useOverlayManager();
 const storeUi = useUiStore();
 let search = ref<string | null>("");
-  
 const openOptions = (type: string) => {
   storeUi.typeSearchOpen = type;
   overlay.open("searchPanel");

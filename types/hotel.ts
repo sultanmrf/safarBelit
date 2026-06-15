@@ -1,6 +1,7 @@
 import type { BaseEntity } from "~~/types/base";
 
 export interface Hotel extends BaseEntity {
+  id: number;
   city: string;
   address: string;
   stars: number;

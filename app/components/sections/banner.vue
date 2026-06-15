@@ -23,7 +23,7 @@
     </template>
   </SwiperBaseSlider>
 
-<section class="section-banner w-full hidden lg:flex mx-auto px-4 flex-col gap-3" dir="rtl">
+<section class="section-banner w-full hidden lg:flex mx-auto flex-col gap-3" dir="rtl">
  
     <div class="section-banner__top-row grid grid-cols-1 lg:grid-cols-[1fr_0.30fr] gap-3">
  

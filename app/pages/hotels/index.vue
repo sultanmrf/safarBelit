@@ -74,7 +74,6 @@ const selectedFilterChips = computed(() => {
 
   if (filters.types?.length) {
     filters.types.forEach((type: string) => {
-      debugger;
       chips.push({
         label: hotelTypeLabels[type] ?? type,
         onRemove: async () => {

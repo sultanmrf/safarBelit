@@ -12,6 +12,9 @@ const {
   checkinError,
   checkoutError,
   guestsError,
+  countGuests,
+  swapCities,
+  isRotating,
   increaseGuests,
   decreaseGuests,
   submit,
@@ -23,31 +26,33 @@ const listIcons = {
   iconUsers: "/images/icons/tedad-nafar.webp",
 };
 
-const countGuests = computed(() => {
-  return guests.value + " نفر ";
-});
+const formatDisplayDate = (date: string | undefined) => {
+  if (!date) return "";
 
-const isRotating = ref(false);
+  if (date.includes("/")) return date;
 
-const swapCities = () => {
-  isRotating.value = true;
-
-  setTimeout(() => {
-    isRotating.value = false;
-  }, 400);
-  const temp = cityOrigin.value;
-  cityOrigin.value = cityDestination.value;
-  cityDestination.value = temp;
+  try {
+    const gDate = new Date(date);
+    return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      numberingSystem: "latn",
+    }).format(gDate);
+  } catch (e) {
+    return date;
+  }
 };
 </script>
 
 <template>
-  <form class="space-y-5" @submit.prevent="submit">
+  <form class="form-section-search-hotel space-y-5" @submit.prevent="submit">
     <div class="flex flex-col items-center relative gap-4">
       <UiInputsSearchField
         v-model="cityOrigin"
         placeholder="شهر مبدا"
         :error="cityOriginError"
+        type="select"
       >
         <template #icon>
           <IconsCircleFill size="sm" icon-color="text-gray-2" />
@@ -62,16 +67,14 @@ const swapCities = () => {
         class="p-1 absolute left-[30px] top-[45px] z-1 bg-white border border-gray-2 rounded-full hover:bg-white"
         :class="isRotating ? 'animate-rotate' : ''"
       >
-        <IconsSorting
-          size="md"
-          icon-color="text-dark"
-        />
+        <IconsSorting size="md" icon-color="text-dark" />
       </UButton>
 
       <UiInputsSearchField
         v-model="cityDestination"
         placeholder="شهر مقصد"
         :error="cityDestinationError"
+        type="select"
       >
         <template #icon>
           <IconsMap size="sm" icon-color="text-gray-2" />
@@ -79,31 +82,45 @@ const swapCities = () => {
       </UiInputsSearchField>
     </div>
 
-    <div class="grid grid-cols-2 gap-3">
-      <UiInputsSearchField
-        v-model="checkin"
-        placeholder="تاریخ ورود"
-        :error="checkinError"
-      >
-        <template #icon>
-          <NuxtImg :src="listIcons.iconDateIn" class="w-[16px] h-[19px]" />
-        </template>
-      </UiInputsSearchField>
+    <div class="form-section-hotel__date grid grid-cols-2 gap-3">
+      <div class="form-section-hotel__date__in">
+        <UiInputsSearchField
+          :model-value="formatDisplayDate(checkin)"
+          placeholder="تاریخ ورود"
+          :error="checkinError"
+          input-class="input-checkin"
+          readonly
+          @update:model-value="checkin = $event"
+        >
+          <template #icon>
+            <NuxtImg :src="listIcons.iconDateIn" class="w-4 h-4.75" />
+          </template>
+        </UiInputsSearchField>
 
-      <UiInputsSearchField
-        v-model="checkout"
-        placeholder="تاریخ خروج"
-        :error="checkoutError"
-      >
-        <template #icon>
-          <NuxtImg :src="listIcons.iconDateOut" class="w-[16px] h-[19px]" />
-        </template>
-      </UiInputsSearchField>
+        <UiDatePicker v-model="checkin" custom-input=".input-checkin" />
+      </div>
+
+      <div class="form-section-hotel__date__out">
+        <UiDatePicker v-model="checkout" custom-input=".input-checkout" />
+
+        <UiInputsSearchField
+          placeholder="تاریخ خروج"
+          input-class="input-checkout"
+          :error="checkoutError"
+          :model-value="formatDisplayDate(checkout)"
+          readonly
+          @update:model-value="checkout = $event"
+        >
+          <template #icon>
+            <NuxtImg :src="listIcons.iconDateOut" class="w-4 h-4.75" />
+          </template>
+        </UiInputsSearchField>
+      </div>
     </div>
 
     <UiInputsSearchField :error="guestsError" :disabled="true">
       <template #icon>
-        <NuxtImg :src="listIcons.iconUsers" class="w-[16px] h-[19px]" />
+        <NuxtImg :src="listIcons.iconUsers" class="w-4 h-4.75" />
         <span class="text-gray-2 absolute right-1 top-7 block text-nowrap">{{
           countGuests
         }}</span>
@@ -242,8 +259,12 @@ const swapCities = () => {
 
 <style>
 @keyframes rotateSwap {
-  0% { transform: rotate(0); }
-  100% { transform: rotate(180deg); }
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
 }
 
 .animate-rotate {
