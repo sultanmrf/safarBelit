@@ -9,7 +9,7 @@
     </header>
     <Loading v-if="isLoading" />
 
-    <main class="mx-auto max-w-[1400px] px-4 mt-[84px]">
+    <main class="mx-auto max-w-[1400px]  mt-[65px]">
       <NuxtPage />
     </main>
 

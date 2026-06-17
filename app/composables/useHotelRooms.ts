@@ -1,4 +1,3 @@
-// composables/useHotelRooms.ts
 import { useHotelRoomsRepository } from '~~/repositories/hotelRooms.repository'
 import { useDelayedLoader } from '~/composables/useDelayedLoader'
 import type { Room } from '~~/types/room'

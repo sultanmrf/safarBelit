@@ -61,7 +61,7 @@ const formatDisplayDate = (date: string | undefined) => {
           :model-value="formatDisplayDate(checkin)"
           placeholder="تاریخ ورود"
           :error="checkinError"
-          input-class="input-checkin"
+          input-class="input-villa-checkin"
           readonly
           @update:model-value="checkin = $event"
         >
@@ -70,15 +70,15 @@ const formatDisplayDate = (date: string | undefined) => {
           </template>
         </UiInputsSearchField>
 
-        <UiDatePicker v-model="checkin" custom-input=".input-checkin" />
+        <UiDatePicker v-model="checkin" custom-input=".input-villa-checkin" />
       </div>
 
       <div class="form-section-hotel__date__out">
-        <UiDatePicker v-model="checkout" custom-input=".input-checkout" />
+        <UiDatePicker v-model="checkout" custom-input=".input-villa-checkout" />
 
         <UiInputsSearchField
           placeholder="تاریخ خروج"
-          input-class="input-checkout"
+          input-class="input-villa-checkout"
           :error="checkoutError"
           :model-value="formatDisplayDate(checkout)"
           readonly

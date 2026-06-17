@@ -73,8 +73,6 @@ const formatDisplayDate = (date: string | undefined) => {
       </div>
 
       <div class="form-section-hotel__date__out">
-        <UiDatePicker v-model="checkout" custom-input=".input-checkout" />
-
         <UiInputsSearchField
           placeholder="تاریخ خروج"
           input-class="input-checkout"
@@ -87,6 +85,8 @@ const formatDisplayDate = (date: string | undefined) => {
             <NuxtImg :src="listIcons.iconDateOut" class="w-4 h-4.75" />
           </template>
         </UiInputsSearchField>
+
+        <UiDatePicker v-model="checkout" custom-input=".input-checkout" />
       </div>
     </div>
 

@@ -54,7 +54,6 @@
 
         <UButton
           block
-          :disabled="!room.isAvailable"
           class="room-card__cta bg-mokamel hover:bg-amber-400 text-gray-900 font-bold text-base rounded-xl py-3 cursor-pointer disabled:opacity-50"
         >
           رزرو اتاق

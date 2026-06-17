@@ -40,7 +40,7 @@
         :key="feat"
         class="hotel-card__feature rounded-full bg-gray-200 px-3 py-1 text-xs text-gray-700"
       >
-        {{ feat }}
+        {{ feat.title }}
       </span>
 
       <span
@@ -71,7 +71,7 @@
       </div>
     </div>
 
-    <UiBtnPrimary text="مشاهده اتاق ها و رزرو" />
+    <UiBtnPrimary text="مشاهده اتاق ها و رزرو" :to="'/hotels/mashhad/' + slug" />
   </div>
 </template>
 
@@ -79,6 +79,7 @@
 <script setup lang="ts">
 export type HotelCardVm = {
   title: string;
+  slug: string;
   thumbnail: string;
   stars: number;
   rating: number;

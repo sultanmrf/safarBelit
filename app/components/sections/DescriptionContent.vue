@@ -12,7 +12,8 @@
 
     <UButton
       variant="ghost"
-      class="justify-center text-dark-main font-semibold cursor-pointer hover:bg-transparent focus:bg-transparent"
+      color="primary"
+      class="justify-center text-primary font-semibold cursor-pointer hover:bg-transparent focus:bg-transparent active:bg-transparent"
       @click="showMoreContent = !showMoreContent"
     >
       <span v-if="!showMoreContent" class="flex items-center gap-1">

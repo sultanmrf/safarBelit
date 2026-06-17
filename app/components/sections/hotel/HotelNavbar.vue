@@ -1,15 +1,15 @@
 <template>
   <div
     ref="navbarEl"
-    class="sticky top-0 z-30 bg-white border-b border-gray-100 shadow-sm"
+    class="sticky top-16 z-5 h-11 bg-white border-b border-gray-100 shadow-sm"
     dir="rtl"
   >
-    <div class="flex items-center overflow-x-auto scrollbar-hide px-4">
+    <div class="flex items-center overflow-x-auto scrollbar-hide px-2">
       <button
         v-for="section in sections"
         :key="section.id"
         type="button"
-        class="flex-shrink-0 px-4 py-3.5 text-sm font-medium transition-all relative whitespace-nowrap"
+        class="flex-shrink-0 px-4 py-3 text-sm font-medium transition-all relative whitespace-nowrap"
         :class="
           activeSection === section.id
             ? 'text-primary font-bold'
@@ -19,10 +19,9 @@
       >
         {{ section.label }}
 
-        <!-- Active indicator -->
         <span
           v-if="activeSection === section.id"
-          class="absolute bottom-0 right-0 left-0 h-0.5 bg-primary rounded-full"
+          class="absolute bottom-0 right-0 left-0 h-[3px] bg-primary rounded-full"
         />
       </button>
     </div>

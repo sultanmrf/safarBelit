@@ -191,7 +191,7 @@ const formatDisplayDate = (date: string | undefined) => {
               <UiInputsSearchField
                 :model-value="formatDisplayDate(hotelCheckout)"
                 placeholder="تاریخ خروج"
-                input-class="input-hotle-checkout"
+                input-class="input-hotel-checkout"
                 :error="hotelCheckoutError"
                 readonly
                 @update:model-value="hotelCheckout = $event"
@@ -390,14 +390,14 @@ const formatDisplayDate = (date: string | undefined) => {
             <div class="md:col-span-2">
               <UiDatePicker
                 v-model="villaCheckin"
-                custom-input=".input-hotel-checkin"
+                custom-input=".input-villa-checkin"
               />
 
               <UiInputsSearchField
                 :model-value="formatDisplayDate(villaCheckin)"
                 placeholder="تاریخ ورود"
                 :error="villaCheckinError"
-                input-class="input-hotel-checkin"
+                input-class="input-villa-checkin"
                 readonly
                 @update:model-value="villaCheckin = $event"
               >
@@ -410,13 +410,13 @@ const formatDisplayDate = (date: string | undefined) => {
             <div class="md:col-span-2">
               <UiDatePicker
                 v-model="villaCheckout"
-                custom-input=".input-hotel-checkout"
+                custom-input=".input-villa-checkout"
               />
 
               <UiInputsSearchField
                 :model-value="formatDisplayDate(villaCheckout)"
                 placeholder="تاریخ خروج"
-                input-class="input-hotle-checkout"
+                input-class="input-villa-checkout"
                 :error="villaCheckoutError"
                 readonly
                 @update:model-value="villaCheckout = $event"
