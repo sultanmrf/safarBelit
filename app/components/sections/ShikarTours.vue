@@ -21,6 +21,7 @@
         label="مشاهده همه"
         color="neutral"
         variant="outline"
+        class="text-md"
       />
     </div>
 

@@ -2,13 +2,13 @@
   <ULink :to="link" class="hotel-card block">
     <UCard
       :ui="{ body: 'sm:p-0 p-0' }"
-      class="w-[225px] overflow-hidden bg-white ring-0 rounded-2xl"
+      class="w-[279px] overflow-hidden bg-white ring-0 rounded-2xl"
     >
       <NuxtImg
         :src="src"
         :alt="title"
         format="webp"
-        class="hotel-card__image w-[225px] h-[140px] object-cover rounded-2xl"
+        class="hotel-card__image w-[279px] h-[180px] object-cover rounded-2xl"
       />
 
       <div
@@ -28,7 +28,9 @@
         </span>
       </div>
 
-      <h3 class="hotel-card__title font-bold text-lg text-gray-800 mb-2 truncate">
+      <h3
+        class="hotel-card__title font-bold text-lg text-gray-800 mb-2 truncate"
+      >
         {{ title }}
       </h3>
 

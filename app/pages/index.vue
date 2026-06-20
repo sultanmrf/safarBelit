@@ -25,25 +25,25 @@
     @touchstart="startTouchDrag"
   >
     <div
-      class="h-full overflow-y-auto max-w-7xl mx-auto px-4 overflow-x-hidden pt-15 pb-[286px] lg:pb-0"
+      class="h-full overflow-y-auto max-w-7xl mx-auto px-4 overflow-x-hidden pt-15 pb-[110px] lg:pb-0"
     >
       <SectionsBanner />
 
-      <SectionsSelectionBasedOnPrice />
+      <!-- <SectionsSelectionBasedOnPrice /> -->
 
       <SectionsPopularCities />
 
       <SectionsShikarHotels />
 
-      <SectionsPopularTours />
+      <!-- <SectionsPopularTours /> -->
 
-      <SectionsShikarTours />
+      <!-- <SectionsShikarTours /> -->
 
-      <SectionsVilla />
+      <!-- <SectionsVilla /> -->
 
       <SectionsServices />
 
-      <SectionsBlog />
+      <!-- <SectionsBlog /> -->
 
       <SectionsDescriptionContent
         :title="content.title"
@@ -63,7 +63,7 @@
         />
       </section>
 
-      <SectionsLanding />
+      <!-- <SectionsLanding /> -->
 
       <LayoutFooter />
     </div>
@@ -81,21 +81,21 @@
   >
     <SectionsBanner />
 
-    <SectionsSelectionBasedOnPrice />
+    <!-- <SectionsSelectionBasedOnPrice /> -->
 
     <SectionsPopularCities />
 
     <SectionsShikarHotels />
 
-    <SectionsPopularTours />
+    <!-- <SectionsPopularTours /> -->
 
-    <SectionsShikarTours />
+    <!-- <SectionsShikarTours /> -->
 
-    <SectionsVilla />
+    <!-- <SectionsVilla /> -->
 
     <SectionsServices />
 
-    <SectionsBlog />
+    <!-- <SectionsBlog /> -->
 
     <SectionsDescriptionContent
       :title="content.title"
@@ -115,7 +115,7 @@
       />
     </section>
 
-    <SectionsLanding />
+    <!-- <SectionsLanding /> -->
   </div>
 </template>
 

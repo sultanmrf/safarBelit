@@ -2,10 +2,12 @@
   <section class="section-description-content flex flex-col gap-1 mb-8">
     <div
       class="overflow-hidden transition-all duration-1000 ease-in-out"
-      :class="showMoreContent ? 'max-h-[1000px]' : 'max-h-30'"
+      :class="showMoreContent ? 'max-h-[1000px]' : `${maxHight}`"
     >
-      <p :class="!showMoreContent ? 'line-clamp-4' : ''">
-        <span class="text-center block text-lg font-bold mb-3">{{ title }}</span>
+      <p :class="!showMoreContent ? `${linecClamp}` : ''">
+        <span class="text-center block text-lg font-bold mb-3">{{
+          title
+        }}</span>
         {{ description }}
       </p>
     </div>
@@ -30,10 +32,20 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{
-  title: string;
-  description: string;
-}>();
+const props = withDefaults(
+  defineProps<{
+    title?: string;
+    description: string;
+    maxHight?: string;
+    linecClamp?: string;
+  }>(),
+  {
+    title: "",
+    description: "d",
+    maxHight: "max-h-30",
+    linecClamp: "linec-clamp-4",
+  },
+);
 
 const valBtnMore = { title: "مشاهده بیشتر" };
 const valBtnLess = { title: "مشاهده کمتر" };

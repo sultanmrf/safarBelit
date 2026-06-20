@@ -1,8 +1,8 @@
 <template>
   <div
+    v-show="isVisible"
     ref="navbarEl"
-    class="sticky top-16 z-5 h-11 bg-white border-b border-gray-100 shadow-sm"
-    dir="rtl"
+    class="sticky z-5 h-11 bg-white top-16 shadow-sm"
   >
     <div class="flex items-center overflow-x-auto scrollbar-hide px-2">
       <button
@@ -30,67 +30,93 @@
 
 <script setup lang="ts">
 export interface NavSection {
-  id: string
-  label: string
+  id: string;
+  label: string;
 }
 
 const props = defineProps<{
-  sections: NavSection[]
-}>()
+  sections: NavSection[];
+  galleryId: string;
+}>();
 
-const navbarEl = ref<HTMLElement | null>(null)
-const activeSection = ref<string>(props.sections[0]?.id ?? '')
+const navbarEl = ref<HTMLElement | null>(null);
+const activeSection = ref<string>(props.sections[0]?.id ?? "");
+const isVisible = ref(false);
 
-// ── Scroll spy via IntersectionObserver ──────────────────────────────────────
-let observers: IntersectionObserver[] = []
+let observers: IntersectionObserver[] = [];
 
 function initObservers() {
-  cleanup()
+  cleanup();
 
   props.sections.forEach((section) => {
-    const el = document.getElementById(section.id)
-    if (!el) return
+    const el = document.getElementById(section.id);
+    if (!el) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          activeSection.value = section.id
+          activeSection.value = section.id;
         }
       },
       {
-        // Offset: trigger when section is in top 40% of viewport
-        rootMargin: '-20% 0px -60% 0px',
+        rootMargin: "-20% 0px -60% 0px",
         threshold: 0,
-      }
-    )
+      },
+    );
 
-    observer.observe(el)
-    observers.push(observer)
-  })
+    observer.observe(el);
+    observers.push(observer);
+  });
 }
 
 function cleanup() {
-  observers.forEach((obs) => obs.disconnect())
-  observers = []
+  observers.forEach((obs) => obs.disconnect());
+  observers = [];
 }
 
-// ── Scroll to section ─────────────────────────────────────────────────────────
 function scrollToSection(id: string) {
-  const el = document.getElementById(id)
-  if (!el) return
+  const el = document.getElementById(id);
+  if (!el) return;
 
-  const navHeight = navbarEl.value?.offsetHeight ?? 56
-  const top = el.getBoundingClientRect().top + window.scrollY - navHeight - 8
+  const navHeight = navbarEl.value?.offsetHeight ?? 56;
+  const top = el.getBoundingClientRect().top + window.scrollY - navHeight - 8;
 
-  window.scrollTo({ top, behavior: 'smooth' })
-  activeSection.value = id
+  window.scrollTo({ top, behavior: "smooth" });
+  activeSection.value = id;
 }
 
-// ── Lifecycle ────────────────────────────────────────────────────────────────
-onMounted(() => {
-  // Wait for DOM sections to render
-  nextTick(initObservers)
-})
+function handleScroll() {
+  if (!process.client) return;
 
-onBeforeUnmount(cleanup)
+  const galleryEl = document.getElementById(props.galleryId);
+  if (!galleryEl) return;
+
+  const galleryBottom = galleryEl.offsetTop + galleryEl.offsetHeight;
+  const isDesktop = window.innerWidth >= 996;
+
+  if (isDesktop) {
+    isVisible.value = window.scrollY > galleryBottom;
+  } else {
+    isVisible.value = true;
+  }
+}
+
+onMounted(() => {
+  nextTick(initObservers);
+
+  if (process.client) {
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll);
+  }
+});
+
+onBeforeUnmount(() => {
+  cleanup();
+
+  if (process.client) {
+    window.removeEventListener("scroll", handleScroll);
+    window.removeEventListener("resize", handleScroll);
+  }
+});
 </script>

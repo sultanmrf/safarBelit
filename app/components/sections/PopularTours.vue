@@ -36,7 +36,5 @@ const listCities = [
   { title: "اصفهان", link: "/tours/isfahan", src: "/images/tours/isfahan.jpg" },
   { title: "اصفهان", link: "/tours/isfahan", src: "/images/tours/isfahan.jpg" },
   { title: "اصفهان", link: "/tours/isfahan", src: "/images/tours/isfahan.jpg" },
-  { title: "اصفهان", link: "/tours/isfahan", src: "/images/tours/isfahan.jpg" },
-  { title: "اصفهان", link: "/tours/isfahan", src: "/images/tours/isfahan.jpg" },
 ];
 </script>

@@ -1,5 +1,20 @@
 import type { BaseEntity } from "~~/types/base";
 
+export type TransportType = "walking" | "car" | "public_transport" | "taxi";
+
+export interface Hotel extends BaseEntity {
+  id: number;
+  city: string;
+  // address: string;
+  stars: number;
+  amenities: HotelFacility[];
+  checkInTime: string;
+  checkOutTime: string;
+  description?: string;
+  isAvailable?: boolean;
+  location?: HotelLocation;
+}
+
 export interface HotelFacility {
   id: number;
   title: string;
@@ -7,16 +22,20 @@ export interface HotelFacility {
   type: "hotel" | "room";
 }
 
-export interface Hotel extends BaseEntity {
-  id: number;
-  city: string;
+export interface HotelDistance {
+  landmark: string;
+  distance: number;
+  distanceUnit?: "متر" | "کیلومتر";
+  time: number;
+  timeUnit?: "دقیقه";
+  transportType: TransportType;
+}
+
+export interface HotelLocation {
   address: string;
-  stars: number;
-  amenities: HotelFacility[];
-  checkInTime: string;
-  checkOutTime: string;
-  latitude?: number;
-  longitude?: number;
-  description?: string;
-  isAvailable?: boolean;
+  latitude: number;
+  longitude: number;
+  mapImageUrl?: string;
+  mapLink?: string;
+  distances: HotelDistance[];
 }

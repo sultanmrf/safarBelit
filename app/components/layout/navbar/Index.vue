@@ -43,12 +43,12 @@
           :ui="{
             link: `${items?.class}`,
             linkLabel:
-              'text-dark-main font-medium group-hover:text-primary transition-colors',
+              'text-dark-main font-medium group-hover:text-primary transition-colors ',
             linkTrailingIcon: 'text-dark-main/70',
             content:
               'w-60 bg-white shadow-xl border border-gray-100 rounded-xl',
             childList: 'flex flex-col gap-0 p-1',
-            childLinkLabel: 'text-dark-main hover:text-orange-600 font-normal',
+            childLinkLabel: 'text-dark-main hover:text-primary font-normal',
             childLink: 'px-4 py-2.5 hover:bg-gray-50 rounded-lg transition-all',
           }"
           dir="rtl"
@@ -73,15 +73,22 @@
       </div>
     </div>
 
-<!-- منوی موبایل -->
-<NavbarMobileMenu v-model:open="isMenuOpen" />
+    <!-- منوی موبایل -->
+    <NavbarMobileMenu v-model:open="isMenuOpen" />
 
-<!-- سرچ دسکتاپ -->
-<NavbarSearchModal v-if="!isMobile" v-model:open="isSearchOpen" @select="onSelectResult" />
+    <!-- سرچ دسکتاپ -->
+    <NavbarSearchModal
+      v-if="!isMobile"
+      v-model:open="isSearchOpen"
+      @select="onSelectResult"
+    />
 
-<!-- سرچ موبایل -->
-<NavbarSearchDrawer v-if="isMobile" v-model:open="isSearchOpen" @select="onSelectResult" />
-
+    <!-- سرچ موبایل -->
+    <NavbarSearchDrawer
+      v-if="isMobile"
+      v-model:open="isSearchOpen"
+      @select="onSelectResult"
+    />
   </div>
 </template>
 
@@ -128,7 +135,8 @@ const itemsMenuLg = ref<NavigationMenuItem[]>([
       { label: "تور شیراز", to: "/tours/shiraz" },
       { label: "تور کیش", to: "/tours/kish" },
     ],
-    class: "border-l border-gray-3 hidden lg:flex",
+    class:
+      "border-l border-gray-3 hidden lg:flex opacity-40 pointer-events-none cursor-not-allowed",
   },
   {
     label: "رزرو ویلا",
@@ -138,20 +146,19 @@ const itemsMenuLg = ref<NavigationMenuItem[]>([
       { label: "ویلا شیراز", to: "/villas/shiraz" },
       { label: "ویلا کیش", to: "/villas/kish" },
     ],
-    class: "border-l border-gray-3 hidden lg:flex",
+    class:
+      "border-l border-gray-3 hidden lg:flex opacity-40 pointer-events-none cursor-not-allowed",
   },
-  {
-    label: "مجله سفر‌بلیط",
-    to: "/blogs",
-    class: "border-l border-gray-3 hidden lg:flex",
-  },
-  {
-    label: "درباره ما",
-    to: "/about-us",
-    class: "border-l border-gray-3 hidden lg:flex",
-  },
-  { label: "تماس با ما", to: "/contact-us", class: "hidden lg:flex" },
+  // {
+  //   label: "مجله سفر‌بلیط",
+  //   to: "/blogs",
+  //   class: "border-l border-gray-3 hidden lg:flex",
+  // },
+  // {
+  //   label: "درباره ما",
+  //   to: "/about-us",
+  //   class: "border-l border-gray-3 hidden lg:flex",
+  // },
+  // { label: "تماس با ما", to: "/contact-us", class: "hidden lg:flex" },
 ]);
-
-
 </script>

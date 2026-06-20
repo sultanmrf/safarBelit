@@ -9,11 +9,8 @@
         }"
       >
         <template #default="{ item }">
-          <div class="before:content before:border-[1px] before:w-[25px] before:h-[28px] 
-          before:top-[26.1px] before:border-gray-400 before:absolute 
-          before:left-[-0.7rem] before:rounded-full before:z-2 after:content 
-          after:border-[1px] after:border-gray-400 after:w-[25px] after:h-[28px] after:top-[26.1px] after:absolute 
-          after:right-[-0.7rem] after:rounded-full after:z-2"
+          <div
+            class="before:content before:border-[1px] before:w-[25px] before:h-[28px] before:top-[26.1px] before:border-gray-400 before:absolute before:left-[-0.7rem] before:rounded-full before:z-2 after:content after:border-[1px] after:border-gray-400 after:w-[25px] after:h-[28px] after:top-[26.1px] after:absolute after:right-[-0.7rem] after:rounded-full after:z-2"
           >
             <div
               class="ticket-card rounded-lg flex items-center border border-gray-400 justify-between p-6 bg-gray-100 w-[300px] h-[80px] max-w-lg mx-auto"
@@ -41,34 +38,32 @@
 </template>
 
 <script setup lang="ts">
-
-import IconsHotel from '../icons/Hotel.vue'
+import IconsHotel from "../icons/Hotel.vue";
 
 let listServices = [
   {
     title: "پاسخگویی در لحظه",
-    description: "خیلی سریع رزروت رو انجام بده",
+    description: "خیلی سریع رزروت رو انجام بده.",
     icon: IconsHotel,
   },
   {
-    title: "پاسخگویی در لحظه",
-    description: "خیلی سریع رزروت رو انجام بده",
+    title: "تضمین کف قیمت",
+    description: "پایین تر قیمت رو بدون  واسطه بگیر.",
     icon: IconsHotel,
   },
   {
-    title: "پاسخگویی در لحظه",
-    description: "خیلی سریع رزروت رو انجام بده",
+    title: "تصاویر اختصاصی",
+    description: "تصاویر اتاق رو ببین و از کیفیتش مطمئن  شو.",
     icon: IconsHotel,
   },
   {
-    title: "پاسخگویی در لحظه",
-    description: "خیلی سریع رزروت رو انجام بده",
+    title: "مشاهده رایگان قبل از سفر",
+    description: "قبل از سفر راهنمایی تخصصی بگیر و با خیال راحت سفر کن.",
     icon: IconsHotel,
   },
 ];
 </script>
 <style>
-
 .section-services__body .swiper-slide {
   overflow: hidden;
 }
@@ -87,6 +82,5 @@ let listServices = [
       no-repeat,
     radial-gradient(var(--r) at 100% 50%, #0000 98%, #000) right / 51% 100%
       no-repeat;
-
 }
 </style>

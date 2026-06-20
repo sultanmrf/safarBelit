@@ -11,7 +11,7 @@
             class="object-contain w-[20px] h-[20px]"
           />
         </div>
-        <p class="text-sm sm:text-md mt-1 mt-1">
+        <p class="text-sm sm:text-md mt-1 mt-1 font-semibold">
           قیمت منصفانه نسبت به کیفیت و امکانات
         </p>
       </div>
@@ -21,6 +21,7 @@
         label="مشاهده همه"
         color="neutral"
         variant="outline"
+        class="text-md"
       />
     </div>
 
@@ -90,16 +91,6 @@ let listHotels = [
     price: "1,500,000",
     rate: 4.2,
     reviews: 50,
-    stars: 3,
-  },
-  {
-    link: "/search?q=LessThanOneMillion",
-    title: "هتل الماس 2 مشهد",
-    src: "/images/hotels/hotel2.webp",
-    address: "خیابان امام رضا 10",
-    price: "1,500,000",
-    rate: 4.8,
-    reviews: 60,
     stars: 3,
   },
 ];

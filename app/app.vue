@@ -5,15 +5,19 @@
         class="mx-auto fixed top-0 left-0 w-full"
         v-if="isMobile && route.path == '/'"
       />
-      <LazyLayoutNavbar v-if="(!isMobile && route.path == '/') || route.path !== '/'"/>
+      <LazyLayoutNavbar
+        v-if="(!isMobile && route.path == '/') || route.path !== '/'"
+      />
     </header>
     <Loading v-if="isLoading" />
 
-    <main class="mx-auto max-w-[1400px]  mt-[65px]">
+    <main class="mx-auto max-w-[1250px] mt-[65px]">
       <NuxtPage />
     </main>
 
-    <LayoutFooter v-if="(!isMobile && route.path == '/') || route.path !== '/'"/>
+    <LayoutFooter
+      v-if="(!isMobile && route.path == '/') || route.path !== '/'"
+    />
     <SearchPanel />
   </UApp>
 </template>

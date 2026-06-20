@@ -33,7 +33,6 @@
 
     <p class="hotel-card__address text-sm text-gray-600 my-2">{{ address }}</p>
 
-    <!-- ✅ 2) amenities: محدودسازی ارتفاع تا کارت بهم نریزد -->
     <div class="hotel-card__features mt-3 max-h-16 overflow-auto flex flex-wrap gap-2">
       <span
         v-for="feat in amenities"

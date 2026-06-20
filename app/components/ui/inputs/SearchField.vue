@@ -85,7 +85,7 @@ let errorClass = "border border-red-600 placeholder:text-[12px]";
           'bg-[#F9FAFC]',
           'focus:outline-none',
           inputClass,
-          error ? errorClass : 'border border-neutral-400',
+          error ? errorClass : 'border border-neutral-400 placeholder:text-sm ',
         ]"
       />
 

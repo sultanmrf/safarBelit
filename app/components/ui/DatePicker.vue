@@ -3,7 +3,9 @@
     <DatePicker
       v-model="model"
       v-bind="pickerConfig"
+      :custom-input="customInput"
       @change="handleChange"
+      :popover-auto-placement="false"
       append-to="body"
     />
 
@@ -51,3 +53,5 @@ const handleChange = (val: any) => {
   emit("change", val);
 };
 </script>
+
+<style></style>

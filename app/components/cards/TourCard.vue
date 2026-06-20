@@ -2,7 +2,7 @@
   <ULink :to="link" class="text-dark-main hover:text-dark-main w-max block">
     <UCard
       :ui="{ body: 'sm:p-0 p-0' }"
-      class="p-0 overflow-hidden flex flex-col bg-white ring-0 w-max"
+      class="w-max p-0 overflow-hidden flex flex-col bg-white ring-0"
     >
       <NuxtImg
         :src="src"

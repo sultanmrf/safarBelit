@@ -74,22 +74,25 @@ const tabs = [
     id: SearchType.HOTEL,
     label: "هتل",
     icon: IconSort,
+    colorText: "text-white",
     color: "bg-blue-600",
-    active: "shadow-blue-200",
+    active: "shadow-blue-500 text-white",
   },
   {
     id: SearchType.TOUR,
     label: "تور",
     icon: IconSuitcase,
-    color: "bg-amber-500",
-    active: "shadow-amber-500",
+    colorText: "text-main-dark",
+    color: "bg-mokamel",
+    active: "shadow-mokamel",
   },
   {
     id: SearchType.VILLA,
     label: "ویلا",
     icon: IconSuitcase,
-    color: "bg-gray-400",
-    active: "shadow-gray-400",
+    colorText: "text-main-dark",
+    color: "bg-gray-1",
+    active: "shadow-gray-1 !text-dark",
   },
 ];
 
@@ -114,7 +117,7 @@ const formatDisplayDate = (date: string | undefined) => {
 
 <template>
   <div
-    class="relative w-full max-w-[75rem] mx-auto py-10 before:content search-mask before:border-[1px] before:w-[60px] before:h-[68px] before:top-[35.8%] before:border-gray-1 before:absolute before:left-[-2.6rem] before:rounded-full before:z-2 after:content after:border-[1px] after:border-gray-1 after:w-[60px] after:h-[68px] after:top-[35.8%] after:absolute after:right-[-2.6rem] after:rounded-full after:z-2"
+    class="relative w-full max-w-[71.5rem] mx-auto py-10 before:content search-mask before:border-[1px] before:w-[60px] before:h-[68px] before:top-[35.8%] before:border-gray-1 before:absolute before:left-[-2.6rem] before:rounded-full before:z-2 after:content after:border-[1px] after:border-gray-1 after:w-[60px] after:h-[68px] after:top-[35.8%] after:absolute after:right-[-2.6rem] after:rounded-full after:z-2"
   >
     <div class="flex items-center gap-2 absolute z-1 top-[17px] ms-10">
       <button
@@ -124,17 +127,17 @@ const formatDisplayDate = (date: string | undefined) => {
         :class="[
           'flex items-center gap-2 px-6 py-2 rounded-xl transition-all duration-300 font-bold',
           activeTab === tab.id
-            ? `${tab.color} text-white shadow-md ${tab.active}`
-            : `${tab.color} text-white hover:${tab.color}/60`,
+            ? `${tab.color} shadow-md ${tab.active}`
+            : `${tab.color} hover:${tab.color}/60`,
         ]"
       >
-        <component :is="tab.icon" size="sm" icon-color="text-white" />
+        <component :is="tab.icon" size="sm" :icon-color="tab.colorText" />
         <span>{{ tab.label }}</span>
       </button>
     </div>
 
     <div
-      class="bg-white rounded-2xl border border-gray-1 p-10 relative overflow-visible"
+      class="bg-white rounded-2xl border border-gray-1 p-10 pt-[50px] relative overflow-visible"
     >
       <Transition
         mode="out-in"
@@ -402,7 +405,10 @@ const formatDisplayDate = (date: string | undefined) => {
                 @update:model-value="villaCheckin = $event"
               >
                 <template #icon>
-                  <NuxtImg :src="listIcons.iconVillaDateIn" class="w-4 h-4.75" />
+                  <NuxtImg
+                    :src="listIcons.iconVillaDateIn"
+                    class="w-4 h-4.75"
+                  />
                 </template>
               </UiInputsSearchField>
             </div>
@@ -422,7 +428,10 @@ const formatDisplayDate = (date: string | undefined) => {
                 @update:model-value="villaCheckout = $event"
               >
                 <template #icon>
-                  <NuxtImg :src="listIcons.iconVillaDateOut" class="w-4 h-4.75" />
+                  <NuxtImg
+                    :src="listIcons.iconVillaDateOut"
+                    class="w-4 h-4.75"
+                  />
                 </template>
               </UiInputsSearchField>
             </div>

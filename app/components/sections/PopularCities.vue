@@ -29,9 +29,7 @@ const listCities = [
   { title: "تهران", link: "/hotels/tehran", src: "/images/cities/tehran.jpg" },
   { title: "کیش", link: "/hotels/kish", src: "/images/cities/kish.jpg" },
   { title: "شیراز", link: "/hotels/shiraz", src: "/images/cities/shiraz.jpg" },
-  { title: "شیراز", link: "/hotels/shiraz", src: "/images/cities/shiraz.jpg" },
-  { title: "شیراز", link: "/hotels/shiraz", src: "/images/cities/shiraz.jpg" },
-  { title: "شیراز", link: "/hotels/shiraz", src: "/images/cities/shiraz.jpg" },
-  { title: "شیراز", link: "/hotels/shiraz", src: "/images/cities/shiraz.jpg" },
+  { title: "شمال", link: "/hotels/shomal", src: "/images/cities/shiraz.jpg" },
+  { title: "قشم", link: "/hotels/gheshm", src: "/images/cities/shiraz.jpg" },
 ];
 </script>

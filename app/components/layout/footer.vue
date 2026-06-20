@@ -5,7 +5,9 @@
   >
     <div class="container mx-auto max-w-[1400px] px-4">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-2">
-        <div class="md:col-span-5 flex flex-col items-start text-right lg:border-none border-b border-gray-200 pb-6 lg:pb-0">
+        <div
+          class="md:col-span-5 flex flex-col items-start text-right lg:border-none border-b border-gray-200 pb-6 lg:pb-0"
+        >
           <div class="flex items-center gap-2 mb-4">
             <NuxtImg
               src="/images/logo/logo-type.webp"
@@ -21,20 +23,21 @@
           </p>
         </div>
 
-        <div class="md:col-span-7 grid grid-cols-3 gap-4">
+        <div class="md:col-span-6 grid grid-cols-3 gap-4 lg:ms-6">
           <nav
             v-for="col in footerCols"
             :key="col.title"
             class="flex flex-col items-start"
           >
-            <p class="text-base font-bold text-gray-900 mb-4">
+            <p class="text-md lg:text-lg font-bold text-gray-900 mb-4">
               {{ col.title }}
             </p>
             <ul class="space-y-3">
               <li v-for="item in col.items" :key="item.title">
                 <NuxtLink
                   :to="item.link"
-                  class="text-sm text-gray-600 hover:text-blue-600 transition-colors"
+                  class="text-sm lg:text-md text-gray-600 hover:text-blue-600 transition-colors"
+                  :class="item.class"
                 >
                   {{ item.title }}
                 </NuxtLink>
@@ -107,36 +110,96 @@ const footerCols = [
   {
     title: "سفر بلیط",
     items: [
-      { title: "درباره ما", link: "/about-us" },
-      { title: "تماس با ما", link: "/contact-us" },
-      { title: "مجله سفر بلیط", link: "/blogs" },
-      { title: "فرصت‌های شغلی", link: "/working" },
+      {
+        title: "درباره ما",
+        link: "/about-us",
+        class: "opacity-50 pointer-events-none cursor-not-allowed",
+      },
+      {
+        title: "تماس با ما",
+        link: "/contact-us",
+        class: "opacity-50 pointer-events-none cursor-not-allowed",
+      },
+      {
+        title: "مجله سفر بلیط",
+        link: "/blogs",
+        class: "opacity-50 pointer-events-none cursor-not-allowed",
+      },
+      {
+        title: "فرصت‌های شغلی",
+        link: "/working",
+        class: "opacity-50 pointer-events-none cursor-not-allowed",
+      },
     ],
   },
   {
     title: "خدمات",
     items: [
-      { title: "رزرو هتل", link: "/hotels" },
-      { title: "رزرو تور", link: "/tours" },
-      { title: "رزرو ویلا", link: "/villas" },
-      { title: "پشتیبانی", link: "/support" },
+      {
+        title: "رزرو هتل",
+        link: "/hotels",
+        class: "",
+      },
+      {
+        title: "رزرو تور",
+        link: "/tours",
+        class: "opacity-50 pointer-events-none cursor-not-allowed",
+      },
+      {
+        title: "رزرو ویلا",
+        link: "/villas",
+        class: "opacity-50 pointer-events-none cursor-not-allowed",
+      },
+      {
+        title: "پشتیبانی",
+        link: "/support",
+        class: "opacity-50 pointer-events-none cursor-not-allowed",
+      },
     ],
   },
   {
     title: "راهنمایی",
     items: [
-      { title: "چگونه رزرو کنیم؟", link: "/help/reserve" },
-      { title: "چگونه به سفربلیط اعتماد کنیم؟", link: "/help/trust" },
-      { title: "سوالات متداول", link: "/faq" },
+      {
+        title: "چگونه رزرو کنیم؟",
+        link: "/help/reserve",
+        class: "opacity-50 pointer-events-none cursor-not-allowed",
+      },
+      {
+        title: "چگونه به سفربلیط اعتماد کنیم؟",
+        link: "/help/trust",
+        class: "opacity-50 pointer-events-none cursor-not-allowed",
+      },
+      {
+        title: "سوالات متداول",
+        link: "/faq",
+        class: "opacity-50 pointer-events-none cursor-not-allowed",
+      },
     ],
   },
 ];
 
 const socialLinks = [
-  { label: "Youtube", href: "#", src: "/images/icons/youtube.webp" },
-  { label: "Aparat", href: "#", src: "/images/icons/aparat.webp" },
-  { label: "LinkedIn", href: "#", src: "/images/icons/linkedin.webp" },
-  { label: "Instagram", href: "#", src: "/images/icons/instagram.webp" },
+  {
+    label: "Youtube",
+    href: "https://www.youtube.com/@SafarBelit",
+    src: "/images/icons/youtube.webp",
+  },
+  {
+    label: "Aparat",
+    href: "https://www.aparat.com/safarbelit",
+    src: "/images/icons/aparat.webp",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/safarbelit",
+    src: "/images/icons/linkedin.webp",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/safarbelit",
+    src: "/images/icons/instagram.webp",
+  },
 ];
 
 const trustBadges = [

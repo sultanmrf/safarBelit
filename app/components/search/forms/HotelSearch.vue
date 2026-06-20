@@ -56,6 +56,8 @@ const formatDisplayDate = (date: string | undefined) => {
 
     <div class="form-section-hotel__date grid grid-cols-2 gap-3">
       <div class="form-section-hotel__date__in">
+        <UiDatePicker v-model="checkin" custom-input=".input-checkin" />
+
         <UiInputsSearchField
           :model-value="formatDisplayDate(checkin)"
           placeholder="تاریخ ورود"
@@ -68,8 +70,6 @@ const formatDisplayDate = (date: string | undefined) => {
             <NuxtImg :src="listIcons.iconDateIn" class="w-4 h-4.75" />
           </template>
         </UiInputsSearchField>
-
-        <UiDatePicker v-model="checkin" custom-input=".input-checkin" />
       </div>
 
       <div class="form-section-hotel__date__out">
