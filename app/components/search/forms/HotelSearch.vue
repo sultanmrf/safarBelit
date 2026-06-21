@@ -230,7 +230,7 @@ const formatDisplayDate = (date: string | undefined) => {
 </template>
 
 <style>
-.u-popover-container {
+/* .u-popover-container {
   z-index: 9999 !important;
-}
+} */
 </style>

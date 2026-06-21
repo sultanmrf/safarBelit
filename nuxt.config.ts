@@ -4,9 +4,45 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: {
-        dir: "rtl",
         lang: "fa",
+        dir: "rtl",
       },
+
+      meta: [
+        { charset: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: "#192aea" },
+
+        { name: "robots", content: "index, follow" },
+        { name: "apple-mobile-web-app-title", content: "سفربلیط" },
+        { name: "application-name", content: "سفربلیط" },
+      ],
+
+      link: [
+        {
+          rel: "icon",
+          type: "image/x-icon",
+          href: "/images/favicon/favicon.ico",
+        },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "32x32",
+          href: "/images/favicon/favicon-32x32.png",
+        },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "16x16",
+          href: "/images/favicon/favicon-16x16.png",
+        },
+        {
+          rel: "apple-touch-icon",
+          sizes: "180x180",
+          href: "/images/favicon/apple-touch-icon.png",
+        },
+      ],
+      titleTemplate: "%s | سفربلیط",
     },
   },
   modules: [

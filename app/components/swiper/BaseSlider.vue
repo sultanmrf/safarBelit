@@ -1,18 +1,14 @@
 <template>
   <div class="base-slider relative overflow-hidden">
     <div class="absolute bottom-5 left-2 z-2" v-if="props.autoplay && timer">
-      <div class="relative w-10 h-10 flex items-center justify-center"
-      >
-        <div
-          class="absolute inset-0 bg-white rounded-full shadow"
-        ></div>
+      <div class="relative w-10 h-10 flex items-center justify-center">
+        <div class="absolute inset-0 bg-white rounded-full shadow"></div>
 
-        <svg
-          class="absolute -rotate-90 w-10 h-10"
-          viewBox="0 0 36 36"
-        >
+        <svg class="absolute -rotate-90 w-10 h-10" viewBox="0 0 36 36">
           <circle
-            cx="18" cy="18" r="16"
+            cx="18"
+            cy="18"
+            r="16"
             stroke="black"
             stroke-width="2"
             fill="transparent"
@@ -74,17 +70,17 @@ const props = withDefaults(defineProps<SliderProps<any>>(), {
   spaceBetween: 12,
   autoplay: false,
   loop: false,
-  timer: false
+  timer: false,
 });
 
 const modules: SwiperOptions["modules"] = [Pagination, Autoplay, Navigation];
 
 const countdown = ref(0);
-const progressStroke = ref(100); 
+const progressStroke = ref(100);
 
 function onAutoplayTimeLeft(swiper: any, time: number, progress: number) {
   countdown.value = Math.ceil(time / 1000);
-  progressStroke.value = progress * 100; 
+  progressStroke.value = progress * 100;
 }
 </script>
 

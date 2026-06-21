@@ -130,6 +130,66 @@ const mapHotelCard = (hotel: Hotel) => ({
   price: hotel.price,
   discountPrice: hotel.discountPrice ?? hotel.discountPrice,
 });
+
+const route = useRoute();
+const citySlug = computed(() => route.params.CitySlug as string);
+
+const cityData: Record<string, { name: string; province?: string }> = {
+  mashhad: { name: "مشهد", province: "خراسان رضوی" },
+  tehran: { name: "تهران", province: "تهران" },
+  isfahan: { name: "اصفهان", province: "اصفهان" },
+  shiraz: { name: "شیراز", province: "فارس" },
+  tabriz: { name: "تبریز", province: "آذربایجان شرقی" },
+  kish: { name: "کیش", province: "هرمزگان" },
+  qeshm: { name: "قشم", province: "هرمزگان" },
+  yazd: { name: "یزد", province: "یزد" },
+  rasht: { name: "رشت", province: "گیلان" },
+  kermanshah: { name: "کرمانشاه", province: "کرمانشاه" },
+};
+
+const currentCity = computed(() => {
+  return cityData[citySlug.value] || { name: citySlug.value };
+});
+
+useSeoMeta({
+  title: `رزرو هتل ${currentCity.value.name} | بهترین هتل‌های ${currentCity.value.name}`,
+  description: `رزرو آنلاین هتل در ${currentCity.value.name} با بهترین قیمت و تخفیف ویژه. مقایسه امکانات، قیمت و موقعیت هتل‌های ${currentCity.value.name}. انتخاب و رزرو آسان هتل ${currentCity.value.name} در سفربلیط`,
+  ogTitle: `رزرو هتل ${currentCity.value.name} | سفربلیط`,
+  ogDescription: `بهترین هتل‌های ${currentCity.value.name} با قیمت مناسب و امکانات کامل. رزرو آنلاین و آسان`,
+  ogImage: `https://safarbelit.ir/images/cities/${citySlug.value}-hotels.jpg`,
+  ogUrl: `https://safarbelit.ir/hotels/${citySlug.value}`,
+  ogType: "website",
+  ogSiteName: "سفربلیط",
+  ogLocale: "fa_IR",
+  twitterCard: "summary_large_image",
+  twitterTitle: `رزرو هتل ${currentCity.value.name} | سفربلیط`,
+  twitterDescription: `بهترین هتل‌های ${currentCity.value.name} با قیمت مناسب و امکانات کامل`,
+  twitterImage: `https://safarbelit.ir/images/cities/${citySlug.value}-hotels.jpg`,
+  robots: "index, follow",
+});
+
+useHead({
+  link: [
+    {
+      rel: "canonical",
+      href: `https://safarbelit.ir/hotels/${citySlug.value}`,
+    },
+  ],
+  meta: [
+    {
+      name: "keywords",
+      content: `رزرو هتل ${currentCity.value.name}, هتل ${currentCity.value.name}, قیمت هتل ${currentCity.value.name}, هتل ارزان ${currentCity.value.name}, تخفیف هتل ${currentCity.value.name}, بهترین هتل ${currentCity.value.name}, رزرو آنلاین هتل ${currentCity.value.name}`,
+    },
+    {
+      property: "geo.region",
+      content: "IR",
+    },
+    {
+      property: "geo.placename",
+      content: currentCity.value.name,
+    },
+  ],
+});
 </script>
 
 <template>

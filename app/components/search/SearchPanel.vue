@@ -12,7 +12,6 @@ const isVisible = computed({
 });
 
 let typeSearchOpen = computed(() => storeUi.typeSearchOpen);
-
 </script>
 
 <template>
@@ -25,9 +24,9 @@ let typeSearchOpen = computed(() => storeUi.typeSearchOpen);
               variant="ghost"
               color="neutral"
               @click="isVisible = false"
-           :ui="{
-    base: '!p-0'
-  }"
+              :ui="{
+                base: '!p-0',
+              }"
             >
               <IconsArrowRight size="md" icon-color="text-dark" />
             </UButton>
@@ -41,7 +40,6 @@ let typeSearchOpen = computed(() => storeUi.typeSearchOpen);
             <span class="font-bold text-md" v-if="typeSearchOpen == 'villa'"
               >رزرو ویلا و باغ ویلا</span
             >
-
           </div>
         </template>
 
@@ -50,7 +48,6 @@ let typeSearchOpen = computed(() => storeUi.typeSearchOpen);
         <TourSearch v-if="typeSearchOpen == 'tour'" />
 
         <VillaSearch v-if="typeSearchOpen == 'villa'" />
-
       </UCard>
     </template>
   </USlideover>

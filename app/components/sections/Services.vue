@@ -24,7 +24,7 @@
               ></div>
 
               <div class="flex flex-col gap-1">
-                <h3 class="text-lg">
+                <h3 class="text-[1rem] text-nowrap">
                   {{ item.title }}
                 </h3>
                 <p class="text-gray-600 text-sm">{{ item.description }}</p>

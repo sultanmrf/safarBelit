@@ -120,10 +120,8 @@ if (selectedHotel.value) {
   await fetchRoomsBySlug(selectedHotel.value.slug);
 }
 
-// --- Retry ---
 const retry = () => fetchHotelBySlug(slug.value);
 
-// --- Navbar Sections ---
 const navSections = [
   { id: "about", label: "معرفی" },
   { id: "amenities", label: "امکانات" },
@@ -143,6 +141,5 @@ useHead({
   ],
 });
 
-// --- Cleanup ---
 onUnmounted(() => clearSelectedHotel());
 </script>
