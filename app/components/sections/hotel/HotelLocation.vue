@@ -1,5 +1,5 @@
 <template>
-  <section class="section-location space-y-4" v-if="location">
+  <section class="section-location space-y-4" v-if="location" id="location">
     <div class="section-location__header">
       <h2 class="text-xl font-semibold text-gray-4 mb-3">
         موقعیت مکانی {{ title }}
@@ -57,7 +57,7 @@
                 {{ distance.landmark }}
               </p>
               <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                {{ formatDistance(distance.distance) }} • {{ distance.time }}
+                {{ distance.time }}
                 {{ distance.timeUnit || "دقیقه" }}
               </p>
             </div>

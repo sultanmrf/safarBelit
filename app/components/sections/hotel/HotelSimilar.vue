@@ -10,53 +10,54 @@
         </p>
       </div>
 
-      <div class="similar-hotels__list space-y-4">
-        <div
-          v-for="hotel in hotels"
-          :key="hotel.id"
-          class="similar-hotels__item flex items-center justify-between gap-4 bg-white rounded-2xl p-4 shadow-sm border-gray-100"
-        >
+      <div class="similar-hotels__list space-y-4 grid grid-cols-2 gap-4">
+        <NuxtLink v-for="hotel in hotels" :to="hotel.href" :key="hotel.id">
           <div
-            class="similar-hotels__image-wrapper w-36 h-36 flex-shrink-0 rounded-xl overflow-hidden"
+            class="similar-hotels__item flex items-center justify-between gap-4 bg-white rounded-2xl p-4 shadow-sm border-gray-100 m-0"
           >
-            <NuxtImg
-              :src="hotel.image"
-              :alt="hotel.name"
-              class="similar-hotels__image w-full h-full object-cover"
-              width="144"
-              height="144"
-              loading="lazy"
-            />
-          </div>
-          <div class="similar-hotels__info flex-1 text-right">
-            <h3
-              class="similar-hotels__name text-xl md:text-2xl font-bold text-gray-900 mb-1"
+            <div
+              class="similar-hotels__image-wrapper w-36 h-36 flex-shrink-0 rounded-xl overflow-hidden"
             >
-              {{ hotel.name }}
-            </h3>
-            <p class="similar-hotels__stars text-base text-gray-700 mb-6">
-              ★ {{ hotel.stars }} ستاره
-            </p>
-            <div class="similar-hotels__footer items-center justify-between">
-              <div
-                class="similar-hotels__price flex flex-row-reverse items-baseline justify-between gap-1"
+              <NuxtImg
+                :src="hotel.image"
+                :alt="hotel.name"
+                class="similar-hotels__image w-full h-full object-cover"
+                width="144"
+                height="144"
+                loading="lazy"
+              />
+            </div>
+            <div class="similar-hotels__info flex-1 text-right">
+              <h3
+                class="similar-hotels__name text-xl md:text-2xl font-bold text-gray-900 mb-1"
               >
-                <span
-                  class="similar-hotels__price-amount text-2xl font-bold text-gray-900"
+                {{ hotel.name }}
+              </h3>
+              <p class="similar-hotels__stars text-base text-gray-700 mb-6">
+                ★ {{ hotel.stars }} ستاره
+              </p>
+              <div class="similar-hotels__footer items-center justify-between">
+                <div
+                  class="similar-hotels__price flex flex-row-reverse items-baseline justify-between gap-1"
                 >
-                  {{ hotel.price }}
-                  <span class="similar-hotels__price-unit text-sm text-gray-500"
-                    >تومان</span
+                  <span
+                    class="similar-hotels__price-amount text-2xl font-bold text-gray-900"
                   >
-                </span>
+                    {{ hotel.price }}
+                    <span
+                      class="similar-hotels__price-unit text-sm text-gray-500"
+                      >تومان</span
+                    >
+                  </span>
 
-                <span class="similar-hotels__meta text-sm text-gray-400">
-                  {{ hotel.nights }} شب، {{ hotel.guests }} نفر
-                </span>
+                  <span class="similar-hotels__meta text-sm text-gray-400">
+                    {{ hotel.nights }} شب، {{ hotel.guests }} نفر
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </NuxtLink>
       </div>
     </div>
   </section>
@@ -71,6 +72,7 @@ interface Hotel {
   nights: number;
   guests: number;
   image: string;
+  href: string;
 }
 
 const hotels: Hotel[] = [
@@ -82,6 +84,7 @@ const hotels: Hotel[] = [
     nights: 1,
     guests: 2,
     image: "/images/hotels/hotel3.webp",
+    href: "/hotels/mashhad/...",
   },
   {
     id: 2,
@@ -91,6 +94,27 @@ const hotels: Hotel[] = [
     nights: 1,
     guests: 2,
     image: "/images/hotels/hotel1.webp",
+    href: "/hotels/mashhad/...",
+  },
+  {
+    id: 2,
+    name: "هتل الماس ۲ مشهد",
+    stars: 5,
+    price: "۱٬۴۸۰٬۰۰",
+    nights: 1,
+    guests: 2,
+    image: "/images/hotels/hotel1.webp",
+    href: "/hotels/mashhad/...",
+  },
+  {
+    id: 2,
+    name: "هتل الماس ۲ مشهد",
+    stars: 5,
+    price: "۱٬۴۸۰٬۰۰",
+    nights: 1,
+    guests: 2,
+    image: "/images/hotels/hotel1.webp",
+    href: "/hotels/mashhad/...",
   },
 ];
 </script>

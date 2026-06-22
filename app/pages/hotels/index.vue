@@ -7,6 +7,7 @@ import BookingSummaryCard from "~/components/cards/BookingSummaryCard.vue";
 import type { Hotel } from "~~/types/hotel";
 import type { HotelFilters } from "~~/types/filter";
 import HotelCardSkeleton from "~/components/skeleton/HotelCardSkeleton.vue";
+import { useHotelsSeo } from "~/composables/seo/useHotelsSeo";
 
 const items: BreadcrumbItem[] = [
   { label: "رزرو هتل", to: "/hotels" },
@@ -18,6 +19,9 @@ const content = {
   descrition:
     "سفر همیشه با خودش یک «حال خوش» داره، با لبریز از انرژی هستی و دل به جاده می‌زنی یا سفر می‌کنی تا این «حال خوش» را در جایی دورتر و زیر آسمانی آبی‌تر پیدا کنی. اگر اینجایی، یعنی به دنبال همین «حال خوش سفر» آمده‌ای! اینجا دستت برای اجاره ویلا در هر جای ایران، از شمال تا جنوب، از شرق تا غرب ایران زیبا و با هر امکاناتی باز است؛ به فکر اجاره ویلا در شمال برای خوشگذرانی لب دریا هستی؟ یک کلبه جنگلی دنج یا ویلا استخردار برای سفر با دوستان می‌خواهی؟…",
 };
+
+const { setupSeo, breadcrumbItems } = useHotelsSeo();
+setupSeo();
 
 const { filters, applyFilters, resetFilters, priceRange } = useFilters();
 const { hotels, pending, error, fetchHotels } = useHotels();
@@ -124,46 +128,10 @@ const mapHotelCard = (hotel: Hotel) => ({
   stars: hotel.stars,
   rating: hotel.rating,
   reviewCount: hotel.reviewCount ?? hotel.reviewCount ?? 0,
-  address: hotel.address,
+  address: hotel.location?.address,
   amenities: hotel.amenities ?? hotel.amenities ?? [],
   price: hotel.price,
   discountPrice: hotel.discountPrice ?? hotel.discountPrice,
-});
-
-useSeoMeta({
-  title: "رزرو هتل در ایران | جستجو و مقایسه قیمت هتل",
-  description:
-    "رزرو آنلاین هتل در تمام شهرهای ایران با بهترین قیمت. مقایسه هتل‌ها براساس امکانات، موقعیت و نظرات کاربران. تخفیف ویژه رزرو هتل در سفربلیط",
-  ogTitle: "رزرو هتل در ایران | سفربلیط",
-  ogDescription:
-    "رزرو آنلاین هتل در تمام شهرهای ایران با بهترین قیمت و تخفیف ویژه. مقایسه امکانات و قیمت هتل‌ها",
-  ogImage: "https://safarbelit.ir/images/og-hotels.jpg",
-  ogUrl: "https://safarbelit.ir/hotels",
-  ogType: "website",
-  ogSiteName: "سفربلیط",
-  ogLocale: "fa_IR",
-  twitterCard: "summary_large_image",
-  twitterTitle: "رزرو هتل در ایران | سفربلیط",
-  twitterDescription:
-    "رزرو آنلاین هتل در تمام شهرهای ایران با بهترین قیمت و تخفیف ویژه",
-  twitterImage: "https://safarbelit.ir/images/og-hotels.jpg",
-  robots: "index, follow",
-});
-
-useHead({
-  link: [
-    {
-      rel: "canonical",
-      href: "https://safarbelit.ir/hotels",
-    },
-  ],
-  meta: [
-    {
-      name: "keywords",
-      content:
-        "رزرو هتل، هتل ایران، رزرو آنلاین هتل، قیمت هتل، هتل ارزان، تخفیف هتل، هتل مشهد، هتل تهران، هتل شیراز، مقایسه هتل",
-    },
-  ],
 });
 </script>
 

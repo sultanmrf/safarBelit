@@ -1,23 +1,22 @@
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
-import type { BreadcrumbItem } from "@nuxt/ui";
-
-import HotelCardLg from "~/components/cards/HotelCardLg.vue";
 import BookingSummaryCard from "~/components/cards/BookingSummaryCard.vue";
 import type { Hotel } from "~~/types/hotel";
 import type { HotelFilters } from "~~/types/filter";
 import HotelCardSkeleton from "~/components/skeleton/HotelCardSkeleton.vue";
-
-const items: BreadcrumbItem[] = [
-  { label: "رزرو هتل", to: "/hotels" },
-  { label: "هتل های مشهد", to: "/hotels/mashhad" },
-];
+import { useCitySeo } from "~/composables/seo/useCitySeo";
 
 const content = {
   title: "اجاره ویلا، آنلاین و مطمئن در سفربلیط",
   descrition:
     "سفر همیشه با خودش یک «حال خوش» داره، با لبریز از انرژی هستی و دل به جاده می‌زنی یا سفر می‌کنی تا این «حال خوش» را در جایی دورتر و زیر آسمانی آبی‌تر پیدا کنی. اگر اینجایی، یعنی به دنبال همین «حال خوش سفر» آمده‌ای! اینجا دستت برای اجاره ویلا در هر جای ایران، از شمال تا جنوب، از شرق تا غرب ایران زیبا و با هر امکاناتی باز است؛ به فکر اجاره ویلا در شمال برای خوشگذرانی لب دریا هستی؟ یک کلبه جنگلی دنج یا ویلا استخردار برای سفر با دوستان می‌خواهی؟…",
 };
+
+const route = useRoute();
+const citySlug = computed(() => route.params.CitySlug as string);
+
+const { setupSeo, breadcrumbItems } = useCitySeo(citySlug);
+setupSeo();
 
 const { filters, applyFilters, resetFilters, priceRange } = useFilters();
 const { hotels, pending, error, fetchHotels } = useHotels();
@@ -125,70 +124,10 @@ const mapHotelCard = (hotel: Hotel) => ({
   stars: hotel.stars,
   rating: hotel.rating,
   reviewCount: hotel.reviewCount ?? hotel.reviewCount ?? 0,
-  address: hotel.address,
+  address: hotel.location?.address,
   amenities: hotel.amenities ?? hotel.amenities ?? [],
   price: hotel.price,
   discountPrice: hotel.discountPrice ?? hotel.discountPrice,
-});
-
-const route = useRoute();
-const citySlug = computed(() => route.params.CitySlug as string);
-
-const cityData: Record<string, { name: string; province?: string }> = {
-  mashhad: { name: "مشهد", province: "خراسان رضوی" },
-  tehran: { name: "تهران", province: "تهران" },
-  isfahan: { name: "اصفهان", province: "اصفهان" },
-  shiraz: { name: "شیراز", province: "فارس" },
-  tabriz: { name: "تبریز", province: "آذربایجان شرقی" },
-  kish: { name: "کیش", province: "هرمزگان" },
-  qeshm: { name: "قشم", province: "هرمزگان" },
-  yazd: { name: "یزد", province: "یزد" },
-  rasht: { name: "رشت", province: "گیلان" },
-  kermanshah: { name: "کرمانشاه", province: "کرمانشاه" },
-};
-
-const currentCity = computed(() => {
-  return cityData[citySlug.value] || { name: citySlug.value };
-});
-
-useSeoMeta({
-  title: `رزرو هتل ${currentCity.value.name} | بهترین هتل‌های ${currentCity.value.name}`,
-  description: `رزرو آنلاین هتل در ${currentCity.value.name} با بهترین قیمت و تخفیف ویژه. مقایسه امکانات، قیمت و موقعیت هتل‌های ${currentCity.value.name}. انتخاب و رزرو آسان هتل ${currentCity.value.name} در سفربلیط`,
-  ogTitle: `رزرو هتل ${currentCity.value.name} | سفربلیط`,
-  ogDescription: `بهترین هتل‌های ${currentCity.value.name} با قیمت مناسب و امکانات کامل. رزرو آنلاین و آسان`,
-  ogImage: `https://safarbelit.ir/images/cities/${citySlug.value}-hotels.jpg`,
-  ogUrl: `https://safarbelit.ir/hotels/${citySlug.value}`,
-  ogType: "website",
-  ogSiteName: "سفربلیط",
-  ogLocale: "fa_IR",
-  twitterCard: "summary_large_image",
-  twitterTitle: `رزرو هتل ${currentCity.value.name} | سفربلیط`,
-  twitterDescription: `بهترین هتل‌های ${currentCity.value.name} با قیمت مناسب و امکانات کامل`,
-  twitterImage: `https://safarbelit.ir/images/cities/${citySlug.value}-hotels.jpg`,
-  robots: "index, follow",
-});
-
-useHead({
-  link: [
-    {
-      rel: "canonical",
-      href: `https://safarbelit.ir/hotels/${citySlug.value}`,
-    },
-  ],
-  meta: [
-    {
-      name: "keywords",
-      content: `رزرو هتل ${currentCity.value.name}, هتل ${currentCity.value.name}, قیمت هتل ${currentCity.value.name}, هتل ارزان ${currentCity.value.name}, تخفیف هتل ${currentCity.value.name}, بهترین هتل ${currentCity.value.name}, رزرو آنلاین هتل ${currentCity.value.name}`,
-    },
-    {
-      property: "geo.region",
-      content: "IR",
-    },
-    {
-      property: "geo.placename",
-      content: currentCity.value.name,
-    },
-  ],
 });
 </script>
 
@@ -196,7 +135,7 @@ useHead({
   <div class="p-4">
     <BookingSummaryCard class="mb-6" />
 
-    <UBreadcrumb :items="items" class="mb-6">
+    <UBreadcrumb :items="breadcrumbItems" class="mb-6">
       <template #separator>
         <span class="mx-1 text-muted">/</span>
       </template>
@@ -216,7 +155,7 @@ useHead({
           <div
             class="section-sidebar-filter-header_title flex justify-between items-center"
           >
-            <p>فیلتر های هتل</p>
+            <p>فیلتر ها</p>
 
             <UButton
               v-if="selectedFilterChips.length"
@@ -317,7 +256,7 @@ useHead({
       </aside>
 
       <div
-        class="col-span-12 lg:col-span-9 grid gap-4 mb-8 [grid-template-columns:repeat(auto-fill,minmax(18.5rem,1fr))] justify-start"
+        class="col-span-12 lg:col-span-9 grid grid-cols-3 gap-4 mb-8 justify-start"
       >
         <HotelCardSkeleton v-if="pending" v-for="n in 9" :key="n" />
 
@@ -325,8 +264,7 @@ useHead({
           خطا در دریافت اطلاعات هتل‌ها
         </div>
 
-        <HotelCardLg
-          v-else
+        <LazyCardsHotelCardLg
           v-for="hotel in hotels"
           :key="(hotel as any).slug ?? (hotel as any).id"
           v-bind="mapHotelCard(hotel)"
@@ -341,7 +279,7 @@ useHead({
     >
       <NuxtImg
         src="/images/banners/banner-home2.webp"
-        class="object-cover w-full md:w-[50%] h-full rounded-xl flex-1"
+        class="object-cover w-full md:w-[50%] h-90 rounded-xl flex-1"
       />
     </section>
 

@@ -92,6 +92,8 @@
         <h2 class="font-bold mb-4 h-30">comments......</h2>
       </section>
 
+      <SectionsFaq />
+
       <SectionsLanding />
     </div>
   </div>
@@ -106,6 +108,7 @@ import HotelAmenities from "~/components/sections/hotel/HotelAmenities.vue";
 import HotelLocation from "~/components/sections/hotel/HotelLocation.vue";
 import HotelRules from "~/components/sections/hotel/HotelRules.vue";
 import HotelSimilar from "~/components/sections/hotel/HotelSimilar.vue";
+import { useHotelSeo } from "~/composables/seo/useHotelSeo";
 
 const route = useRoute();
 const slug = computed(() => route.params.slug as string);
@@ -120,7 +123,7 @@ if (selectedHotel.value) {
   await fetchRoomsBySlug(selectedHotel.value.slug);
 }
 
-const retry = () => fetchHotelBySlug(slug.value);
+// const retry = () => fetchHotelBySlug(slug.value);
 
 const navSections = [
   { id: "about", label: "معرفی" },
@@ -128,18 +131,12 @@ const navSections = [
   { id: "rooms", label: "اتاق‌ها" },
   { id: "location", label: "موقعیت" },
   { id: "rules", label: "قوانین" },
+  { id: "similar", label: "هتل‌های مشابه" },
   { id: "comments", label: "نظرات" },
 ];
 
-useHead({
-  title: computed(() => selectedHotel.value?.title ?? "هتل"),
-  meta: [
-    {
-      name: "description",
-      content: computed(() => selectedHotel.value?.description ?? ""),
-    },
-  ],
-});
+const { setupSeo } = useHotelSeo(selectedHotel, slug);
+setupSeo();
 
 onUnmounted(() => clearSelectedHotel());
 </script>
