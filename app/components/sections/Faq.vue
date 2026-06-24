@@ -47,7 +47,7 @@ function toggleItem(id: number): void {
 </script>
 
 <template>
-  <section class="faq-section py-8">
+  <section class="faq-section">
     <div class="faq-section__container mx-auto">
       <div class="faq-section__header flex items-center mb-6">
         <h2 class="faq-section__title">پرسش مسافرین</h2>

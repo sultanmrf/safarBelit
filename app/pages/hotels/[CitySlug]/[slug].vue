@@ -88,9 +88,9 @@
 
       <HotelSimilar />
 
-      <section id="comments">
+      <!-- <section id="comments">
         <h2 class="font-bold mb-4 h-30">comments......</h2>
-      </section>
+      </section> -->
 
       <SectionsFaq />
 
@@ -132,7 +132,7 @@ const navSections = [
   { id: "location", label: "موقعیت" },
   { id: "rules", label: "قوانین" },
   { id: "similar", label: "هتل‌های مشابه" },
-  { id: "comments", label: "نظرات" },
+  // { id: "comments", label: "نظرات" },
 ];
 
 const { setupSeo } = useHotelSeo(selectedHotel, slug);

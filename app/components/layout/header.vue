@@ -5,12 +5,11 @@
     >
       <div class="header-logo-section flex items-center gap-2 mb-6">
         <div class="header-logo-image">
-          <NuxtImg
+          <img
             src="/images/logo/logo-white.png"
             alt="سفر بلیط"
             width="50"
             height="50"
-            format="webp"
             class="object-contain"
           />
         </div>

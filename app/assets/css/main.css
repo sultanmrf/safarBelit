@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 @import "./fonts.css";
+@import "./fancybox.css";
 
 :root {
   --primary-color: #192aea;

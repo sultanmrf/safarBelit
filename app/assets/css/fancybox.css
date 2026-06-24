@@ -1,0 +1,15 @@
+.fancybox__container {
+  direction: ltr !important;
+}
+
+.fancybox__backdrop {
+  background: rgba(0, 0, 0, 0.92) !important;
+}
+
+.fancybox__toolbar {
+  direction: ltr !important;
+}
+
+.fancybox__nav {
+  direction: ltr !important;
+}

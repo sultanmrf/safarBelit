@@ -57,6 +57,7 @@ export default defineNuxtConfig({
     "swiper/css",
     "swiper/css/pagination",
     "swiper/css/autoplay",
+    "@fancyapps/ui/dist/fancybox/fancybox.css",
   ],
   compatibilityDate: "2025-07-15",
   vite: {
@@ -86,5 +87,8 @@ export default defineNuxtConfig({
     public: {
       apiBase: "/api",
     },
+  },
+  image: {
+    provider: "none",
   },
 });

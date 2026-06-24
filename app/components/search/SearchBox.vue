@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useVillaSearchForm } from "~/composables/search/useVillaSearch.js";
-import IconSort from "../icons/Hotel.vue";
-import IconSuitcase from "../icons/Suitcase.vue";
+import IconSort from "../icons/hotel.vue";
+import IconSuitcase from "../icons/suitcase.vue";
 import { useHotelSearchForm } from "~/composables/search/useHotelSearch";
 import { useTourSearchForm } from "~/composables/search/useTourSearch";
 

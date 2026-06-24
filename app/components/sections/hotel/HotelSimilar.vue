@@ -1,6 +1,6 @@
 <template>
   <section id="similar">
-    <div class="similar-hotels__container max-w-7xl mx-auto px-4 py-12">
+    <div class="similar-hotels__container max-w-7xl mx-auto my-8">
       <div class="similar-hotels__header text-right mb-10">
         <h2 class="similar-hotels__title font-semibold text-gray-4 mb-2">
           هتل های مشابه
@@ -10,7 +10,9 @@
         </p>
       </div>
 
-      <div class="similar-hotels__list space-y-4 grid grid-cols-2 gap-4">
+      <div
+        class="similar-hotels__list space-y-4 grid grid-cols-1 lg:grid-cols-2 gap-4"
+      >
         <NuxtLink v-for="hotel in hotels" :to="hotel.href" :key="hotel.id">
           <div
             class="similar-hotels__item flex items-center justify-between gap-4 bg-white rounded-2xl p-4 shadow-sm border-gray-100 m-0"
@@ -29,7 +31,7 @@
             </div>
             <div class="similar-hotels__info flex-1 text-right">
               <h3
-                class="similar-hotels__name text-xl md:text-2xl font-bold text-gray-900 mb-1"
+                class="similar-hotels__name text-md md:text-lg font-bold text-gray-900 mb-1"
               >
                 {{ hotel.name }}
               </h3>
@@ -38,7 +40,7 @@
               </p>
               <div class="similar-hotels__footer items-center justify-between">
                 <div
-                  class="similar-hotels__price flex flex-row-reverse items-baseline justify-between gap-1"
+                  class="similar-hotels__price flex flex-row-reverse items-baseline flex-wrap justify-between gap-1"
                 >
                   <span
                     class="similar-hotels__price-amount text-2xl font-bold text-gray-900"

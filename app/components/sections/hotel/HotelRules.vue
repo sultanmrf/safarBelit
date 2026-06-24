@@ -1,6 +1,6 @@
 <template>
   <section id="rules" class="my-4">
-    <div class="rules__container mx-auto px-4">
+    <div class="rules__container mx-auto">
       <h2 class="rules__title font-semibold mb-4 text-gray-4">
         قوانین و مقررات
       </h2>

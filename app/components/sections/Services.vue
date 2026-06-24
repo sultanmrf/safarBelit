@@ -38,7 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import IconsHotel from "../icons/Hotel.vue";
+import IconsHotel from "../icons/hotel.vue";
 
 let listServices = [
   {
