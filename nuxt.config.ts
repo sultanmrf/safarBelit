@@ -88,7 +88,4 @@ export default defineNuxtConfig({
       apiBase: "/api",
     },
   },
-  image: {
-    provider: "none",
-  },
 });
