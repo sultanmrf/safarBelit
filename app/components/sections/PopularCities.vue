@@ -6,14 +6,18 @@
 
     <div class="section-popular-hotels__body">
       <BaseSlider
-        :items="listCities"
+        :items="cities"
         :classSwiperSlide="['!w-auto']"
         :breakpoints="{
           0: { slidesPerView: 'auto', spaceBetween: 12 },
         }"
       >
         <template #default="{ item }">
-          <CityCard :title="item.title" :src="item.src" :link="item.link" />
+          <CityCard
+            :title="item.title"
+            :src="item.thumbnail"
+            :link="item.link"
+          />
         </template>
       </BaseSlider>
     </div>
@@ -23,13 +27,7 @@
 <script setup lang="ts">
 import CityCard from "../cards/CityCard.vue";
 import BaseSlider from "../swiper/BaseSlider.vue";
+let { cities, fetchHomeData } = useHome();
 
-const listCities = [
-  { title: "مشهد", link: "/hotels/mashhad", src: "/images/cities/mashhad.jpg" },
-  { title: "تهران", link: "/hotels/tehran", src: "/images/cities/tehran.jpg" },
-  { title: "کیش", link: "/hotels/kish", src: "/images/cities/kish.jpg" },
-  { title: "شیراز", link: "/hotels/shiraz", src: "/images/cities/shiraz.jpg" },
-  { title: "شمال", link: "/hotels/shomal", src: "/images/cities/shiraz.jpg" },
-  { title: "قشم", link: "/hotels/gheshm", src: "/images/cities/shiraz.jpg" },
-];
+fetchHomeData();
 </script>

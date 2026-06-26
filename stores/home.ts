@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import type {City} from "~~/types/cities"
 import type {Tour} from "~~/types/tour"
 import type {Hotel} from "~~/types/hotel"
 import type {Villa} from "~~/types/villa"
@@ -7,7 +8,7 @@ import type {Blog} from "~~/types/Blog"
 export const useHomeStore = defineStore('home', {
 
   state: () => ({
-    cities: [] as Tour[],
+    cities: [] as City[],
     banners: [] as any[], 
     popularTours: [] as Tour[],
     popularHotels: [] as Hotel[],
@@ -16,7 +17,7 @@ export const useHomeStore = defineStore('home', {
   }),
   
   actions: {
-    setCities(data: Tour[]) {
+    setCities(data: City[]) {
       this.cities = data;
     },
     setTours(data: Tour[]) {

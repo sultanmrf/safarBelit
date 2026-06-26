@@ -1,0 +1,51 @@
+import { readHotels } from "~~/server/utils/hotels.repository";
+import type { Hotel } from "~~/types/hotel";
+
+const toStr = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+const toNum = (v: unknown) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : undefined;
+};
+const toNumArray = (v: unknown): number[] => {
+  if (Array.isArray(v)) return v.map(Number).filter(Number.isFinite);
+  if (typeof v === "string")
+    return v
+      .split(",")
+      .map((x) => Number(x.trim()))
+      .filter(Number.isFinite);
+  return [];
+};
+
+export default defineEventHandler(async (event) => {
+  const q = getQuery(event);
+
+  const search = toStr(q.search);
+  const priceMin = toNum(q.price_min);
+  const priceMax = toNum(q.price_max);
+  const starRating = toNumArray(q.starRating);
+
+  let result: Hotel[] = await readHotels();
+
+  if (search) {
+    const s = search.toLowerCase();
+    result = result.filter((h) =>
+      [h.title, h.location?.address, h.city].some((x) =>
+        x?.toLowerCase().includes(s),
+      ),
+    );
+  }
+
+  if (starRating.length) {
+    result = result.filter((h) => starRating.includes(h.stars));
+  }
+
+  if (typeof priceMin === "number") {
+    result = result.filter((h) => h.price >= priceMin);
+  }
+
+  if (typeof priceMax === "number") {
+    result = result.filter((h) => h.price <= priceMax);
+  }
+
+  return result;
+});

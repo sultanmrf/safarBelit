@@ -18,13 +18,14 @@
         :src="item.image"
         :alt="item.alt || 'بنر تبلیغاتی'"
         height="170"
+        loading="eager"
         class="w-full h-full max-h-100 object-cover rounded-3xl"
       />
     </template>
   </SwiperBaseSlider>
 
   <section
-    class="section-banner w-full hidden lg:flex mx-auto flex-col gap-3 mb-4"
+    class="section-banner w-full hidden lg:flex mx-auto flex-col gap-3 mb-8"
     dir="rtl"
   >
     <div

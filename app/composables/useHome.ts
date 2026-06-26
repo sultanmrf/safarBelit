@@ -7,17 +7,21 @@ export const useHome = () => {
 
   const fetchHomeData = async () => {
     try {
-      const [cities, tours, hotels] = await Promise.all([
-        repo.getCities(),
-        repo.getBlog(),
-        repo.getPopularTours(),
-        repo.getPopularHotels()
-      ]);
+      const { data: cities } = await useAsyncData(
+        "home-cities",
+        () => repo.getCities(),
+        {
+          server: true,
+          lazy: false,
+        },
+      );
 
-      store.setBlog(cities);
-      store.setCities(cities);
-      store.setTours(tours);
-      store.setHotels(hotels);
+      if (cities.value) {
+        store.setCities(cities.value);
+      } // store.setBlog(cities);
+      // store.setCities(cities);
+      // store.setTours(tours);
+      // store.setHotels(hotels);
     } catch (error) {
       console.error("خطای سمت سرور", error);
     }
@@ -26,6 +30,7 @@ export const useHome = () => {
   return {
     tours: computed(() => store.popularTours),
     hotels: computed(() => store.popularHotels),
-    fetchHomeData
+    cities: computed(() => store.cities),
+    fetchHomeData,
   };
 };

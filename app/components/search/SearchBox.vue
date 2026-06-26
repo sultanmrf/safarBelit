@@ -76,7 +76,7 @@ const tabs = [
     icon: IconSort,
     colorText: "text-white",
     color: "bg-blue-600",
-    active: "shadow-blue-500 text-white",
+    active: "shadow-blue-300 text-white border-b-2 border-white",
   },
   {
     id: SearchType.TOUR,
@@ -84,7 +84,7 @@ const tabs = [
     icon: IconSuitcase,
     colorText: "text-main-dark",
     color: "bg-mokamel",
-    active: "shadow-mokamel",
+    active: "shadow-mokamel text-white border-b-2 border-white",
   },
   {
     id: SearchType.VILLA,
@@ -92,7 +92,7 @@ const tabs = [
     icon: IconSuitcase,
     colorText: "text-main-dark",
     color: "bg-gray-1",
-    active: "shadow-gray-1 !text-dark",
+    active: "shadow-gray-1 !text-dark border-b-2 border-white",
   },
 ];
 

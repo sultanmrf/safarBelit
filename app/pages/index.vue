@@ -7,6 +7,7 @@
     <NuxtImg
       src="/images/icons/smile.webp"
       width="60"
+      loading="eager"
       class="object-contain absolute top-[5px]"
     />
   </div>
@@ -26,6 +27,7 @@
   >
     <div
       class="h-full overflow-y-auto max-w-7xl mx-auto px-4 overflow-x-hidden pt-15 pb-[120px] lg:pb-0"
+      ref="contentRef"
     >
       <SectionsBanner />
 
@@ -122,11 +124,21 @@
 <script setup>
 import { useHomeSeo } from "~/composables/seo/useHomeSeo";
 
-const { panelTranslateY, isDragging, startMouseDrag, startTouchDrag } =
-  useDragPanel(167);
+const {
+  panelTranslateY,
+  isDragging,
+  contentRef,
+  startMouseDrag,
+  startTouchDrag,
+} = useDragPanel(167);
 
+const { isMobileOrTablet } = useDevice();
 const { width } = useWindowSize();
-const isMobile = computed(() => width.value < 996);
+
+const isMobile = computed(() => {
+  if (import.meta.server) return isMobileOrTablet;
+  return width.value < 1024;
+});
 
 let content = {
   title: "اجاره ویلا، آنلاین و مطمئن در سفربلیط",

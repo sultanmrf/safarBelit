@@ -1,4 +1,4 @@
-import { hotelsMock } from "~~/server/data/hotels.mock";
+import hotelsMock from "~~/data/hotels.data.json";
 import type { Hotel } from "~~/types/hotel";
 
 const toStr = (v: unknown) => (typeof v === "string" ? v.trim() : "");

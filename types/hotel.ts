@@ -3,7 +3,6 @@ import type { BaseEntity } from "~~/types/base";
 export type TransportType = "walking" | "car" | "public_transport" | "taxi";
 
 export interface Hotel extends BaseEntity {
-  id: number;
   city: string;
   // address: string;
   stars: number;
@@ -13,6 +12,8 @@ export interface Hotel extends BaseEntity {
   description?: string;
   isAvailable?: boolean;
   location?: HotelLocation;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export interface HotelFacility {
@@ -24,7 +25,7 @@ export interface HotelFacility {
 
 export interface HotelDistance {
   landmark: string;
-  distance: number;
+  distance?: number;
   distanceUnit?: "متر" | "کیلومتر";
   time: number;
   timeUnit?: "دقیقه";

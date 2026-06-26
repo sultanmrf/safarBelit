@@ -1,5 +1,5 @@
 export interface BaseEntity {
-  id: number
+  id?: number
   title: string
   slug: string
   thumbnail: string

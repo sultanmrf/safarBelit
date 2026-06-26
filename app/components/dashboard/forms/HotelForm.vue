@@ -1,0 +1,588 @@
+<template>
+  <form @submit.prevent="handleSubmit" class="space-y-6">
+    <div class="space-y-4">
+      <h3 class="text-lg font-semibold">اطلاعات پایه</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <UFormField label="نام هتل" name="title">
+          <UInput
+            v-model="formData.title"
+            placeholder="نام هتل را وارد کنید"
+            required
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField label="نوع هتل" name="types">
+          <USelect
+            v-model="formData.types"
+            :items="hotelTypes"
+            placeholder="نوع هتل را انتخاب کنید"
+            class="w-full"
+          />
+        </UFormField>
+      </div>
+
+      <UFormField
+        label="اسلاگ (Slug)"
+        name="slug"
+        hint="به صورت خودکار از نام هتل تولید می‌شود"
+      >
+        <UInput
+          v-model="formData.slug"
+          placeholder="hotel-name-slug"
+          class="w-full"
+          dir="ltr"
+        />
+      </UFormField>
+
+      <UFormField label="توضیحات" name="description">
+        <UTextarea
+          v-model="formData.description"
+          placeholder="توضیحات هتل را وارد کنید"
+          :rows="4"
+          required
+          class="w-full"
+        />
+      </UFormField>
+    </div>
+
+    <USeparator />
+
+    <div class="space-y-4">
+      <h3 class="text-lg font-semibold">قیمت‌گذاری</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <UFormField label="قیمت اصلی" name="price">
+          <UInput
+            v-model.number="formData.price"
+            type="number"
+            placeholder="0"
+            required
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField label="قیمت تخفیف‌دار" name="discountPrice">
+          <UInput
+            v-model.number="formData.discountPrice"
+            type="number"
+            placeholder="اختیاری"
+            class="w-full"
+          />
+        </UFormField>
+      </div>
+    </div>
+
+    <USeparator />
+
+    <div class="space-y-4">
+      <h3 class="text-lg font-semibold">موقعیت و زمان</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <UFormField label="شهر" name="city">
+          <USelect
+            v-model="formData.city"
+            :items="cities"
+            placeholder="شهر را انتخاب کنید"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField label="ستاره‌های هتل" name="stars">
+          <USelect v-model="formData.stars" :items="starItems" class="w-full" />
+        </UFormField>
+
+        <UFormField label="زمان ورود" name="checkInTime">
+          <UInput
+            v-model="formData.checkInTime"
+            type="time"
+            required
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField label="زمان خروج" name="checkOutTime">
+          <UInput
+            v-model="formData.checkOutTime"
+            type="time"
+            required
+            class="w-full"
+          />
+        </UFormField>
+      </div>
+
+      <UFormField label="آدرس" name="location.address">
+        <UInput
+          v-model="formData.location.address"
+          placeholder="آدرس هتل"
+          required
+          class="w-full"
+        />
+      </UFormField>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <UFormField label="عرض جغرافیایی" name="location.latitude">
+          <UInput
+            v-model.number="formData.location.latitude"
+            type="number"
+            step="0.0001"
+            placeholder="مثال: 36.2972"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField label="طول جغرافیایی" name="location.longitude">
+          <UInput
+            v-model.number="formData.location.longitude"
+            type="number"
+            step="0.0001"
+            placeholder="مثال: 59.6065"
+            class="w-full"
+          />
+        </UFormField>
+      </div>
+    </div>
+
+    <USeparator />
+
+    <div class="space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-semibold">فاصله‌ها</h3>
+        <UButton
+          type="button"
+          size="sm"
+          color="primary"
+          variant="soft"
+          icon="i-heroicons-plus"
+          @click="addDistance"
+        >
+          افزودن فاصله
+        </UButton>
+      </div>
+
+      <div class="space-y-4">
+        <div
+          v-for="(distance, index) in formData.location.distances"
+          :key="index"
+          class="p-4 border border-gray-200 rounded-lg space-y-3"
+        >
+          <div class="flex justify-between items-start">
+            <span class="text-sm font-medium text-gray-700"
+              >فاصله {{ index + 1 }}</span
+            >
+            <UButton
+              type="button"
+              size="xs"
+              color="error"
+              variant="ghost"
+              icon="i-heroicons-trash"
+              @click="removeDistance(index)"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <UFormField
+              :label="`نام مکان ${index + 1}`"
+              :name="`distances.${index}.landmark`"
+            >
+              <UInput
+                v-model="distance.landmark"
+                placeholder="مثال: میدان آزادی"
+                class="w-full"
+              />
+            </UFormField>
+
+            <UFormField
+              :label="`نوع حمل و نقل ${index + 1}`"
+              :name="`distances.${index}.transportType`"
+            >
+              <USelect
+                v-model="distance.transportType"
+                :items="transportTypes"
+                class="w-full"
+              />
+            </UFormField>
+
+            <UFormField
+              :label="`فاصله ${index + 1}`"
+              :name="`distances.${index}.distance`"
+            >
+              <div class="flex gap-2">
+                <UInput
+                  v-model.number="distance.distance"
+                  type="number"
+                  placeholder="0"
+                  class="flex-1"
+                />
+                <USelect
+                  v-model="distance.distanceUnit"
+                  :items="distanceUnits"
+                  class="w-32"
+                />
+              </div>
+            </UFormField>
+
+            <UFormField
+              :label="`زمان ${index + 1}`"
+              :name="`distances.${index}.time`"
+            >
+              <div class="flex gap-2">
+                <UInput
+                  v-model.number="distance.time"
+                  type="number"
+                  placeholder="0"
+                  class="flex-1"
+                />
+                <USelect
+                  v-model="distance.timeUnit"
+                  :items="timeUnits"
+                  class="w-32"
+                />
+              </div>
+            </UFormField>
+          </div>
+        </div>
+
+        <p
+          v-if="formData.location.distances.length === 0"
+          class="text-sm text-gray-500 text-center py-4"
+        >
+          هیچ فاصله‌ای ثبت نشده است
+        </p>
+      </div>
+    </div>
+
+    <USeparator />
+
+    <div class="space-y-4">
+      <h3 class="text-lg font-semibold">تصاویر</h3>
+
+      <UFormField label="تصویر شاخص" name="thumbnail">
+        <ImageUpload v-model="formData.thumbnail" />
+      </UFormField>
+
+      <UFormField label="گالری تصاویر" name="gallery">
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div
+              v-for="(image, index) in formData.gallery"
+              :key="index"
+              class="relative"
+            >
+              <ImageUpload
+                :model-value="image"
+                @update:model-value="
+                  (value) => updateGalleryImage(index, value)
+                "
+              />
+              <button
+                type="button"
+                class="absolute top-2 left-2 bg-red-500 text-white p-1.5 rounded-full hover:bg-red-600 transition-colors z-10"
+                @click="removeGalleryImage(index)"
+              >
+                <UIcon name="i-heroicons-x-mark" class="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <UButton
+            v-if="formData.gallery.length < 10"
+            type="button"
+            color="neutral"
+            variant="outline"
+            icon="i-heroicons-plus"
+            @click="addGallerySlot"
+          >
+            افزودن تصویر
+          </UButton>
+
+          <p class="text-sm text-gray-500">حداکثر 10 عکس</p>
+        </div>
+      </UFormField>
+    </div>
+
+    <USeparator />
+
+    <div class="space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-semibold">امکانات</h3>
+        <UButton
+          type="button"
+          size="sm"
+          color="primary"
+          variant="soft"
+          icon="i-heroicons-plus"
+          @click="addAmenity"
+        >
+          افزودن امکان
+        </UButton>
+      </div>
+
+      <div class="space-y-3">
+        <div
+          v-for="(amenity, index) in formData.amenities"
+          :key="amenity.id"
+          class="flex gap-3 items-end"
+        >
+          <div class="flex-1">
+            <UInput
+              v-model="amenity.title"
+              placeholder="نام امکان"
+              class="w-full"
+            />
+          </div>
+          <USelect v-model="amenity.type" :items="amenityTypes" class="w-28" />
+          <UButton
+            type="button"
+            color="error"
+            variant="soft"
+            icon="i-heroicons-trash"
+            @click="formData.amenities.splice(index, 1)"
+          />
+        </div>
+      </div>
+    </div>
+
+    <USeparator />
+
+    <div class="space-y-4">
+      <UCheckbox v-model="formData.isAvailable" label="هتل فعال است" />
+    </div>
+
+    <div class="flex gap-3 justify-end">
+      <UButton
+        type="button"
+        color="neutral"
+        variant="outline"
+        @click="$emit('cancel')"
+      >
+        انصراف
+      </UButton>
+      <UButton type="submit" color="primary">
+        {{ editingHotel ? "بروزرسانی هتل" : "افزودن هتل" }}
+      </UButton>
+    </div>
+  </form>
+</template>
+
+<script setup lang="ts">
+import ImageUpload from "../ImageUpload.vue";
+import type { Hotel, HotelDistance } from "~~/types/hotel.js";
+
+interface Amenity {
+  id: number;
+  title: string;
+  icon: string;
+  type: "hotel" | "room";
+}
+
+const props = defineProps<{
+  hotel?: Hotel | null;
+}>();
+
+const emit = defineEmits<{
+  submit: [hotel: Hotel];
+  cancel: [];
+}>();
+
+const hotelTypes = [
+  { label: "هتل آپارتمان", value: "hotel-apartment" },
+  { label: "سوئیت آپارتمان", value: "hotel-suit" },
+  { label: "ویلا باغ", value: "hotel-bagh" },
+];
+
+const cities = [
+  { label: "تهران", value: "tehran" },
+  { label: "مشهد", value: "mashhad" },
+  { label: "اصفهان", value: "isfahan" },
+  { label: "شیراز", value: "shiraz" },
+  { label: "کیش", value: "kish" },
+];
+
+const starItems = [
+  { label: "۱ ستاره", value: 1 },
+  { label: "۲ ستاره", value: 2 },
+  { label: "۳ ستاره", value: 3 },
+  { label: "۴ ستاره", value: 4 },
+  { label: "۵ ستاره", value: 5 },
+];
+
+const amenityTypes = [
+  { label: "هتل", value: "hotel" },
+  { label: "اتاق", value: "room" },
+];
+
+const transportTypes = [
+  { label: "پیاده", value: "walking" },
+  { label: "ماشین", value: "car" },
+  { label: "تاکسی", value: "taxi" },
+  { label: "مترو", value: "metro" },
+  { label: "اتوبوس", value: "bus" },
+];
+
+const distanceUnits = [
+  { label: "متر", value: "متر" },
+  { label: "کیلومتر", value: "کیلومتر" },
+];
+
+const timeUnits = [{ label: "دقیقه", value: "دقیقه" }];
+
+const editingHotel = computed(() => props.hotel);
+
+const createDefaultFormData = (): Hotel => ({
+  title: "",
+  slug: "",
+  description: "",
+  thumbnail: "",
+  types: "hotel-star",
+  gallery: [],
+  price: 0,
+  discountPrice: 0,
+  rating: 5,
+  reviewCount: 0,
+  city: "tehran",
+  stars: 3,
+  amenities: [],
+  checkInTime: "14:00",
+  checkOutTime: "12:00",
+  isAvailable: true,
+  location: {
+    address: "",
+    latitude: 0,
+    longitude: 0,
+    mapLink: "",
+    distances: [],
+  },
+});
+
+const formData = ref<Hotel>(createDefaultFormData());
+
+const generateSlug = (title: string): string => {
+  const persianToLatin: Record<string, string> = {
+    ا: "a",
+    آ: "a",
+    ب: "b",
+    پ: "p",
+    ت: "t",
+    ث: "s",
+    ج: "j",
+    چ: "ch",
+    ح: "h",
+    خ: "kh",
+    د: "d",
+    ذ: "z",
+    ر: "r",
+    ز: "z",
+    ژ: "zh",
+    س: "s",
+    ش: "sh",
+    ص: "s",
+    ض: "z",
+    ط: "t",
+    ظ: "z",
+    ع: "a",
+    غ: "gh",
+    ف: "f",
+    ق: "gh",
+    ک: "k",
+    گ: "g",
+    ل: "l",
+    م: "m",
+    ن: "n",
+    و: "v",
+    ه: "h",
+    ی: "y",
+    ئ: "y",
+    ة: "h",
+    "\u200c": "-",
+  };
+
+  return title
+    .split("")
+    .map((char) => persianToLatin[char] ?? char)
+    .join("")
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "")
+    .trim();
+};
+
+const isSlugManuallyEdited = ref(false);
+
+watch(
+  () => formData.value.title,
+  (newTitle) => {
+    if (!isSlugManuallyEdited.value) {
+      formData.value.slug = generateSlug(newTitle);
+    }
+  },
+);
+
+watch(
+  () => formData.value.slug,
+  (newSlug, oldSlug) => {
+    if (newSlug !== generateSlug(formData.value.title) && newSlug !== oldSlug) {
+      isSlugManuallyEdited.value = true;
+    }
+  },
+);
+
+watch(
+  () => props.hotel,
+  (newHotel) => {
+    isSlugManuallyEdited.value = false;
+    formData.value = newHotel
+      ? { ...createDefaultFormData(), ...newHotel }
+      : createDefaultFormData();
+  },
+  { immediate: true },
+);
+
+const addGallerySlot = () => {
+  if (formData.value.gallery.length < 10) {
+    formData.value.gallery.push("");
+  }
+};
+
+const updateGalleryImage = (index: number, value: string) => {
+  formData.value.gallery[index] = value;
+};
+
+const removeGalleryImage = (index: number) => {
+  formData.value.gallery?.splice(index, 1);
+};
+
+const addAmenity = () => {
+  formData.value.amenities.push({
+    id: Date.now(),
+    title: "",
+    icon: "",
+    type: "hotel",
+  });
+};
+
+const addDistance = () => {
+  formData.value.location?.distances.push({
+    landmark: "",
+    distance: 0,
+    distanceUnit: "متر",
+    time: 0,
+    timeUnit: "دقیقه",
+    transportType: "walking",
+  });
+};
+
+const removeDistance = (index: number) => {
+  formData.value.location?.distances.splice(index, 1);
+};
+
+const handleSubmit = () => {
+  if (!formData.value.slug) {
+    formData.value.slug = generateSlug(formData.value.title);
+  }
+  emit("submit", { ...formData.value });
+};
+</script>

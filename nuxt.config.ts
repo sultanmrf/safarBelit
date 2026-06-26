@@ -51,6 +51,7 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     "@vueuse/nuxt",
     "@nuxtjs/leaflet",
+    "@nuxtjs/device",
   ],
   css: [
     "~/assets/css/main.css",

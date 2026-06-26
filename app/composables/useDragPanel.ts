@@ -1,14 +1,33 @@
 export const useDragPanel = (initialTop = 282) => {
   const panelTranslateY = ref(0);
   const isDragging = ref(false);
+  const contentRef = ref<HTMLElement | null>(null);
 
   let startY = 0;
   let startTranslate = 0;
+
+  const canDragDown = () => {
+    if (!contentRef.value) return true;
+    return contentRef.value.scrollTop <= 0;
+  };
+
+  const canDragUp = () => {
+    if (!contentRef.value) return true;
+    const { scrollTop, scrollHeight, clientHeight } = contentRef.value;
+    return scrollTop + clientHeight >= scrollHeight - 5;
+  };
 
   const move = (currentY: number) => {
     if (!isDragging.value) return;
 
     const deltaY = currentY - startY;
+    const isDraggingDown = deltaY > 0;
+    const isDraggingUp = deltaY < 0;
+
+    if (isDraggingDown && !canDragDown()) return;
+    if (isDraggingUp && !canDragUp() && panelTranslateY.value === -initialTop)
+      return;
+
     let nextTranslate = startTranslate + deltaY;
 
     if (nextTranslate > 0) nextTranslate = 0;
@@ -25,6 +44,7 @@ export const useDragPanel = (initialTop = 282) => {
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseup", stopDrag);
   };
+
   const onMouseMove = (e: MouseEvent) => move(e.clientY);
 
   const startTouchDrag = (e: TouchEvent) => {
@@ -32,10 +52,25 @@ export const useDragPanel = (initialTop = 282) => {
     startY = e.touches[0].clientY;
     startTranslate = panelTranslateY.value;
 
-    window.addEventListener("touchmove", onTouchMove);
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("touchend", stopDrag);
   };
-  const onTouchMove = (e: TouchEvent) => move(e.touches[0].clientY);
+
+  const onTouchMove = (e: TouchEvent) => {
+    const currentY = e.touches[0].clientY;
+    const deltaY = currentY - startY;
+    const isDraggingDown = deltaY > 0;
+    const isDraggingUp = deltaY < 0;
+
+    if (isDraggingDown && canDragDown()) {
+      e.preventDefault();
+    }
+    if (isDraggingUp && canDragUp() && panelTranslateY.value < 0) {
+      e.preventDefault();
+    }
+
+    move(currentY);
+  };
 
   const stopDrag = () => {
     isDragging.value = false;
@@ -55,6 +90,7 @@ export const useDragPanel = (initialTop = 282) => {
   return {
     panelTranslateY,
     isDragging,
+    contentRef,
     startMouseDrag,
     startTouchDrag,
   };

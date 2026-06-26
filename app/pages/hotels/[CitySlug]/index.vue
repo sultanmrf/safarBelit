@@ -133,8 +133,6 @@ const mapHotelCard = (hotel: Hotel) => ({
 
 <template>
   <div class="p-4">
-    <BookingSummaryCard class="mb-6" />
-
     <UBreadcrumb :items="breadcrumbItems" class="mb-6">
       <template #separator>
         <span class="mx-1 text-muted">/</span>
