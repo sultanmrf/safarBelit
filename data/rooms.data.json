@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "hotelId": 6,
+    "title": "اتاق دو تخته با غذا",
+    "type": "single",
+    "thumbnail": "/uploads/hotels/d8f9ef49-583e-48b6-bbb2-ad6a01ad7f55.webp",
+    "price": 45000,
+    "discountedPrice": 360000,
+    "bedCount": 2,
+    "capacity": 2,
+    "size": 14999,
+    "amenities": [
+      "ثبلصسثثق",
+      "ثقلثقل"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 2,
+    "hotelId": 6,
+    "title": "اتاق چهار تخته عمومی",
+    "type": "family",
+    "thumbnail": "/uploads/hotels/e8623177-e151-486c-a32d-7aec0a11457b.webp",
+    "price": 545245,
+    "discountedPrice": 42000000,
+    "bedCount": 4,
+    "capacity": 4,
+    "size": 4200,
+    "amenities": [
+      "صثبصث",
+      "صثبصثب"
+    ],
+    "isAvailable": true
+  }
+]

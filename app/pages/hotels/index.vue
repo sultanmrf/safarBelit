@@ -3,7 +3,7 @@ import { computed, onMounted } from "vue";
 import type { BreadcrumbItem } from "@nuxt/ui";
 
 import HotelCardLg from "~/components/cards/HotelCardLg.vue";
-import BookingSummaryCard from "~/components/cards/BookingSummaryCard.vue";
+// import BookingSummaryCard from "~/components/cards/BookingSummaryCard.vue";
 import type { Hotel } from "~~/types/hotel";
 import type { HotelFilters } from "~~/types/filter";
 import HotelCardSkeleton from "~/components/skeleton/HotelCardSkeleton.vue";
@@ -138,7 +138,7 @@ const mapHotelCard = (hotel: Hotel) => ({
 <template>
   <BookingSummaryCard class="mb-6" />
 
-  <UBreadcrumb :items="items" class="mb-6">
+  <UBreadcrumb :items="breadcrumbItems" class="mb-6">
     <template #separator>
       <span class="mx-1 text-muted">/</span>
     </template>
@@ -276,7 +276,7 @@ const mapHotelCard = (hotel: Hotel) => ({
     </div>
   </div>
 
-  <SectionsLanding />
+  <!-- <SectionsLanding /> -->
 
   <section
     class="section-help-banner flex flex-col lg:flex-row w-full gap-4 mb-6"

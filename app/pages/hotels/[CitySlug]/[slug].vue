@@ -86,15 +86,11 @@
 
       <HotelRules />
 
-      <HotelSimilar />
-
-      <!-- <section id="comments">
-        <h2 class="font-bold mb-4 h-30">comments......</h2>
-      </section> -->
+      <!-- <HotelSimilar /> -->
 
       <SectionsFaq />
 
-      <SectionsLanding />
+      <!-- <SectionsLanding /> -->
     </div>
   </div>
 </template>
@@ -107,7 +103,7 @@ import HotelNavbar from "~/components/sections/hotel/HotelNavbar.vue";
 import HotelAmenities from "~/components/sections/hotel/HotelAmenities.vue";
 import HotelLocation from "~/components/sections/hotel/HotelLocation.vue";
 import HotelRules from "~/components/sections/hotel/HotelRules.vue";
-import HotelSimilar from "~/components/sections/hotel/HotelSimilar.vue";
+// import HotelSimilar from "~/components/sections/hotel/HotelSimilar.vue";
 import { useHotelSeo } from "~/composables/seo/useHotelSeo";
 
 const route = useRoute();

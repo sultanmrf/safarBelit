@@ -12,7 +12,7 @@
     <div class="section-locations__body grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="order-1 lg:order-2">
         <LazyClientOnly>
-          <div class="h-[300px] lg:h-[stretch]">
+          <div class="h-[300px]">
             <LMap
               :zoom="15"
               :center="[

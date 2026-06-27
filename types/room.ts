@@ -1,3 +1,4 @@
+// types/room.ts
 export interface Room {
   id: number;
   hotelId: number;
@@ -20,3 +21,12 @@ export type RoomType =
   | "suite"
   | "family"
   | "presidential";
+
+export const ROOM_TYPE_LABELS: Record<RoomType, string> = {
+  single: "تک نفره",
+  double: "دو نفره",
+  twin: "دو تخته",
+  suite: "سوئیت",
+  family: "خانوادگی",
+  presidential: "رئیس‌جمهوری",
+};

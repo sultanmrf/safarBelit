@@ -100,7 +100,7 @@
             <NuxtImg
               :src="img"
               :alt="hotel.title"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover scale-[1.2]"
             />
           </a>
         </div>
@@ -120,7 +120,10 @@
           :data-caption="`${hotel.title} - تصویر 2`"
           class="hotel-gallery__image hotel-gallery__image--small rounded-xl overflow-hidden"
         >
-          <NuxtImg :src="allImages[1]" class="w-full h-full object-cover" />
+          <NuxtImg
+            :src="allImages[1]"
+            class="w-full h-full object-cover scale-[1.2]"
+          />
         </a>
 
         <a
@@ -130,7 +133,10 @@
           :data-caption="`${hotel.title} - تصویر 3`"
           class="hotel-gallery__image hotel-gallery__image--small rounded-xl overflow-hidden"
         >
-          <NuxtImg :src="allImages[2]" class="w-full h-full object-cover" />
+          <NuxtImg
+            :src="allImages[2]"
+            class="w-full h-full object-cover scale-[1.2]"
+          />
         </a>
       </div>
 
@@ -140,7 +146,10 @@
         :data-caption="hotel.title"
         class="hotel-gallery__image hotel-gallery__image--large rounded-xl overflow-hidden col-span-6 h-[400px]"
       >
-        <NuxtImg :src="allImages[0]" class="w-full h-full object-cover" />
+        <NuxtImg
+          :src="allImages[0]"
+          class="w-full h-full object-cover scale-[1.2]"
+        />
       </a>
 
       <div
@@ -153,7 +162,10 @@
           :data-caption="`${hotel.title} - تصویر 4`"
           class="hotel-gallery__image hotel-gallery__image--small rounded-xl overflow-hidden"
         >
-          <NuxtImg :src="allImages[3]" class="w-full h-full object-cover" />
+          <NuxtImg
+            :src="allImages[3]"
+            class="w-full h-full object-cover scale-[1.2]"
+          />
         </a>
 
         <a

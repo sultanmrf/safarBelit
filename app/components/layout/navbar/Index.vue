@@ -68,7 +68,12 @@
         <div
           class="hidden lg:flex items-center gap-2 border-r ps-3 border-gray-3 h-8"
         >
-          <span class="text-sm font-semibold" dir="ltr">0915 - 393 - 4053</span>
+          <ULink
+            to="tel:09153934053"
+            class="text-sm font-semibold text-dark-main"
+            dir="ltr"
+            >0915 - 393 - 4053</ULink
+          >
         </div>
       </div>
     </div>

@@ -19,10 +19,8 @@
                 :key="facility.id"
                 class="amenity-item flex items-center gap-2"
               >
-                <UIcon
-                  :name="facility.icon"
-                  class="text-gray-700 text-xl flex-shrink-0"
-                />
+                <IconsCheck size="md" />
+
                 <span class="text-md text-gray-800">{{ facility.title }}</span>
               </li>
             </ul>
@@ -36,10 +34,7 @@
                 :key="facility.id"
                 class="amenity-item flex items-center gap-2"
               >
-                <UIcon
-                  :name="facility.icon"
-                  class="text-gray-700 text-xl flex-shrink-0"
-                />
+                <IconsCheck size="md" />
                 <span class="text-sm text-gray-800">{{ facility.title }}</span>
               </li>
             </ul>

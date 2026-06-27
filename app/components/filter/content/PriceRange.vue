@@ -1,7 +1,6 @@
 <template>
   <div class="flex flex-col h-full bg-white">
     <div class="flex-1">
-      <!-- بخش بصری جایگزین نمودار (Histogram Placeholder) -->
       <div class="flex items-end justify-between h-20 gap-1 px-2 mb-2">
         <div
           v-for="i in 25"
@@ -11,7 +10,6 @@
         ></div>
       </div>
 
-      <!-- Range Slider اصلی -->
       <div class="relative px-2">
         <USlider
           v-model="range"
@@ -23,7 +21,6 @@
         />
       </div>
 
-      <!-- نمایش مقادیر انتخاب شده -->
       <div class="flex justify-between mt-6">
         <div
           class="flex flex-col items-center flex-1 p-3 bg-gray-50 rounded-2xl border border-gray-100"

@@ -1,14 +1,15 @@
-import hotelsMock from "~~/data/hotels.data.json";
-import { roomsMock } from "~~/server/data/rooms.mock";
+import hotelsData from "~~/data/hotels.data.json";
+import { readRooms } from "~~/server/utils/rooms";
 
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, "slug");
 
-  const hotel = hotelsMock.find((h) => h.slug === slug);
+  const hotel = hotelsData.find((h) => h.slug === slug);
   if (!hotel) {
-    throw createError({ statusCode: 404, statusMessage: "اتاق یافت نشد" });
+    throw createError({ statusCode: 404, statusMessage: "هتل یافت نشد" });
   }
 
-  const rooms = roomsMock.filter((r) => r.hotelId === hotel.id);
+  const allRooms = await readRooms();
+  const rooms = allRooms.filter((r) => r.hotelId === hotel.id);
   return rooms;
 });

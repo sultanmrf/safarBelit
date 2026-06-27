@@ -242,9 +242,11 @@ const formatDisplayDate = (date: string | undefined) => {
             </div>
 
             <div class="md:col-span-2">
-              <UButton type="submit" size="xl" block class="h-14 rounded-xl">
-                جستجوی هتل
-              </UButton>
+              <ULink to="/hotels">
+                <UButton type="submit" size="xl" block class="h-14 rounded-xl">
+                  جستجوی هتل
+                </UButton>
+              </ULink>
             </div>
           </form>
 

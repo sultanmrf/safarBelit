@@ -1,4 +1,5 @@
-import hotelsMock from "~~/data/hotels.data.json";
+/* این ایمپوت برای خواندن فایل جیسون فیک بعدا باید عوض بشه  */
+import { readHotels } from "~~/server/utils/hotels.repository";
 import type { Hotel } from "~~/types/hotel";
 
 const toStr = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -16,7 +17,7 @@ const toNumArray = (v: unknown): number[] => {
   return [];
 };
 
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const q = getQuery(event);
 
   const search = toStr(q.search);
@@ -24,7 +25,7 @@ export default defineEventHandler((event) => {
   const priceMax = toNum(q.price_max);
   const starRating = toNumArray(q.starRating);
 
-  let result: Hotel[] = [...hotelsMock];
+  let result: Hotel[] = await readHotels();
 
   if (search) {
     const s = search.toLowerCase();

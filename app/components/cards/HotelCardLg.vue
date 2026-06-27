@@ -69,7 +69,7 @@
             <span class="text-sm font-normal">تومان / هرشب</span>
           </p>
           <p class="hotel-card__price text-lg font-bold mt-2">
-            {{ price.toLocaleString("fa-IR") }}
+            {{ discountPrice.toLocaleString("fa-IR") }}
             <span class="text-sm font-normal">تومان / هرشب</span>
           </p>
         </div>

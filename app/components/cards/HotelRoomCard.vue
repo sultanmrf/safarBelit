@@ -52,12 +52,13 @@
           </div>
         </div>
 
-        <UButton
+        <ULink
+          to="tel:09153934053"
           block
-          class="room-card__cta bg-mokamel hover:bg-amber-400 text-gray-900 font-bold text-base rounded-xl py-3 cursor-pointer disabled:opacity-50"
+          class="room-card__cta bg-mokamel hover:bg-amber-400 text-center active:bg-amber-400 text-gray-900 font-bold text-base rounded-xl py-3 cursor-pointer disabled:opacity-50"
         >
-          رزرو اتاق
-        </UButton>
+          تماس برای رزرو
+        </ULink>
       </div>
     </div>
   </div>
