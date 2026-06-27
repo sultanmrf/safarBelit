@@ -114,7 +114,7 @@
 
       <UFormField label="آدرس" name="location.address">
         <UInput
-          v-model="formData.location?.address"
+          v-model="locationAddress"
           placeholder="آدرس هتل"
           required
           class="w-full"
@@ -124,7 +124,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <UFormField label="عرض جغرافیایی" name="location.latitude">
           <UInput
-            v-model.number="formData.location?.latitude"
+            v-model.number="locationLatitude"
             type="number"
             step="0.0001"
             placeholder="مثال: 36.2972"
@@ -134,7 +134,7 @@
 
         <UFormField label="طول جغرافیایی" name="location.longitude">
           <UInput
-            v-model.number="formData.location?.longitude"
+            v-model.number="locationLongitude"
             type="number"
             step="0.0001"
             placeholder="مثال: 59.6065"
@@ -287,7 +287,7 @@
           </div>
 
           <UButton
-            v-if="formData?.gallery.length < 10"
+            v-if="formData.gallery.length < 10"
             type="button"
             color="neutral"
             variant="outline"
@@ -457,6 +457,33 @@ const createDefaultFormData = (): Hotel => ({
 });
 
 const formData = ref<Hotel>(createDefaultFormData());
+
+const locationAddress = computed({
+  get: () => formData.value.location?.address || "",
+  set: (value: string) => {
+    if (formData.value.location) {
+      formData.value.location.address = value;
+    }
+  },
+});
+
+const locationLatitude = computed({
+  get: () => formData.value.location?.latitude || 0,
+  set: (value: number) => {
+    if (formData.value.location) {
+      formData.value.location.latitude = value;
+    }
+  },
+});
+
+const locationLongitude = computed({
+  get: () => formData.value.location?.longitude || 0,
+  set: (value: number) => {
+    if (formData.value.location) {
+      formData.value.location.longitude = value;
+    }
+  },
+});
 
 const generateSlug = (title: string): string => {
   const persianToLatin: Record<string, string> = {
