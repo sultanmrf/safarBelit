@@ -94,7 +94,7 @@ const selectedFilterChips = computed(() => {
   }
 
   const hasCustomPrice =
-    filters.price_min !== 30000 || filters.price_max !== 5000000;
+    filters.price_min !== 300000 || filters.price_max !== 10000000;
 
   if (hasCustomPrice) {
     chips.push({
@@ -102,8 +102,8 @@ const selectedFilterChips = computed(() => {
         "fa-IR",
       )} تا ${filters.price_max?.toLocaleString("fa-IR")} تومان`,
       onRemove: async () => {
-        filters.price_min = 30000;
-        filters.price_max = 5000000;
+        filters.price_min = 300000;
+        filters.price_max = 10000000;
         await runSearch();
       },
     });

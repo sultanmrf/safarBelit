@@ -29,7 +29,9 @@ export default defineEventHandler((event) => {
   if (search) {
     const s = search.toLowerCase();
     result = result.filter((h) =>
-      [h.title, h.address, h.city].some((x) => x.toLowerCase().includes(s)),
+      [h.title, h.location?.address, h.city].some((x) =>
+        x.toLowerCase().includes(s),
+      ),
     );
   }
 

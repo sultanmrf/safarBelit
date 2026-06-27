@@ -114,7 +114,7 @@
 
       <UFormField label="آدرس" name="location.address">
         <UInput
-          v-model="formData.location.address"
+          v-model="formData.location?.address"
           placeholder="آدرس هتل"
           required
           class="w-full"
@@ -124,7 +124,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <UFormField label="عرض جغرافیایی" name="location.latitude">
           <UInput
-            v-model.number="formData.location.latitude"
+            v-model.number="formData.location?.latitude"
             type="number"
             step="0.0001"
             placeholder="مثال: 36.2972"
@@ -134,7 +134,7 @@
 
         <UFormField label="طول جغرافیایی" name="location.longitude">
           <UInput
-            v-model.number="formData.location.longitude"
+            v-model.number="formData.location?.longitude"
             type="number"
             step="0.0001"
             placeholder="مثال: 59.6065"
@@ -163,7 +163,7 @@
 
       <div class="space-y-4">
         <div
-          v-for="(distance, index) in formData.location.distances"
+          v-for="(distance, index) in formData.location?.distances"
           :key="index"
           class="p-4 border border-gray-200 rounded-lg space-y-3"
         >
@@ -245,7 +245,7 @@
         </div>
 
         <p
-          v-if="formData.location.distances.length === 0"
+          v-if="formData.location?.distances.length === 0"
           class="text-sm text-gray-500 text-center py-4"
         >
           هیچ فاصله‌ای ثبت نشده است
@@ -287,7 +287,7 @@
           </div>
 
           <UButton
-            v-if="formData.gallery.length < 10"
+            v-if="formData?.gallery.length < 10"
             type="button"
             color="neutral"
             variant="outline"
@@ -543,7 +543,7 @@ watch(
 
 const addGallerySlot = () => {
   if (formData.value.gallery.length < 10) {
-    formData.value.gallery.push("");
+    formData.value.gallery?.push("");
   }
 };
 

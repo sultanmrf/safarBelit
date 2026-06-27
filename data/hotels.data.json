@@ -1,60 +1,5 @@
 [
   {
-    "id": 3,
-    "slug": "htl-prdys",
-    "createdAt": "2026-06-26T15:38:09.074Z",
-    "title": "هتل پردیس",
-    "description": "هترین مجموعه هترین مجموعه هترین مجموعه هترین مجموعه هترین مجموعه هترین مجموعه ",
-    "thumbnail": "/uploads/hotels/377dcdb9-0d74-4d7d-8f58-e57f17d2aa2d.webp",
-    "types": "guesthouse",
-    "gallery": [
-      "/uploads/hotels/189be5eb-668b-4778-9b81-98cea6b0d202.webp",
-      "/uploads/hotels/2f4bf359-06d2-4050-8116-aabf9fac5685.webp"
-    ],
-    "price": 30000,
-    "discountPrice": 0,
-    "rating": 5,
-    "reviewCount": 0,
-    "city": "isfahan",
-    "stars": 3,
-    "amenities": [
-      {
-        "id": 1782488279834,
-        "title": "قلثلث",
-        "icon": "",
-        "type": "hotel"
-      },
-      {
-        "id": 1782488281954,
-        "title": "ثقلثلق",
-        "icon": "",
-        "type": "hotel"
-      },
-      {
-        "id": 1782488284401,
-        "title": "ثقلثلثق",
-        "icon": "",
-        "type": "hotel"
-      },
-      {
-        "id": 1782488285914,
-        "title": "ثقلثقل",
-        "icon": "",
-        "type": "hotel"
-      }
-    ],
-    "checkInTime": "14:00",
-    "checkOutTime": "12:00",
-    "isAvailable": true,
-    "location": {
-      "address": "اصفهان",
-      "latitude": 45245,
-      "longitude": 5424,
-      "mapLink": "",
-      "distances": []
-    }
-  },
-  {
     "id": 4,
     "slug": "htl-apartman-mshhd",
     "createdAt": "2026-06-26T16:10:10.537Z",
@@ -100,6 +45,118 @@
           "distance": 200,
           "distanceUnit": "متر",
           "time": 15,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        }
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "slug": "hotel-koche-mshhd",
+    "createdAt": "2026-06-26T16:10:10.537Z",
+    "title": "هتل  کوچه مشهد",
+    "description": "هتل آپارتمان اقتصادی مشهد با امکانات کامل و فاصله کوتاه تا حرم مطهر، انتخابی مناسب برای زائران و مسافران است. این هتل با ارائه سرویس اقامت به همراه صبحانه، ناهار و شام و همچنین گشت شهری چالیدره، تجربه‌ای متفاوت را برای شما فراهم می‌آورد",
+    "thumbnail": "/uploads/hotels/f6482cef-820a-4d0b-a105-ddb3df95875d.webp",
+    "types": "hotel-apartment",
+    "gallery": [
+      "/uploads/hotels/acaaa738-c827-479c-a6b6-06d87a4229b7.webp",
+      "/uploads/hotels/0d47a834-252b-4686-b1a1-dd064bbd7e17.webp"
+    ],
+    "price": 989000,
+    "discountPrice": 889000,
+    "rating": 5,
+    "reviewCount": 0,
+    "city": "mashhad",
+    "stars": 3,
+    "amenities": [
+      {
+        "id": 1782490180682,
+        "title": "رستوران",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1782490185706,
+        "title": "آسانسور",
+        "icon": "",
+        "type": "hotel"
+      }
+    ],
+    "checkInTime": "14:00",
+    "checkOutTime": "12:00",
+    "isAvailable": true,
+    "location": {
+      "address": "مشهد",
+      "latitude": 36.304230783192175,
+      "longitude": 36.304230783192175,
+      "mapLink": "",
+      "distances": [
+        {
+          "landmark": "حرم",
+          "distance": 200,
+          "distanceUnit": "متر",
+          "time": 15,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        }
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "slug": "htl-sltan-mshhd",
+    "createdAt": "2026-06-27T14:10:58.970Z",
+    "title": "هتل سلطان مشهد",
+    "description": "هتل پنج‌ستاره مجلل عباسی اصفهان، که از آن به‌عنوان کهن‌ترین هتل جهان نیز یاد می‌شود، یکی از شاخص‌ترین و باشکوه‌ترین اقامتگاه‌های ایران است. این مجموعه با قدمتی حدود ۳۰۰ سال، در خیابان تاریخی چهارباغ عباسی و در قلب بافت فرهنگی اصفهان قرار دارد.\n\nبنای اولیه این مجموعه در سال ۱۱۰۶ هجری قمری به دستور شاه سلطان ",
+    "thumbnail": "/uploads/hotels/de61fa57-4527-4638-be14-22b22d194cf2.webp",
+    "types": "hotel-bagh",
+    "gallery": [
+      "/uploads/hotels/95aacc44-3ab6-41b3-a49c-bbb256ff71b5.webp",
+      "/uploads/hotels/e7c890e3-bd21-45b0-bde5-b22f170e8ffc.webp",
+      "/uploads/hotels/9c5efbf3-3c6a-4b72-bf5b-57e5338f03c5.webp",
+      "/uploads/hotels/430a119a-8457-4c2c-a451-eb34642334f5.webp"
+    ],
+    "price": 962000,
+    "discountPrice": 900000,
+    "rating": 5,
+    "reviewCount": 0,
+    "city": "mashhad",
+    "stars": 3,
+    "amenities": [
+      {
+        "id": 1782569433828,
+        "title": "رخشویی",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1782569442204,
+        "title": "رخشویی 1",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1782569447300,
+        "title": "رخشویی 3",
+        "icon": "",
+        "type": "hotel"
+      }
+    ],
+    "checkInTime": "14:00",
+    "checkOutTime": "12:00",
+    "isAvailable": true,
+    "location": {
+      "address": "اصفهان میدان انقلاب، خیابان گلدسته، چهارراه آمادگاه سمت چپ، (خیابان سنگ فرش)",
+      "latitude": 451,
+      "longitude": 360,
+      "mapLink": "",
+      "distances": [
+        {
+          "landmark": "میدان آزادی",
+          "distance": 1000,
+          "distanceUnit": "متر",
+          "time": 40,
           "timeUnit": "دقیقه",
           "transportType": "car"
         }

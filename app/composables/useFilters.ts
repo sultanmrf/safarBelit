@@ -5,8 +5,8 @@ import type { HotelFilters, HotelSortType } from "~~/types/filter";
 type PriceRange = [number, number];
 
 const DEFAULTS = {
-  priceMin: 30000,
-  priceMax: 5000000,
+  priceMin: 300000,
+  priceMax: 10000000,
   sort: "default" as HotelSortType,
 } as const;
 
