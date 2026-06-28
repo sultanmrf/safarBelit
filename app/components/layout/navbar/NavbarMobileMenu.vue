@@ -1,11 +1,9 @@
 <template>
-  <USlideover
-    v-model:open="open"
-    dir="rtl"
-    side="left"
-  >
+  <USlideover v-model:open="open" dir="rtl" side="left">
     <template #header>
-      <div class="flex items-center w-full justify-between flex-row-reverse gap-2">
+      <div
+        class="flex items-center w-full justify-between flex-row-reverse gap-2"
+      >
         <UButton
           variant="ghost"
           color="neutral"
@@ -35,45 +33,48 @@
 </template>
 
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
+import type { NavigationMenuItem } from "@nuxt/ui";
 
-const open = defineModel<boolean>('open', { required: true })
+const open = defineModel<boolean>("open", { required: true });
 
 const items = ref<NavigationMenuItem[]>([
   {
-    label: 'رزرو هتل',
+    label: "رزرو هتل",
     children: [
-      { label: 'هتل های مشهد', to: '/hotels/mashhad' },
-      { label: 'هتل های تهران', to: '/hotels/tehran' },
-      { label: 'هتل های شیراز', to: '/hotels/shiraz' },
-      { label: 'هتل های کیش',   to: '/hotels/kish' },
+      { label: "هتل های مشهد", to: "/hotels/mashhad" },
+      { label: "هتل های تهران", to: "/hotels/tehran" },
+      { label: "هتل های شیراز", to: "/hotels/shiraz" },
+      { label: "هتل های کیش", to: "/hotels/kish" },
     ],
   },
-  {
-    label: 'رزرو تور',
-    children: [
-      { label: 'تور مشهد', to: '/tours/mashhad' },
-      { label: 'تور تهران', to: '/tours/tehran' },
-      { label: 'تور شیراز', to: '/tours/shiraz' },
-      { label: 'تور کیش',   to: '/tours/kish' },
-    ],
-  },
-  {
-    label: 'رزرو ویلا',
-    children: [
-      { label: 'ویلا شمال',  to: '/villas/north' },
-      { label: 'ویلا تهران', to: '/villas/tehran' },
-      { label: 'ویلا شیراز', to: '/villas/shiraz' },
-      { label: 'ویلا کیش',   to: '/villas/kish' },
-    ],
-  },
-  { label: 'مجله سفر‌بلیط', to: '/blogs' },
-  { label: 'درباره ما',     to: '/about-us' },
-  { label: 'تماس با ما',    to: '/contact-us' },
-])
+  // {
+  //   label: 'رزرو تور',
+  //   children: [
+  //     { label: 'تور مشهد', to: '/tours/mashhad' },
+  //     { label: 'تور تهران', to: '/tours/tehran' },
+  //     { label: 'تور شیراز', to: '/tours/shiraz' },
+  //     { label: 'تور کیش',   to: '/tours/kish' },
+  //   ],
+  // },
+  // {
+  //   label: 'رزرو ویلا',
+  //   children: [
+  //     { label: 'ویلا شمال',  to: '/villas/north' },
+  //     { label: 'ویلا تهران', to: '/villas/tehran' },
+  //     { label: 'ویلا شیراز', to: '/villas/shiraz' },
+  //     { label: 'ویلا کیش',   to: '/villas/kish' },
+  //   ],
+  // },
+  // { label: 'مجله سفر‌بلیط', to: '/blogs' },
+  // { label: 'درباره ما',     to: '/about-us' },
+  // { label: 'تماس با ما',    to: '/contact-us' },
+]);
 
-const route = useRoute()
-watch(() => route.path, () => {
-  open.value = false
-})
+const route = useRoute();
+watch(
+  () => route.path,
+  () => {
+    open.value = false;
+  },
+);
 </script>

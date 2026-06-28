@@ -56,17 +56,16 @@
       <UButton
         variant="outline"
         color="error"
-        class="px-6 py-2.5 mt-4 h-13 rounded-xl border-red-200  text-nowrap text-red-500 font-medium"
+        class="px-6 py-2.5 mt-4 h-13 rounded-xl border-red-200 text-nowrap text-red-500 font-medium"
         @click="resetRange"
       >
         حذف فیلتر
       </UButton>
 
-      
       <UButton
         variant="solid"
         color="primary"
-        class="px-6 py-2.5 mt-4 h-13 rounded-xl text-center  text-nowrap justify-center w-full font-medium"
+        class="px-6 py-2.5 mt-4 h-13 rounded-xl text-center text-nowrap justify-center w-full font-medium"
         @click="applyPricin"
       >
         مشاهده ۱۲۳ نتیجه
@@ -76,16 +75,16 @@
 </template>
 
 <script setup lang="ts">
+const minLimit = 300000;
+const maxLimit = 10000000;
 
-const minLimit = 30000;
-const maxLimit = 5000000;
-
-// استفاده از defineModel برای ارتباط دوطرفه با والد (آرایه‌ای شامل حداقل و حداکثر)
 const range = defineModel<[number, number]>({
   default: [440000, 5000000],
 });
 
-const prop = defineProps<{ filterType?: "filters" | "stars" | "sort" | "price" | "search"}>();
+const prop = defineProps<{
+  filterType?: "filters" | "stars" | "sort" | "price" | "search";
+}>();
 
 const emit = defineEmits<{
   apply: [value: [number, number]];
@@ -109,12 +108,9 @@ const applyPricin = () => {
   direction: rtl;
 }
 
-/* سفارشی‌سازی اسلایدر برای شباهت بیشتر به طرح */
 :deep(.price-slider) {
-  --ui-primary: #3b82f6; /* رنگ آبی برند شما */
+  --ui-primary: #3b82f6;
 }
-
-/* افکت روی میله‌های دمو وقتی اسلایدر تغییر می‌کند (اختیاری) */
 .bg-blue-100 {
   opacity: 0.6;
 }

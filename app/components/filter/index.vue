@@ -4,7 +4,7 @@ import BtnPrimary from "../ui/BtnPrimary.vue";
 // مدل‌ها
 const search = defineModel<string>("search", { default: "" });
 const priceRange = defineModel<[number, number]>("priceRange", {
-  default: [30000, 5000000],
+  default: [300000, 10000000],
 });
 const stars = defineModel<number[]>("stars", { default: [] });
 const types = defineModel<string[]>("types", { default: [] }); // اضافه کردن مدل برای نوع هتل
@@ -52,7 +52,7 @@ const openItems = items.map((item) => item.slot);
               open ? 'rotate-180' : 'rotate-0',
               'transition-transform duration-200 ms-auto',
             ]"
-            size="md" 
+            size="md"
             icon-color="text-gray-400"
           />
         </template>
@@ -82,10 +82,12 @@ const openItems = items.map((item) => item.slot);
         <!-- محتوای قیمت -->
         <template #price>
           <div class="pb-6 px-1">
-            <FilterContentPriceRange v-model="priceRange" filter-type="filters" />
+            <FilterContentPriceRange
+              v-model="priceRange"
+              filter-type="filters"
+            />
           </div>
         </template>
-        
       </UAccordion>
     </div>
 

@@ -1,9 +1,10 @@
 <template>
-  <NuxtLink to="/hotels/mashhad/jahan" class="d-block">
+  <NuxtLink :to="link" class="d-block">
     <UButton
       variant="solid"
       color="primary"
       class="mt-4 text-center block text-md h-13 rounded-xl w-full"
+      :class="classBtn"
     >
       <slot />
 
@@ -15,5 +16,7 @@
 <script setup lang="ts">
 defineProps<{
   text?: string;
+  classBtn?: string;
+  link?: string;
 }>();
 </script>

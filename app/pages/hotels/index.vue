@@ -2,12 +2,12 @@
 import { computed, onMounted } from "vue";
 import type { BreadcrumbItem } from "@nuxt/ui";
 
-import HotelCardLg from "~/components/cards/HotelCardLg.vue";
 // import BookingSummaryCard from "~/components/cards/BookingSummaryCard.vue";
 import type { Hotel } from "~~/types/hotel";
 import type { HotelFilters } from "~~/types/filter";
 import HotelCardSkeleton from "~/components/skeleton/HotelCardSkeleton.vue";
 import { useHotelsSeo } from "~/composables/seo/useHotelsSeo";
+import HotelCardLg from "~/components/cards/HotelCardLg.vue";
 
 const items: BreadcrumbItem[] = [
   { label: "رزرو هتل", to: "/hotels" },
@@ -23,7 +23,8 @@ const content = {
 const { setupSeo, breadcrumbItems } = useHotelsSeo();
 setupSeo();
 
-const { filters, applyFilters, resetFilters, priceRange } = useFilters();
+const { filters, applyFilters, resetFilters, priceRange, DEFAULTS } =
+  useFilters();
 const { hotels, pending, error, fetchHotels } = useHotels();
 
 const filterItems = [
@@ -97,9 +98,11 @@ const selectedFilterChips = computed(() => {
       },
     });
   }
-
   const hasCustomPrice =
-    filters.price_min !== 30000 || filters.price_max !== 5000000;
+    filters.price_min !== undefined &&
+    filters.price_max !== undefined &&
+    (filters.price_min !== DEFAULTS.priceMin ||
+      filters.price_max !== DEFAULTS.priceMax);
 
   if (hasCustomPrice) {
     chips.push({
@@ -107,8 +110,8 @@ const selectedFilterChips = computed(() => {
         "fa-IR",
       )} تا ${filters.price_max?.toLocaleString("fa-IR")} تومان`,
       onRemove: async () => {
-        filters.price_min = 30000;
-        filters.price_max = 5000000;
+        filters.price_min = DEFAULTS.priceMin;
+        filters.price_max = DEFAULTS.priceMax;
         await runSearch();
       },
     });
@@ -125,6 +128,8 @@ const handleResetFilters = async () => {
 const mapHotelCard = (hotel: Hotel) => ({
   title: hotel.title ?? hotel.title,
   thumbnail: hotel.thumbnail ?? hotel.thumbnail,
+  city: hotel.city ?? hotel.city,
+  slug: hotel.slug ?? hotel.slug,
   stars: hotel.stars,
   rating: hotel.rating,
   reviewCount: hotel.reviewCount ?? hotel.reviewCount ?? 0,
@@ -136,159 +141,161 @@ const mapHotelCard = (hotel: Hotel) => ({
 </script>
 
 <template>
-  <BookingSummaryCard class="mb-6" />
+  <div class="p-4">
+    <BookingSummaryCard class="mb-4" />
 
-  <UBreadcrumb :items="breadcrumbItems" class="mb-6">
-    <template #separator>
-      <span class="mx-1 text-muted">/</span>
-    </template>
-  </UBreadcrumb>
+    <UBreadcrumb :items="breadcrumbItems" class="mb-6">
+      <template #separator>
+        <span class="mx-1 text-muted">/</span>
+      </template>
+    </UBreadcrumb>
 
-  <SectionsBanner />
+    <SectionsBanner />
 
-  <FilterWrapper />
+    <FilterWrapper />
 
-  <div class="grid grid-cols-12 gap-4 mb-6">
-    <aside
-      class="section-sidebar-filter p-2 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-18"
-    >
-      <div
-        class="section-sidebar-filter_header flex flex-col border-b border-gray-1 py-2"
+    <div class="grid grid-cols-12 gap-4 mb-6">
+      <aside
+        class="section-sidebar-filter p-2 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-18"
       >
         <div
-          class="section-sidebar-filter-header_title flex justify-between items-center"
+          class="section-sidebar-filter_header flex flex-col border-b border-gray-1 py-2"
         >
-          <p>فیلتر های هتل</p>
-
-          <UButton
-            v-if="selectedFilterChips.length"
-            variant="ghost"
-            color="error"
-            @click="handleResetFilters"
+          <div
+            class="section-sidebar-filter-header_title flex justify-between items-center"
           >
-            لغو فیلتر ها
-          </UButton>
-        </div>
+            <p>فیلتر های هتل</p>
 
-        <div
-          v-if="selectedFilterChips.length"
-          class="section-sidebar-filter-header__result__filter w-full gap-2 flex flex-wrap mt-3"
-        >
-          <UButton
-            v-for="chip in selectedFilterChips"
-            :key="chip.label"
-            variant="ghost"
-            color="info"
-            class="border border-gray-200 rounded-2xl"
-            @click="chip.onRemove()"
-          >
-            <span>{{ chip.label }}</span>
-            <IconsXmark size="xs" />
-          </UButton>
-        </div>
-      </div>
-
-      <div class="section-sidebar-filter__body">
-        <div class="flex h-full flex-col bg-white">
-          <div class="min-h-0 flex-1 overflow-y-auto">
-            <UAccordion
-              type="multiple"
-              :items="filterItems"
-              :unmount-on-hide="false"
-              :default-value="openItems"
-              :ui="{
-                trigger: 'text-base',
-                body: 'text-base text-muted',
-              }"
-              class="w-full"
+            <UButton
+              v-if="selectedFilterChips.length"
+              variant="ghost"
+              color="error"
+              @click="handleResetFilters"
             >
-              <template #trailing="{ open }">
-                <IconsArrowDown
-                  :class="[
-                    open ? 'rotate-180' : 'rotate-0',
-                    'transition-transform duration-200 ms-auto',
-                  ]"
-                  size="md"
-                  icon-color="text-gray-2"
-                />
-              </template>
+              لغو فیلتر ها
+            </UButton>
+          </div>
 
-              <template #search>
-                <div class="pb-4">
-                  <FilterContentSearch
-                    v-model="filters.search"
-                    filter-type="filters"
-                    @update:model-value="runSearch"
-                  />
-                </div>
-              </template>
-
-              <template #stars>
-                <div class="pb-4">
-                  <FilterContentStarRating
-                    v-model="filters.starRating"
-                    filter-type="filters"
-                    @apply="runSearch"
-                  />
-                </div>
-              </template>
-
-              <template #types>
-                <div class="pb-4">
-                  <FilterContentTypeHotel
-                    v-model="filters.types"
-                    filter-type="filters"
-                    @apply="runSearch"
-                  />
-                </div>
-              </template>
-
-              <template #price>
-                <div class="pb-4">
-                  <FilterContentPriceRange
-                    v-model="priceRange"
-                    filter-type="filters"
-                    @update:model-value="runSearch"
-                  />
-                </div>
-              </template>
-            </UAccordion>
+          <div
+            v-if="selectedFilterChips.length"
+            class="section-sidebar-filter-header__result__filter w-full gap-2 flex flex-wrap mt-3"
+          >
+            <UButton
+              v-for="chip in selectedFilterChips"
+              :key="chip.label"
+              variant="ghost"
+              color="info"
+              class="border border-gray-200 rounded-2xl"
+              @click="chip.onRemove()"
+            >
+              <span>{{ chip.label }}</span>
+              <IconsXmark size="xs" />
+            </UButton>
           </div>
         </div>
+
+        <div class="section-sidebar-filter__body">
+          <div class="flex h-full flex-col bg-white">
+            <div class="min-h-0 flex-1 overflow-y-auto">
+              <UAccordion
+                type="multiple"
+                :items="filterItems"
+                :unmount-on-hide="false"
+                :default-value="openItems"
+                :ui="{
+                  trigger: 'text-base',
+                  body: 'text-base text-muted',
+                }"
+                class="w-full"
+              >
+                <template #trailing="{ open }">
+                  <IconsArrowDown
+                    :class="[
+                      open ? 'rotate-180' : 'rotate-0',
+                      'transition-transform duration-200 ms-auto',
+                    ]"
+                    size="md"
+                    icon-color="text-gray-2"
+                  />
+                </template>
+
+                <template #search>
+                  <div class="pb-4">
+                    <FilterContentSearch
+                      v-model="filters.search"
+                      filter-type="filters"
+                      @update:model-value="runSearch"
+                    />
+                  </div>
+                </template>
+
+                <template #stars>
+                  <div class="pb-4">
+                    <FilterContentStarRating
+                      v-model="filters.starRating"
+                      filter-type="filters"
+                      @apply="runSearch"
+                    />
+                  </div>
+                </template>
+
+                <template #types>
+                  <div class="pb-4">
+                    <FilterContentTypeHotel
+                      v-model="filters.types"
+                      filter-type="filters"
+                      @apply="runSearch"
+                    />
+                  </div>
+                </template>
+
+                <template #price>
+                  <div class="pb-4">
+                    <FilterContentPriceRange
+                      v-model="priceRange"
+                      filter-type="filters"
+                      @update:model-value="runSearch"
+                    />
+                  </div>
+                </template>
+              </UAccordion>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div
+        class="col-span-12 lg:col-span-9 grid gap-4 mb-8 [grid-template-columns:repeat(auto-fill,minmax(18.5rem,1fr))] justify-start"
+      >
+        <HotelCardSkeleton v-if="pending" v-for="n in 9" :key="n" />
+
+        <div v-else-if="error" class="text-red-500">
+          خطا در دریافت اطلاعات هتل‌ها
+        </div>
+
+        <HotelCardLg
+          v-else
+          v-for="hotel in hotels"
+          :key="(hotel as any).slug ?? (hotel as any).id"
+          v-bind="mapHotelCard(hotel)"
+        />
       </div>
-    </aside>
-
-    <div
-      class="col-span-12 lg:col-span-9 grid gap-4 mb-8 [grid-template-columns:repeat(auto-fill,minmax(18.5rem,1fr))] justify-start"
-    >
-      <HotelCardSkeleton v-if="pending" v-for="n in 9" :key="n" />
-
-      <div v-else-if="error" class="text-red-500">
-        خطا در دریافت اطلاعات هتل‌ها
-      </div>
-
-      <HotelCardLg
-        v-else
-        v-for="hotel in hotels"
-        :key="(hotel as any).slug ?? (hotel as any).id"
-        v-bind="mapHotelCard(hotel)"
-      />
     </div>
-  </div>
 
-  <!-- <SectionsLanding /> -->
+    <!-- <SectionsLanding /> -->
 
-  <section
-    class="section-help-banner flex flex-col lg:flex-row w-full gap-4 mb-6"
-  >
-    <NuxtImg
-      src="/images/banners/banner-home2.webp"
-      class="object-cover w-full md:w-[50%] h-full rounded-xl flex-1"
+    <section
+      class="section-help-banner flex flex-col lg:flex-row w-full gap-4 mb-6"
+    >
+      <NuxtImg
+        src="/images/banners/banner-home2.webp"
+        class="object-cover w-full md:w-[50%] h-full rounded-xl flex-1"
+      />
+    </section>
+
+    <SectionsDescriptionContent
+      :title="content.title"
+      :description="content.descrition"
     />
-  </section>
-
-  <SectionsDescriptionContent
-    :title="content.title"
-    :description="content.descrition"
-  />
+  </div>
 </template>

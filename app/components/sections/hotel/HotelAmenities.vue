@@ -13,7 +13,7 @@
         <div class="grid grid-cols-2 gap-18 lg:ps-15">
           <div class="amenities-column">
             <h3 class="text-base font-bold mb-4">امکانات هتل</h3>
-            <ul class="flex flex-col gap-3">
+            <ul class="flex flex-col gap-1">
               <li
                 v-for="facility in hotelFacilities"
                 :key="facility.id"
@@ -28,7 +28,7 @@
 
           <div class="amenities-column">
             <h3 class="text-base font-semibold mb-4">امکانات اتاق ها</h3>
-            <ul class="flex flex-col gap-3">
+            <ul class="flex flex-col gap-1">
               <li
                 v-for="facility in roomFacilities"
                 :key="facility.id"

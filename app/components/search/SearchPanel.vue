@@ -15,7 +15,10 @@ let typeSearchOpen = computed(() => storeUi.typeSearchOpen);
 </script>
 
 <template>
-  <USlideover v-model:open="isVisible" side="right">
+  <USlideover
+    v-model:open="isVisible"
+    side="right"
+  >
     <template #content>
       <UCard class="flex flex-col flex-1 overflow-y-auto">
         <template #header>

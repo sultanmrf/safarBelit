@@ -4,7 +4,6 @@ export type TransportType = "walking" | "car" | "public_transport" | "taxi";
 
 export interface Hotel extends BaseEntity {
   city: string;
-  // address: string;
   stars: number;
   amenities: HotelFacility[];
   checkInTime: string;

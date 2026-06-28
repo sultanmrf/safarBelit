@@ -43,6 +43,13 @@ const formatDisplayDate = (date: string | undefined) => {
     return date;
   }
 };
+
+const overlay = useOverlayManager();
+
+const isVisible = computed({
+  get: () => overlay.isOpen("searchPanel"),
+  set: (val) => (val ? overlay.open("searchPanel") : overlay.close()),
+});
 </script>
 
 <template>
@@ -151,9 +158,17 @@ const formatDisplayDate = (date: string | undefined) => {
       </template>
     </UiInputsSearchField>
 
-    <UButton type="submit" size="xl" block class="h-14 rounded-xl">
-      جستجوی تور
-    </UButton>
+    <ULink to="/hotels">
+      <UButton
+        type="submit"
+        size="xl"
+        block
+        class="h-14 rounded-xl"
+        @click="isVisible = false"
+      >
+        جستجوی تور
+      </UButton>
+    </ULink>
   </form>
 
   <section class="section-hotels-iran mt-10">

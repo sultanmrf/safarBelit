@@ -18,8 +18,8 @@ export const useFilters = () => {
     sort: DEFAULTS.sort,
     starRating: [],
     types: [],
-    price_min: DEFAULTS.priceMin,
-    price_max: DEFAULTS.priceMax,
+    price_min: undefined,
+    price_max: undefined,
   });
 
   const priceRange = computed<PriceRange>({
@@ -52,11 +52,14 @@ export const useFilters = () => {
       payload.types = [...filters.types];
     }
 
-    if (filters.price_min !== DEFAULTS.priceMin) {
-      payload.price_min = filters.price_min;
-    }
+    const isPriceChanged =
+      (filters.price_min !== undefined &&
+        filters.price_min !== DEFAULTS.priceMin) ||
+      (filters.price_max !== undefined &&
+        filters.price_max !== DEFAULTS.priceMax);
 
-    if (filters.price_max !== DEFAULTS.priceMax) {
+    if (isPriceChanged) {
+      payload.price_min = filters.price_min;
       payload.price_max = filters.price_max;
     }
 
@@ -72,8 +75,8 @@ export const useFilters = () => {
     filters.starRating = [];
     filters.types = [];
     filters.sort = DEFAULTS.sort;
-    filters.price_min = DEFAULTS.priceMin;
-    filters.price_max = DEFAULTS.priceMax;
+    filters.price_min = undefined;
+    filters.price_max = undefined;
   };
 
   return {
@@ -82,5 +85,6 @@ export const useFilters = () => {
     toHotelFilters,
     applyFilters,
     resetFilters,
+    DEFAULTS,
   };
 };

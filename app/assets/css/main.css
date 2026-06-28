@@ -25,7 +25,7 @@
   --vpd-font-family: "IRANSansX", sans-serif;
 
   --vpd-width: 300px;
-  --vpd-z-index: 999;
+  --vpd-z-index: 100000;
 }
 
 @layer base {
@@ -96,10 +96,6 @@ body.bg-default-body {
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
-}
-
-.vpd-wrapper {
-  z-index: 10000 !important;
 }
 
 @layer utilities {

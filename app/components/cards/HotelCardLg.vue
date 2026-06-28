@@ -33,18 +33,19 @@
       {{ title }}
     </h3>
 
-    <p class="hotel-card__address text-sm text-gray-600 my-2">{{ address }}</p>
+    <p class="hotel-card__address text-sm text-gray-600 my-2 line-clamp-1">
+      {{ address }}
+    </p>
 
-    <div
-      class="hotel-card__features mt-3 max-h-16 overflow-auto flex flex-wrap gap-2"
-    >
-      <span
-        v-for="feat in amenities"
-        :key="feat"
-        class="hotel-card__feature rounded-full bg-gray-200 px-3 py-1 text-xs text-gray-700"
-      >
-        {{ feat.title }}
-      </span>
+    <div class="hotel-card__features mt-3 flex flex-wrap gap-2">
+      <div v-for="(feat, index) in amenities" :key="feat">
+        <span
+          v-if="index < 4"
+          class="hotel-card__feature rounded-full bg-gray-200 px-3 py-1 text-xs text-gray-700"
+        >
+          {{ feat.title }}
+        </span>
+      </div>
 
       <span
         v-if="discountPrice"
@@ -56,19 +57,24 @@
     </div>
 
     <div class="hotel-card__footer mt-5 border-t border-gray-1 pt-4">
-      <div class="flex items-end justify-between">
+      <div class="flex items-center justify-between">
         <div class="hotel-card__capacity text-right">
           <p class="text-sm text-gray-500">1 شب، 2 نفر</p>
-          <p class="text-xs text-gray-500 mt-2">مبلغ رزرو با تخفیف</p>
+          <p class="text-xs text-gray-500 mt-4" v-if="discountPrice">
+            مبلغ رزرو با تخفیف
+          </p>
         </div>
         <div class="hotel-card__price-wrapper text-right">
-          <p v-if="price" class="text-xs text-end text-gray-400">
+          <p v-if="price" class="text-lg text-end text-gray-400">
             <span class="line-through">{{
               price.toLocaleString("fa-IR")
             }}</span>
             <span class="text-sm font-normal">تومان / هرشب</span>
           </p>
-          <p class="hotel-card__price text-lg font-bold mt-2">
+          <p
+            v-if="discountPrice"
+            class="hotel-card__price text-lg font-bold mt-2"
+          >
             {{ discountPrice.toLocaleString("fa-IR") }}
             <span class="text-sm font-normal">تومان / هرشب</span>
           </p>
@@ -78,7 +84,7 @@
 
     <UiBtnPrimary
       text="مشاهده اتاق ها و رزرو"
-      :to="'/hotels/mashhad/' + slug"
+      :link="`/hotels/${city}/${slug}`"
     />
   </div>
 </template>
@@ -87,6 +93,7 @@
 export type HotelCardVm = {
   title: string;
   slug: string;
+  city: string;
   thumbnail: string;
   stars: number;
   rating: number;

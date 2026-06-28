@@ -40,11 +40,17 @@ const formatDisplayDate = (date: string | undefined) => {
   }
 };
 
+const overlay = useOverlayManager();
+
+const isVisible = computed({
+  get: () => overlay.isOpen("searchPanel"),
+  set: (val) => (val ? overlay.open("searchPanel") : overlay.close()),
+});
 </script>
 
 <template>
   <form class="form-section-search-hotel space-y-5" @submit.prevent="submit">
-      <UiInputsSearchField
+    <UiInputsSearchField
       v-model="city"
       placeholder="انتخاب ویلا یا اقامتگاه"
       :error="cityError"
@@ -124,9 +130,17 @@ const formatDisplayDate = (date: string | undefined) => {
       </template>
     </UiInputsSearchField>
 
-    <UButton type="submit" size="xl" block class="h-14 rounded-xl">
-      جستجوی هتل
-    </UButton>
+    <ULink to="/hotels">
+      <UButton
+        type="submit"
+        size="xl"
+        block
+        class="h-14 rounded-xl"
+        @click="isVisible = false"
+      >
+        جستجوی هتل
+      </UButton>
+    </ULink>
   </form>
 
   <section class="section-hotels-iran mt-10">

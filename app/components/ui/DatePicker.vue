@@ -6,7 +6,7 @@
       :custom-input="customInput"
       @change="handleChange"
       :popover-auto-placement="false"
-      append-to="body"
+      :append-to="isMobile ? undefined : 'body'"
     />
 
     <template #fallback>
@@ -48,6 +48,14 @@ const pickerConfig = computed(() => ({
   customInput: props.customInput,
   color: "#192AEA",
 }));
+
+const { isMobileOrTablet } = useDevice();
+const { width } = useWindowSize();
+
+const isMobile = computed(() => {
+  if (import.meta.server) return isMobileOrTablet;
+  return width.value < 1024;
+});
 
 const handleChange = (val: any) => {
   emit("change", val);

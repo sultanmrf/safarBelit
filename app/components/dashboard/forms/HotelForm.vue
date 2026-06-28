@@ -77,6 +77,38 @@
     <USeparator />
 
     <div class="space-y-4">
+      <h3 class="text-lg font-semibold">امتیاز و نظرات</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <UFormField label="امتیاز (Rating)" name="rating">
+          <UInput
+            v-model.number="formData.rating"
+            type="number"
+            min="0"
+            max="5"
+            step="0.1"
+            placeholder="0"
+            required
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField label="تعداد نظرات" name="reviewCount">
+          <UInput
+            v-model.number="formData.reviewCount"
+            type="number"
+            min="0"
+            placeholder="0"
+            required
+            class="w-full"
+          />
+        </UFormField>
+      </div>
+    </div>
+
+    <USeparator />
+
+    <div class="space-y-4">
       <h3 class="text-lg font-semibold">موقعیت و زمان</h3>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -287,7 +319,7 @@
           </div>
 
           <UButton
-            v-if="formData.gallery.length < 10"
+            v-if="formData.gallery.length < 100"
             type="button"
             color="neutral"
             variant="outline"
@@ -387,6 +419,7 @@ const emit = defineEmits<{
 }>();
 
 const hotelTypes = [
+  { label: "هتل ", value: "hotel" },
   { label: "هتل آپارتمان", value: "hotel-apartment" },
   { label: "سوئیت آپارتمان", value: "hotel-suit" },
   { label: "ویلا باغ", value: "hotel-bagh" },
@@ -401,6 +434,7 @@ const cities = [
 ];
 
 const starItems = [
+  { label: "بدون ستاره", value: 0 },
   { label: "۱ ستاره", value: 1 },
   { label: "۲ ستاره", value: 2 },
   { label: "۳ ستاره", value: 3 },
@@ -435,7 +469,7 @@ const createDefaultFormData = (): Hotel => ({
   slug: "",
   description: "",
   thumbnail: "",
-  types: "hotel-star",
+  types: "هتل",
   gallery: [],
   price: 0,
   discountPrice: 0,
@@ -569,7 +603,7 @@ watch(
 );
 
 const addGallerySlot = () => {
-  if (formData.value.gallery.length < 10) {
+  if (formData.value.gallery.length < 100) {
     formData.value.gallery?.push("");
   }
 };
