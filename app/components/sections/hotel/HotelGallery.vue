@@ -5,7 +5,7 @@
         <a
           :href="hotel?.thumbnail"
           data-fancybox="hotel-gallery"
-          :data-caption="hotel.title"
+          :data-caption="hotel?.title"
         >
           <NuxtImg
             :src="hotel?.thumbnail"
@@ -79,12 +79,12 @@
           <a
             :href="hotel?.thumbnail"
             data-fancybox="hotel-gallery"
-            :data-caption="hotel.title"
+            :data-caption="hotel?.title"
             class="hotel-gallery__thumb flex-shrink-0 w-35 h-20 rounded-xl overflow-hidden"
           >
             <NuxtImg
               :src="hotel?.thumbnail"
-              :alt="hotel.title"
+              :alt="hotel?.title"
               class="w-full h-full object-cover"
             />
           </a>
@@ -94,12 +94,12 @@
             :key="index"
             :href="img"
             data-fancybox="hotel-gallery"
-            :data-caption="`${hotel.title} - تصویر ${index + 1}`"
+            :data-caption="`${hotel?.title} - تصویر ${index + 1}`"
             class="hotel-gallery__thumb hotel-gallery__thumb--item flex-shrink-0 w-35 h-20 rounded-xl overflow-hidden"
           >
             <NuxtImg
               :src="img"
-              :alt="hotel.title"
+              :alt="hotel?.title"
               class="w-full h-full object-cover scale-[1.2]"
             />
           </a>
@@ -117,7 +117,7 @@
           v-if="allImages[1]"
           :href="allImages[1]"
           data-fancybox="hotel-gallery"
-          :data-caption="`${hotel.title} - تصویر 2`"
+          :data-caption="`${hotel?.title} - تصویر 2`"
           class="hotel-gallery__image hotel-gallery__image--small rounded-xl overflow-hidden"
         >
           <NuxtImg
@@ -130,7 +130,7 @@
           v-if="allImages[2]"
           :href="allImages[2]"
           data-fancybox="hotel-gallery"
-          :data-caption="`${hotel.title} - تصویر 3`"
+          :data-caption="`${hotel?.title} - تصویر 3`"
           class="hotel-gallery__image hotel-gallery__image--small rounded-xl overflow-hidden"
         >
           <NuxtImg
@@ -143,7 +143,7 @@
       <a
         :href="allImages[0]"
         data-fancybox="hotel-gallery"
-        :data-caption="hotel.title"
+        :data-caption="hotel?.title"
         class="hotel-gallery__image hotel-gallery__image--large rounded-xl overflow-hidden col-span-6 h-[400px]"
       >
         <NuxtImg
@@ -159,7 +159,7 @@
           v-if="allImages[3]"
           :href="allImages[3]"
           data-fancybox="hotel-gallery"
-          :data-caption="`${hotel.title} - تصویر 4`"
+          :data-caption="`${hotel?.title} - تصویر 4`"
           class="hotel-gallery__image hotel-gallery__image--small rounded-xl overflow-hidden"
         >
           <NuxtImg
@@ -172,7 +172,7 @@
           v-if="allImages[4]"
           :href="allImages[4]"
           data-fancybox="hotel-gallery"
-          :data-caption="`${hotel.title} - تصویر 5`"
+          :data-caption="`${hotel?.title} - تصویر 5`"
           class="hotel-gallery__image hotel-gallery__image--small relative rounded-xl overflow-hidden"
         >
           <NuxtImg :src="allImages[4]" class="w-full h-full object-cover" />
@@ -195,7 +195,7 @@
         :key="`hidden-${index}`"
         :href="img"
         data-fancybox="hotel-gallery"
-        :data-caption="`${hotel.title} - تصویر ${index + 6}`"
+        :data-caption="`${hotel?.title} - تصویر ${index + 6}`"
       ></a>
     </div>
   </div>
