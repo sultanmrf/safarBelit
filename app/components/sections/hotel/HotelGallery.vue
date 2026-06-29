@@ -3,13 +3,13 @@
     <div class="hotel-gallery__mobile block lg:hidden">
       <div class="hotel-gallery__hero relative h-64 w-full overflow-hidden">
         <a
-          :href="hotel.thumbnail"
+          :href="hotel?.thumbnail"
           data-fancybox="hotel-gallery"
           :data-caption="hotel.title"
         >
           <NuxtImg
-            :src="hotel.thumbnail"
-            :alt="hotel.title"
+            :src="hotel?.thumbnail"
+            :alt="hotel?.title"
             class="hotel-gallery__image w-full h-full object-cover"
             loading="eager"
           />
@@ -77,13 +77,13 @@
           class="hotel-gallery__thumb-list flex gap-2 overflow-x-auto scrollbar-hide ps-2 py-1"
         >
           <a
-            :href="hotel.thumbnail"
+            :href="hotel?.thumbnail"
             data-fancybox="hotel-gallery"
             :data-caption="hotel.title"
             class="hotel-gallery__thumb flex-shrink-0 w-35 h-20 rounded-xl overflow-hidden"
           >
             <NuxtImg
-              :src="hotel.thumbnail"
+              :src="hotel?.thumbnail"
               :alt="hotel.title"
               class="w-full h-full object-cover"
             />

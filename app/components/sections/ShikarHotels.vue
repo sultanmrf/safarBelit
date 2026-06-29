@@ -5,7 +5,7 @@
     >
       <div class="section-shikar-hotels__title flex flex-col">
         <div class="flex flex-2 items-center">
-          <h2 class="text-lg lg:text-xl">هتل های شکار</h2>
+          <h2 class="text-lg">هتل های شکار</h2>
           <NuxtImg
             src="images/icons/shekar.webp"
             class="object-contain w-[20px] h-[20px]"

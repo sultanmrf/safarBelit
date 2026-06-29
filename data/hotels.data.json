@@ -1,5 +1,5 @@
 [
- {
+  {
     "id": 1,
     "slug": "eghtesadihotel",
     "createdAt": "2026-06-28T08:45:38.783Z",
@@ -179,6 +179,66 @@
       "longitude": 59.6075,
       "mapLink": "",
       "distances": []
+    }
+  },
+  {
+    "id": 3,
+    "slug": "rgergrge",
+    "createdAt": "2026-06-29T19:23:13.928Z",
+    "title": "rgergrge",
+    "description": "ergergergegr",
+    "thumbnail": "/uploads/hotels/ec9ad485-e5da-46f7-a954-df71b0e2daaf.webp",
+    "types": "hotel-suit",
+    "gallery": [
+      "/uploads/hotels/e08ece10-d441-43c2-a7fa-859e15831f2d.webp",
+      "/uploads/hotels/d7b89b46-6d92-4ee3-b35e-c2cc6fa3c6cd.webp"
+    ],
+    "price": 45000,
+    "discountPrice": 35000,
+    "rating": 5,
+    "reviewCount": 520,
+    "city": "isfahan",
+    "stars": 1,
+    "amenities": [
+      {
+        "id": 1782760986226,
+        "title": "ergegre",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1782760988088,
+        "title": "ergergergerg",
+        "icon": "",
+        "type": "hotel"
+      }
+    ],
+    "checkInTime": "14:00",
+    "checkOutTime": "12:00",
+    "isAvailable": true,
+    "location": {
+      "address": "thumbnailthumbnailthumbnailthumbnail",
+      "latitude": 56356343,
+      "longitude": 453453,
+      "mapLink": "",
+      "distances": [
+        {
+          "landmark": "ergegr",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 14,
+          "timeUnit": "دقیقه",
+          "transportType": "walking"
+        },
+        {
+          "landmark": "dfgsggsdg",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 14,
+          "timeUnit": "دقیقه",
+          "transportType": "walking"
+        }
+      ]
     }
   }
 ]
