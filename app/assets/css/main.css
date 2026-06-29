@@ -22,7 +22,7 @@
   --vpd-color-primary: #your-primary-color;
   --vpd-color-primary-dark: #your-primary-dark;
 
-  --vpd-font-family: "IRANSansX", sans-serif;
+  --vpd-font-family: "IRANSansX-VF", sans-serif;
 
   --vpd-width: 300px;
   --vpd-z-index: 100000;
@@ -61,7 +61,7 @@
 }
 
 @theme {
-  --font-sans: "IRANSansX", sans-serif;
+  --font-sans: "IRANSansX-VF", sans-serif;
 
   --color-primary: var(--primary-color);
   --color-primary-40: var(--primary-color-40);
@@ -79,14 +79,21 @@
   --color-gray-4: var(--gray-4-color);
 }
 
+
 html,
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans); 
+  font-variation-settings: "wght" 500, "DOTS" 3;
   direction: rtl;
   font-size: 16px;
-  font-weight: 500;
   color: var(--color-dark-main);
-  direction: rtl;
+  direction: rtl; 
+}
+
+@supports (font-variation-settings: normal) {
+    body {
+     font-family: var(--font-sans);
+    }
 }
 
 body.bg-default-body {

@@ -13,7 +13,7 @@
             class="before:content before:border-[1px] before:w-[25px] before:h-[28px] before:top-[26.1px] before:border-gray-400 before:absolute before:left-[-0.7rem] before:rounded-full before:z-2 after:content after:border-[1px] after:border-gray-400 after:w-[25px] after:h-[28px] after:top-[26.1px] after:absolute after:right-[-0.7rem] after:rounded-full after:z-2"
           >
             <div
-              class="ticket-card rounded-lg flex items-center border border-gray-400 justify-between p-6 bg-gray-100 w-[300px] h-[80px] max-w-lg mx-auto"
+              class="ticket-card rounded-lg flex items-center border border-gray-400 justify-between p-6 bg-gray-100 w-[260px] lg:w-[280px] h-[80px] max-w-lg mx-auto"
             >
               <div class="flex-shrink-0">
                 <component :is="item.icon" size="lg" iconColor="text-primary" />

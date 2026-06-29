@@ -1,6 +1,6 @@
 <template>
   <section class="section-popular-hotels flex-col gap-1 mb-8">
-    <h2 class="section-popular-hotels__title mt-3 mb-6">
+    <h2 class="section-popular-hotels__title mt-3 mb-6 text-lg lg:text-xl">
       رزرو هتل در محبوب‌ترین شهرها
     </h2>
 

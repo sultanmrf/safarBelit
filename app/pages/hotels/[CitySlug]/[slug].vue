@@ -18,7 +18,7 @@
       </div>
 
       <h1 class="section-about__title font-bold text-gray-900">
-        {{ selectedHotel.title }}
+        {{ selectedHotel?.title }}
       </h1>
 
       <div class="section-about__description flex items-center gap-2 text-sm">
@@ -44,7 +44,7 @@
             معرفی {{ selectedHotel?.title }}
           </h2>
           <SectionsDescriptionContent
-            :description="selectedHotel.description"
+            :description="selectedHotel?.description"
             linec-clamp="9"
             max-hight="max-h-50"
           />
@@ -63,7 +63,7 @@
 
       <section id="rooms">
         <h2 class="font-bold mb-4 text-gray-4">
-          اتاق‌های {{ selectedHotel.title }}
+          اتاق‌های {{ selectedHotel?.title }}
         </h2>
 
         <div

@@ -8,7 +8,7 @@
         :src="src"
         :alt="title"
         format="webp"
-        class="hotel-card__image w-[279px] h-[180px] object-cover rounded-2xl"
+        class="hotel-card__image w-[279px] lg:w-[260] h-[180px] object-cover rounded-2xl"
       />
 
       <div

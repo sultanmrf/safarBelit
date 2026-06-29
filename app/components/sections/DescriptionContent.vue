@@ -4,11 +4,15 @@
       class="overflow-hidden transition-all duration-1000 ease-in-out"
       :class="showMoreContent ? 'max-h-[1000px]' : `${maxHight}`"
     >
-      <p :class="!showMoreContent ? `${linecClamp}` : ''">
-        <span class="text-center block text-lg font-bold mb-3">{{
+      <p :class="!showMoreContent ? `${linecClamp}` : ''" class="text-justify ">
+        <span class="text-center block text-md lg:text-lg font-bold mb-3">{{
           title
         }}</span>
+        <span class="text-sm lg:text-md">
+
         {{ description }}
+
+        </span>
       </p>
     </div>
 

@@ -16,7 +16,7 @@
               format="webp"
             />
           </div>
-          <p class="text-md leading-8 font-medium">
+          <p class="text-md leading-6 font-medium">
             سفربلیط فعالیت خود را به عنوان سامانه ای آنلاین برای رزرو هتل، تور و
             ویلا آغاز کرده است؛ تیم کارشناسان حرفه ای سفربلیط آماده‌اند تا شما
             را در تمام مراحل سفر همراهی کنند.
@@ -50,22 +50,7 @@
       <div
         class="border-y border-gray-200 py-6 my-4 flex flex-col md:flex-row items-center justify-around gap-6"
       >
-        <div class="flex items-center gap-3 flex-wrap justify-center">
-          <div
-            v-for="b in trustBadges"
-            :key="b.alt"
-            class="flex items-center justify-center rounded-xl border border-gray-200 bg-white p-1 shadow-sm w-18 h-18"
-          >
-            <NuxtImg
-              :src="b.src"
-              :alt="b.alt"
-              class="max-h-full max-w-full object-contain"
-              loading="lazy"
-            />
-          </div>
-        </div>
-
-        <div class="flex flex-col md:flex-col items-center gap-4">
+         <div class="flex flex-col md:flex-col items-center gap-4">
           <span class="text-md font-bold"
             >سفربلیط را در شبکه‌های اجتماعی دنبال کنید:</span
           >
@@ -93,6 +78,21 @@
             </div>
           </div>
         </div>
+        <div class="flex items-center gap-3 flex-wrap justify-center ">
+          <div
+            v-for="b in trustBadges"
+            :key="b.alt"
+            class="flex items-center justify-center rounded-xl border border-gray-200 bg-white p-1 shadow-sm w-18 h-18"
+          >
+            <NuxtImg
+              :src="b.src"
+              :alt="b.alt"
+              class="max-h-full max-w-full object-contain"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
       </div>
 
       <div class="text-center pt-2">
@@ -207,6 +207,5 @@ const trustBadges = [
   { alt: "badge-2", src: "/images/etemad/hoghoogh-mosafer.webp" },
   { alt: "badge-3", src: "/images/etemad/n-etemad.webp" },
   { alt: "badge-4", src: "/images/etemad/raja.webp" },
-  { alt: "badge-5", src: "/images/etemad/s-havapeymaei.webp" },
 ];
 </script>

@@ -8,7 +8,7 @@
         :src="src"
         :alt="title"
         format="webp"
-        class="w-[120px] h-[150px] md:w-[180px] md:h-[230px] object-cover rounded-xl"
+        class="w-[100px] h-[130px] md:w-[180px] md:h-[250px] object-cover rounded-xl"
       />
 
       <div class="flex items-center justify-center py-2 px-1">
