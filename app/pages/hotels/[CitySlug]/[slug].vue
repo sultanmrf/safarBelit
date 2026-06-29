@@ -53,10 +53,10 @@
         <HotelAmenities
           class="col-span-6"
           :hotel-facilities="
-            selectedHotel.amenities.filter((f) => f.type === 'hotel')
+            selectedHotel?.amenities.filter((f) => f.type === 'hotel')
           "
           :room-facilities="
-            selectedHotel.amenities.filter((f) => f.type === 'room')
+            selectedHotel?.amenities.filter((f) => f.type === 'room')
           "
         />
       </div>
