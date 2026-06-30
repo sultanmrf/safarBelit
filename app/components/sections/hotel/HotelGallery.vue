@@ -65,9 +65,9 @@
             @click="openGallery(0)"
           >
             <UIcon name="i-heroicons-photo" class="w-4 h-4 text-white" />
-            <span class="text-xs text-white font-medium"
-              >{{ hotel.gallery.length }} عکس</span
-            >
+            <span class="text-xs text-white font-medium">
+              {{ hotel?.gallery?.length ?? 0 }} عکس
+            </span>
           </button>
         </div>
       </div>
@@ -90,7 +90,7 @@
           </a>
 
           <a
-            v-for="(img, index) in hotel.gallery"
+            v-for="(img, index) in hotel?.gallery ?? []"
             :key="index"
             :href="img"
             data-fancybox="hotel-gallery"
@@ -178,11 +178,11 @@
           <NuxtImg :src="allImages[4]" class="w-full h-full object-cover" />
 
           <div
-            v-if="hotel.gallery.length > 4"
+            v-if="(hotel?.gallery?.length ?? 0) > 4"
             class="hotel-gallery__more absolute inset-0 bg-black/50 flex items-center justify-center pointer-events-none"
           >
             <span class="text-white text-sm font-bold">
-              +{{ hotel.gallery.length - 4 }}
+              +{{ (hotel?.gallery?.length ?? 0) - 4 }}
             </span>
           </div>
         </a>
@@ -232,8 +232,8 @@ function openGallery(startIndex: number) {
 }
 
 const allImages = computed(() => [
-  props.hotel.thumbnail,
-  ...props.hotel.gallery,
+  props.hotel?.thumbnail ?? "",
+  ...(props.hotel?.gallery ?? []), 
 ]);
 
 const remainingImages = computed(() => {

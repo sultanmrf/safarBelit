@@ -1,37 +1,40 @@
 <template>
-  <!-- <HotelCardSkeleton v-if="pending" />
+  <div v-if="pending" class="min-h-screen px-4 py-6">
+    <HotelCardSkeleton />
+  </div>
 
-    <div v-else-if="error" class="flex flex-col items-center justify-center min-h-screen gap-4">
-      <p class="text-red-500 text-lg">{{ error }}</p>
-      <UButton @click="retry" variant="outline">تلاش مجدد</UButton>
-    </div> -->
-  <div class="lg:pt-5 flex flex-col">
+  <div
+    v-else-if="error"
+    class="flex min-h-screen flex-col items-center justify-center gap-4 px-4"
+  >
+    <p class="text-lg text-red-500">{{ error }}</p>
+    <UButton variant="outline" @click="retry">تلاش مجدد</UButton>
+  </div>
+
+  <div v-else-if="selectedHotel" class="lg:pt-5 flex flex-col">
     <section
       class="section-about flex flex-col gap-1 order-3 md:order-1 px-4 md:px-0 mb-3"
     >
       <div class="section-about__starRating flex items-center gap-2">
-        <UiStarRating :rating="selectedHotel?.stars" />
+        <UiStarRating :rating="selectedHotel.stars" />
 
         <span class="text-base text-sm text-gray-4">
-          {{ selectedHotel?.stars }} ستاره</span
-        >
+          {{ selectedHotel.stars }} ستاره
+        </span>
       </div>
 
       <h1 class="section-about__title font-bold text-gray-900">
-        {{ selectedHotel?.title }}
+        {{ selectedHotel.title }}
       </h1>
 
       <div class="section-about__description flex items-center gap-2 text-sm">
         <p class="text-gray-4 text-md">
-          {{ selectedHotel?.location?.address }}
+          {{ selectedHotel.location?.address ?? "آدرس ثبت نشده" }}
         </p>
       </div>
     </section>
 
-    <HotelGallery
-      :hotel="selectedHotel"
-      class="order-2 md:order-1 mb-4 md:mb0"
-    />
+    <HotelGallery :hotel="selectedHotel" />
 
     <HotelNavbar :sections="navSections" gallery-id="gallery" />
 
@@ -40,30 +43,34 @@
     <div class="container mx-auto px-4 space-y-12 order-4">
       <div class="grid grid-cols-1 lg:grid-cols-11 lg:gap-25 mb-0">
         <section id="about" class="col-span-5">
-          <h2 class="font-bold text-gray-4">
-            معرفی {{ selectedHotel?.title }}
-          </h2>
+          <h2 class="font-bold text-gray-4">معرفی {{ selectedHotel.title }}</h2>
+
           <SectionsDescriptionContent
-            :description="selectedHotel?.description"
+            :description="selectedHotel.description ?? ''"
             linec-clamp="9"
             max-hight="max-h-50"
           />
         </section>
 
-        <HotelAmenities
-          class="col-span-6"
-          :hotel-facilities="
-            selectedHotel?.amenities.filter((f) => f.type === 'hotel')
-          "
-          :room-facilities="
-            selectedHotel?.amenities.filter((f) => f.type === 'room')
-          "
-        />
+        <section id="amenities" class="col-span-6">
+          <HotelAmenities
+            :hotel-facilities="
+              selectedHotel.amenities?.filter(
+                (facility) => facility.type === 'hotel',
+              ) ?? []
+            "
+            :room-facilities="
+              selectedHotel.amenities?.filter(
+                (facility) => facility.type === 'room',
+              ) ?? []
+            "
+          />
+        </section>
       </div>
 
       <section id="rooms">
         <h2 class="font-bold mb-4 text-gray-4">
-          اتاق‌های {{ selectedHotel?.title }}
+          اتاق‌های {{ selectedHotel.title }}
         </h2>
 
         <div
@@ -77,21 +84,29 @@
             ux
           />
         </div>
+
+        <p v-else class="text-sm text-gray-500">
+          اتاقی برای این هتل ثبت نشده است
+        </p>
       </section>
 
-      <HotelLocation
-        :location="selectedHotel?.location"
-        :title="selectedHotel?.title"
-      />
+      <section id="location">
+        <HotelLocation
+          :location="selectedHotel.location"
+          :title="selectedHotel.title"
+        />
+      </section>
 
-      <HotelRules />
-
-      <!-- <HotelSimilar /> -->
+      <section id="rules">
+        <HotelRules />
+      </section>
 
       <SectionsFaq />
-
-      <!-- <SectionsLanding /> -->
     </div>
+  </div>
+
+  <div v-else class="flex min-h-screen items-center justify-center px-4">
+    <p class="text-lg text-gray-500">هتل پیدا نشد</p>
   </div>
 </template>
 
@@ -103,7 +118,6 @@ import HotelNavbar from "~/components/sections/hotel/HotelNavbar.vue";
 import HotelAmenities from "~/components/sections/hotel/HotelAmenities.vue";
 import HotelLocation from "~/components/sections/hotel/HotelLocation.vue";
 import HotelRules from "~/components/sections/hotel/HotelRules.vue";
-// import HotelSimilar from "~/components/sections/hotel/HotelSimilar.vue";
 import { useHotelSeo } from "~/composables/seo/useHotelSeo";
 
 const route = useRoute();
@@ -115,11 +129,17 @@ const { rooms, fetchRoomsBySlug } = useHotelRooms();
 
 await fetchHotelBySlug(slug.value);
 
-if (selectedHotel.value) {
+if (selectedHotel.value?.slug) {
   await fetchRoomsBySlug(selectedHotel.value.slug);
 }
 
-// const retry = () => fetchHotelBySlug(slug.value);
+const retry = async () => {
+  await fetchHotelBySlug(slug.value);
+
+  if (selectedHotel.value?.slug) {
+    await fetchRoomsBySlug(selectedHotel.value.slug);
+  }
+};
 
 const navSections = [
   { id: "about", label: "معرفی" },
@@ -127,8 +147,6 @@ const navSections = [
   { id: "rooms", label: "اتاق‌ها" },
   { id: "location", label: "موقعیت" },
   { id: "rules", label: "قوانین" },
-  { id: "similar", label: "هتل‌های مشابه" },
-  // { id: "comments", label: "نظرات" },
 ];
 
 const { setupSeo } = useHotelSeo(selectedHotel, slug);
