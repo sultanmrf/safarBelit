@@ -7,11 +7,10 @@ const priceRange = defineModel<[number, number]>("priceRange", {
   default: [300000, 10000000],
 });
 const stars = defineModel<number[]>("stars", { default: [] });
-const types = defineModel<string[]>("types", { default: [] }); // اضافه کردن مدل برای نوع هتل
+const types = defineModel<string[]>("types", { default: [] });
 
 const emit = defineEmits(["apply"]);
 
-// ۱. اضافه کردن نوع هتل به لیست آیتم‌های آکاردئون
 const items = [
   {
     label: "جستجوی نام هتل",
@@ -21,17 +20,16 @@ const items = [
     label: "ستاره هتل",
     slot: "stars",
   },
-  {
-    label: "نوع اقامتگاه", // فیلتر جدید
-    slot: "types",
-  },
+  // {
+  //   label: "نوع اقامتگاه",
+  //   slot: "types",
+  // },
   {
     label: "بازه قیمتی",
     slot: "price",
   },
 ];
 
-// باز نگه داشتن همه آیتم‌ها به صورت پیش‌فرض
 const openItems = items.map((item) => item.slot);
 </script>
 
@@ -45,7 +43,6 @@ const openItems = items.map((item) => item.slot);
         :default-value="openItems"
         class="w-full"
       >
-        <!-- آیکون باز و بسته شدن -->
         <template #trailing="{ open }">
           <IconsArrowDown
             :class="[
@@ -57,29 +54,24 @@ const openItems = items.map((item) => item.slot);
           />
         </template>
 
-        <!-- محتوای جستجو -->
         <template #search>
           <div class="pb-6 px-1">
             <FilterContentSearch v-model="search" filter-type="filters" />
           </div>
         </template>
 
-        <!-- محتوای ستاره‌ها -->
         <template #stars>
           <div class="pb-6 px-1">
             <FilterContentStarRating v-model="stars" filter-type="filters" />
           </div>
         </template>
 
-        <!-- محتوای نوع هتل (اصلاح شده) -->
-        <template #types>
+        <!-- <template #types>
           <div class="pb-6 px-1">
-            <!-- دقت کنید که v-model باید به types وصل باشد نه stars -->
             <FilterContentTypeHotel v-model="types" filter-type="filters" />
           </div>
-        </template>
+        </template> -->
 
-        <!-- محتوای قیمت -->
         <template #price>
           <div class="pb-6 px-1">
             <FilterContentPriceRange
@@ -91,7 +83,6 @@ const openItems = items.map((item) => item.slot);
       </UAccordion>
     </div>
 
-    <!-- دکمه اعمال فیلتر نهایی -->
     <div class="mt-auto border-t border-gray-100 p-4">
       <BtnPrimary
         class="h-13 w-full rounded-2xl font-bold text-lg shadow-lg shadow-blue-100"
@@ -104,7 +95,6 @@ const openItems = items.map((item) => item.slot);
 </template>
 
 <style scoped>
-/* برای زیبایی بیشتر اسکرول‌بار در پنل فیلتر */
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
 }

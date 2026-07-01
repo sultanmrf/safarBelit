@@ -239,7 +239,7 @@ const mapHotelCard = (hotel: Hotel) => ({
                   </div>
                 </template>
 
-                <template #types>
+                <!-- <template #types>
                   <div class="pb-4">
                     <FilterContentTypeHotel
                       v-model="filters.types"
@@ -247,7 +247,7 @@ const mapHotelCard = (hotel: Hotel) => ({
                       @apply="runSearch"
                     />
                   </div>
-                </template>
+                </template> -->
 
                 <template #price>
                   <div class="pb-4">

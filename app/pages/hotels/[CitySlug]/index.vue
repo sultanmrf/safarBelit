@@ -26,7 +26,7 @@ const { hotels, pending, error, fetchHotels } = useHotels();
 const filterItems = [
   { label: "جستجوی نام هتل", slot: "search" },
   { label: "ستاره هتل", slot: "stars" },
-  { label: "نوع هتل", slot: "types" },
+  // { label: "نوع هتل", slot: "types" },
   { label: "بازه قیمتی", slot: "price" },
 ];
 
@@ -235,7 +235,7 @@ const mapHotelCard = (hotel: Hotel) => ({
                   </div>
                 </template>
 
-                <template #types>
+                <!-- <template #types>
                   <div class="pb-4">
                     <FilterContentTypeHotel
                       v-model="filters.types"
@@ -243,7 +243,7 @@ const mapHotelCard = (hotel: Hotel) => ({
                       @apply="runSearch"
                     />
                   </div>
-                </template>
+                </template> -->
 
                 <template #price>
                   <div class="pb-4">
@@ -261,7 +261,7 @@ const mapHotelCard = (hotel: Hotel) => ({
       </aside>
 
       <div
-        class="col-span-12 lg:col-span-9 grid gap-4 mb-8 [grid-template-columns:repeat(auto-fill,minmax(18.5rem,1fr))] justify-start"
+        class="col-span-12 lg:col-span-9 grid gap-4 mb-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-start"
       >
         <HotelCardSkeleton v-if="pending" v-for="n in 9" :key="n" />
 
@@ -278,7 +278,7 @@ const mapHotelCard = (hotel: Hotel) => ({
       </div>
     </div>
 
-    <SectionsLanding />
+    <!-- <SectionsLanding /> -->
 
     <section
       class="section-help-banner flex flex-col lg:flex-row w-full gap-4 mb-6"

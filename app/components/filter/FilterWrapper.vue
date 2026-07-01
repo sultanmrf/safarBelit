@@ -44,19 +44,29 @@ const onApply = async () => {
   <section
     class="section-filters-lg grid-cols-12 gap-2 overflow-x-auto my-2 scrollbar-hide hidden lg:grid"
   >
-    <FilterContentSortOtionsLg
+    <!-- <FilterContentSortOtionsLg
       v-model="filters.sort"
       @close="isVisible = false"
       @apply="onApply"
       class="col-span-7"
-    />
+    /> -->
   </section>
 
   <section
     class="section-filters-sm flex flex-nowrap flex-1 gap-2 overflow-x-auto my-4 scrollbar-hide lg:hidden"
   >
-    <FilterButton label="فیلترها" icon="filter" @click="openModal('filters')" class="shrink-0"/>
-    <FilterButton label="مرتب سازی" icon="sort" @click="openModal('sort')" class="shrink-0"/>
+    <FilterButton
+      label="فیلترها"
+      icon="filter"
+      @click="openModal('filters')"
+      class="shrink-0"
+    />
+    <FilterButton
+      label="مرتب سازی"
+      icon="sort"
+      @click="openModal('sort')"
+      class="shrink-0"
+    />
 
     <FilterButton
       label="بازه قیمتی"

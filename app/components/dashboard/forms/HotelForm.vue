@@ -153,12 +153,56 @@
         />
       </UFormField>
 
+      <div class="space-y-2">
+        <label class="text-sm font-medium text-gray-700"
+          >انتخاب موقعیت روی نقشه</label
+        >
+        <div
+          class="w-full h-80 rounded-xl overflow-hidden border border-gray-200 z-10 relative"
+        >
+          <ClientOnly>
+            <LMap
+              :zoom="14"
+              :center="[
+                locationLatitude || 36.2972,
+                locationLongitude || 59.6065,
+              ]"
+              :use-global-leaflet="false"
+              class="w-full h-full"
+              @click="onMapClick"
+            >
+              <LTileLayer
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
+                layer-type="base"
+                name="OpenStreetMap"
+              />
+              <LMarker
+                :lat-lng="[
+                  locationLatitude || 36.2972,
+                  locationLongitude || 59.6065,
+                ]"
+                draggable
+                @update:lat-lng="onMarkerDrag"
+              />
+            </LMap>
+            <template #fallback>
+              <div
+                class="flex items-center justify-center w-full h-full bg-gray-50 text-gray-400"
+              >
+                <span class="text-sm">در حال بارگذاری نقشه...</span>
+              </div>
+            </template>
+          </ClientOnly>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <UFormField label="عرض جغرافیایی" name="location.latitude">
           <UInput
             v-model.number="locationLatitude"
             type="number"
-            step="0.0001"
+            step="0.000001"
             placeholder="مثال: 36.2972"
             class="w-full"
           />
@@ -168,7 +212,7 @@
           <UInput
             v-model.number="locationLongitude"
             type="number"
-            step="0.0001"
+            step="0.000001"
             placeholder="مثال: 59.6065"
             class="w-full"
           />
@@ -399,8 +443,9 @@
 </template>
 
 <script setup lang="ts">
+import { ref, computed, watch } from "vue";
 import ImageUpload from "../ImageUpload.vue";
-import type { Hotel, HotelDistance } from "~~/types/hotel.js";
+import type { Hotel } from "~~/types/hotel.js";
 
 interface Amenity {
   id: number;
@@ -518,6 +563,22 @@ const locationLongitude = computed({
     }
   },
 });
+
+const onMapClick = (event: any) => {
+  if (event.latlng) {
+    locationLatitude.value = parseFloat(event.latlng.lat.toFixed(6));
+    locationLongitude.value = parseFloat(event.latlng.lng.toFixed(6));
+  }
+};
+
+const onMarkerDrag = (latlng: any) => {
+  if (latlng) {
+    const lat = typeof latlng.lat === "number" ? latlng.lat : latlng[0];
+    const lng = typeof latlng.lng === "number" ? latlng.lng : latlng[1];
+    locationLatitude.value = parseFloat(lat.toFixed(6));
+    locationLongitude.value = parseFloat(lng.toFixed(6));
+  }
+};
 
 const generateSlug = (title: string): string => {
   const persianToLatin: Record<string, string> = {
