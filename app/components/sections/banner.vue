@@ -11,19 +11,22 @@
       0: { slidesPerView: 1, spaceBetween: 12 },
       768: { slidesPerView: 1, spaceBetween: 12 },
     }"
-    class="mb-8 lg:hidden"
+    class="mb-8"
   >
     <template #default="{ item }">
-      <NuxtImg
-        :src="item.image"
-        :alt="item.alt || 'بنر تبلیغاتی'"
-        height="170"
-        loading="eager"
-        class="w-full h-full max-h-100 object-cover rounded-3xl"
-      />
+      <ULink to="/hotels/">
+        <NuxtImg
+          :src="item.image"
+          :alt="item.alt || 'بنر تبلیغاتی'"
+          height="170"
+          loading="eager"
+          class="w-full h-full max-h-100 object-cover rounded-3xl"
+        />
+      </ULink>
     </template>
   </SwiperBaseSlider>
 
+  <!-- 
   <section
     class="section-banner w-full hidden lg:flex mx-auto flex-col gap-3 mb-8"
     dir="rtl"
@@ -61,31 +64,19 @@
         class="section-banner__bottom-image absolute inset-0 w-full h-full object-cover"
       />
     </div>
-  </section>
+  </section> -->
 </template>
 
 <script setup lang="ts">
 let banners = [
   {
-    image: "/images/banners/credit1.webp",
+    image: "/images/banners/site-main-banner.webp",
     alt: "-",
     title: "ali",
     description: "ali dd d",
   },
   {
-    image: "/images/banners/credit1.webp",
-    alt: "-",
-    title: "ali",
-    description: "ali dd d",
-  },
-  {
-    image: "/images/banners/credit1.webp",
-    alt: "-",
-    title: "ali",
-    description: "ali dd d",
-  },
-  {
-    image: "/images/banners/credit1.webp",
+    image: "/images/banners/site-main-banner2.webp",
     alt: "-",
     title: "ali",
     description: "ali dd d",

@@ -1,1 +1,400 @@
-[]
+[
+  {
+    "id": 1,
+    "hotelId": 1,
+    "title": "اتاف 4 تخته الماسی",
+    "type": "suite",
+    "thumbnail": "/uploads/hotels/01db8b6a-4a55-45a9-a771-515e6139d8ab.webp",
+    "price": 45000,
+    "discountedPrice": 35998,
+    "bedCount": 2,
+    "capacity": 2,
+    "size": 140,
+    "amenities": [],
+    "isAvailable": true
+  },
+  {
+    "id": 2,
+    "hotelId": 2,
+    "title": "اتاق دو تخته (همراه صبحانه)",
+    "type": "double",
+    "thumbnail": "/uploads/hotels/8c26dcec-7966-4805-a90b-91ac2d4c08d8.webp",
+    "price": 1278000,
+    "discountedPrice": 1178000,
+    "bedCount": 2,
+    "capacity": 2,
+    "amenities": [
+      "2نفر (بدون نفر اضافه)",
+      "با صبحانه"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 3,
+    "hotelId": 2,
+    "title": "اتاق دو تخته (همراه سه وعده غذایی)",
+    "type": "twin",
+    "thumbnail": "/uploads/hotels/ec603ac0-d7a4-4dbc-a0d0-4f0c4abbf5d0.webp",
+    "price": 1878000,
+    "discountedPrice": 1778000,
+    "bedCount": 2,
+    "capacity": 2,
+    "amenities": [
+      "2نفر (بدون نفر اضافه)",
+      "با 3 وعده غذایی"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 4,
+    "hotelId": 2,
+    "title": "اتاق سه تخته (همراه صبحانه)",
+    "type": "suite",
+    "thumbnail": "/uploads/hotels/64343dc3-e1a5-4c5d-a8aa-d1963cb3fea1.webp",
+    "price": 1866998,
+    "discountedPrice": 1767000,
+    "bedCount": 3,
+    "capacity": 3,
+    "amenities": [
+      "3نفر (بدون نفر اضافه)",
+      "با صبحانه"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 5,
+    "hotelId": 2,
+    "title": "اتاق سه تخته (همراه سه وعده غذایی)",
+    "type": "suite",
+    "thumbnail": "/uploads/hotels/dd0ffda9-0b3e-4b4f-b08e-e448db431150.webp",
+    "price": 2766999,
+    "discountedPrice": 2667000,
+    "bedCount": 3,
+    "capacity": 3,
+    "amenities": [
+      "3نفر (بدون نفر اضافه)",
+      "با 3 وعده غذایی"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 6,
+    "hotelId": 2,
+    "title": "اتاق چهارتخته تخته (همراه صبحانه)",
+    "type": "suite",
+    "thumbnail": "/uploads/hotels/9bd04369-90e3-4ebc-a3a4-4d270c2339f5.webp",
+    "price": 2455998,
+    "discountedPrice": 2356000,
+    "bedCount": 3,
+    "capacity": 4,
+    "amenities": [
+      "4نفر (بدون نفر اضافه)",
+      "با صبحانه"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 7,
+    "hotelId": 2,
+    "title": "اتاق چهار تخته (همراه سه وعده غذایی)",
+    "type": "suite",
+    "thumbnail": "/uploads/hotels/805e2853-4799-4de5-9a4f-b971933acd93.webp",
+    "price": 3655999,
+    "discountedPrice": 3556000,
+    "bedCount": 4,
+    "capacity": 4,
+    "amenities": [
+      "4نفر (بدون نفر اضافه)",
+      "با 3 وعده غذایی"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 8,
+    "hotelId": 3,
+    "title": "اتاق دو تخته (همراه صبحانه)",
+    "type": "double",
+    "thumbnail": "/uploads/hotels/94d73707-e7b8-4ab7-a63b-f49e8b1f8c26.webp",
+    "price": 1877998,
+    "discountedPrice": 1778000,
+    "bedCount": 2,
+    "capacity": 2,
+    "amenities": [
+      "2نفر (بدون نفر اضافه)",
+      "با صبحانه"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 9,
+    "hotelId": 3,
+    "title": "اتاق دو تخته (همراه سه وعده غذایی)",
+    "type": "double",
+    "thumbnail": "/uploads/hotels/76ee8a66-bec9-41fd-86d1-989714fb990b.webp",
+    "price": 2278000,
+    "discountedPrice": 2178000,
+    "bedCount": 2,
+    "capacity": 2,
+    "amenities": [
+      "2نفر (بدون نفر اضافه)",
+      "با 3 وعده غذایی"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 10,
+    "hotelId": 3,
+    "title": "اتاق سه تخته (همراه صبحانه)",
+    "type": "suite",
+    "thumbnail": "/uploads/hotels/e1f76f36-a42c-48d3-be01-6d8f1251d897.webp",
+    "price": 2767000,
+    "discountedPrice": 2667000,
+    "bedCount": 3,
+    "capacity": 3,
+    "amenities": [
+      "3نفر (بدون نفر اضافه)",
+      "با صبحانه"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 11,
+    "hotelId": 3,
+    "title": "اتاق سه تخته (همراه سه وعده غذایی)",
+    "type": "suite",
+    "thumbnail": "/uploads/hotels/8712742e-a9cb-4114-b6b1-e4aea480b6da.webp",
+    "price": 3366999,
+    "discountedPrice": 3267000,
+    "bedCount": 3,
+    "capacity": 3,
+    "amenities": [
+      "3نفر (بدون نفر اضافه)",
+      "با 3 وعده غذایی"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 12,
+    "hotelId": 3,
+    "title": "اتاق چهار تخته (همراه صبحانه)",
+    "type": "family",
+    "thumbnail": "/uploads/hotels/2a8fae4e-115c-4b7e-9c71-c68c2c9068a2.webp",
+    "price": 3655998,
+    "discountedPrice": 3556000,
+    "bedCount": 3,
+    "capacity": 4,
+    "amenities": [
+      "4نفر (بدون نفر اضافه)",
+      "با صبحانه"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 13,
+    "hotelId": 3,
+    "title": "اتاق چهار تخته (همراه سه وعده غذایی)",
+    "type": "family",
+    "thumbnail": "/uploads/hotels/a26a2fe6-35d4-4264-ac28-eecabe835434.webp",
+    "price": 4456000,
+    "discountedPrice": 4356000,
+    "bedCount": 2,
+    "capacity": 4,
+    "amenities": [
+      "4نفر (بدون نفر اضافه)",
+      "با 3 وعده غذایی"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 14,
+    "hotelId": 3,
+    "title": "اتاق پنج تخته (همراه صبحانه)",
+    "type": "family",
+    "thumbnail": "/uploads/hotels/401aa9c6-ee4d-4d12-be45-0772e8a24129.webp",
+    "price": 4556000,
+    "discountedPrice": 4456000,
+    "bedCount": 5,
+    "capacity": 5,
+    "amenities": [
+      "5نفر (بدون نفر اضافه)",
+      "با صبحانه"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 15,
+    "hotelId": 3,
+    "title": "اتاق پنج تخته (همراه سه وعده غذایی)",
+    "type": "family",
+    "thumbnail": "/uploads/hotels/5067c3eb-1b33-47cf-a483-4cba4a65855a.webp",
+    "price": 5545000,
+    "discountedPrice": 5445000,
+    "bedCount": 5,
+    "capacity": 5,
+    "amenities": [
+      "5نفر (بدون نفر اضافه)",
+      "با 3 وعده غذایی"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 16,
+    "hotelId": 3,
+    "title": "اتاق شش تخته (همراه صبحانه)",
+    "type": "family",
+    "thumbnail": "/uploads/hotels/e9e29a17-5f0e-4c7f-9bad-b4960772826c.webp",
+    "price": 5434000,
+    "discountedPrice": 5334000,
+    "bedCount": 6,
+    "capacity": 6,
+    "amenities": [
+      "6نفر (بدون نفر اضافه)",
+      "با صبحانه"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 17,
+    "hotelId": 3,
+    "title": "اتاق شش تخته (همراه سه وعده غذایی)",
+    "type": "family",
+    "thumbnail": "/uploads/hotels/4fc7b39e-d14b-4429-a41f-703ab038fc79.webp",
+    "price": 6634000,
+    "discountedPrice": 6534000,
+    "bedCount": 6,
+    "capacity": 6,
+    "amenities": [
+      "6نفر (بدون نفر اضافه)",
+      "با 3 وعده غذایی"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 18,
+    "hotelId": 3,
+    "title": "اتاق هفت تخته (همراه صبحانه)",
+    "type": "family",
+    "thumbnail": "/uploads/hotels/b0e80dbc-ab43-482f-bd6a-2e8529bd508b.webp",
+    "price": 2323000,
+    "discountedPrice": 6223000,
+    "bedCount": 7,
+    "capacity": 7,
+    "amenities": [
+      "7نفر (بدون نفر اضافه)",
+      "با صبحانه"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 19,
+    "hotelId": 3,
+    "title": "اتاق هفت تخته (همراه سه وعده غذایی)",
+    "type": "family",
+    "thumbnail": "/uploads/hotels/eb489148-2dab-402a-878c-aa7d0bb7e507.webp",
+    "price": 7622999,
+    "discountedPrice": 7623000,
+    "bedCount": 7,
+    "capacity": 7,
+    "amenities": [
+      "7نفر (بدون نفر اضافه)",
+      "با 3 وعده غذایی"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 20,
+    "hotelId": 4,
+    "title": "اتاق دو تخته (همراه صبحانه)",
+    "type": "twin",
+    "thumbnail": "/uploads/hotels/e46a7d5e-4b20-4a6d-b3cf-d6411aab5844.webp",
+    "price": 1878000,
+    "discountedPrice": 1778000,
+    "bedCount": 2,
+    "capacity": 2,
+    "amenities": [
+      "2نفر (بدون نفر اضافه)",
+      "با صبحانه"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 21,
+    "hotelId": 4,
+    "title": "اتاق دو تخته (همراه سه وعده غذایی)",
+    "type": "twin",
+    "thumbnail": "/uploads/hotels/2447e9cc-0baf-428f-875f-8ebc7ea26d20.webp",
+    "price": 2277998,
+    "discountedPrice": 2178000,
+    "bedCount": 2,
+    "capacity": 2,
+    "amenities": [
+      "2نفر (بدون نفر اضافه)",
+      "با 3 وعده غذایی"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 22,
+    "hotelId": 4,
+    "title": "اتاق سه تخته (همراه صبحانه)",
+    "type": "suite",
+    "thumbnail": "/uploads/hotels/4eb82504-7dde-41e3-b40a-a9fd9e65d5e6.webp",
+    "price": 2767000,
+    "discountedPrice": 2667000,
+    "bedCount": 3,
+    "capacity": 3,
+    "amenities": [
+      "3نفر (بدون نفر اضافه)",
+      "با صبحانه"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 23,
+    "hotelId": 4,
+    "title": "اتاق سه تخته (همراه سه وعده غذایی)",
+    "type": "suite",
+    "thumbnail": "/uploads/hotels/3cb10504-7bc4-4b05-a559-90657b19500f.webp",
+    "price": 3366998,
+    "discountedPrice": 3267000,
+    "bedCount": 3,
+    "capacity": 3,
+    "amenities": [
+      "3نفر (بدون نفر اضافه)",
+      "با 3 وعده غذایی"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 24,
+    "hotelId": 4,
+    "title": "اتاق چهار تخته (همراه صبحانه)",
+    "type": "family",
+    "thumbnail": "/uploads/hotels/81c469a3-80f4-4636-b5a8-70109e9cdfd6.webp",
+    "price": 3656000,
+    "discountedPrice": 3556000,
+    "bedCount": 4,
+    "capacity": 4,
+    "amenities": [
+      "4نفر (بدون نفر اضافه)",
+      "با صبحانه"
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": 25,
+    "hotelId": 4,
+    "title": "اتاق چهار تخته (همراه سه وعده غذایی)",
+    "type": "family",
+    "thumbnail": "/uploads/hotels/8dd2451b-cc7f-4dff-afe2-28654d05aabd.webp",
+    "price": 4456000,
+    "discountedPrice": 4356000,
+    "bedCount": 4,
+    "capacity": 4,
+    "amenities": [
+      "4نفر (بدون نفر اضافه)",
+      "با 3 وعده غذایی"
+    ],
+    "isAvailable": true
+  }
+]
