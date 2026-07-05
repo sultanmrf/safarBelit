@@ -108,10 +108,30 @@
     </div>
 
     <div
-      class="hotel-gallery__desktop hidden lg:grid grid-cols-12 gap-3 h-[420px]"
+      class="hotel-gallery__desktop hidden lg:flex flex-rowreverse gap-3 h-[420px]"
     >
+      <VideoPlayer
+        v-if="hotel?.video"
+        :video-source="hotel?.video"
+        :video-poster="hotel?.videoPoster"
+        class="hotel-gallery__video hotel-video--large rounded-xl overflow-hidden flex-1 h-full"
+      />
+
+      <a
+        v-else
+        :href="allImages[0]"
+        data-fancybox="hotel-gallery"
+        :data-caption="hotel?.title"
+        class="hotel-gallery__image hotel-gallery__image--large rounded-xl overflow-hidden flex-1 h-full block"
+      >
+        <NuxtImg
+          :src="allImages[0]"
+          class="w-full h-full object-cover scale-[1.2]"
+        />
+      </a>
+
       <div
-        class="hotel-gallery__column hotel-gallery__column--right grid grid-rows-2 gap-3 col-span-3 h-[400px]"
+        class="hotel-gallery__column hotel-gallery__column--right grid grid-cols-2 grid-rows-2 gap-3 w-[500px] h-full shrink-0"
       >
         <a
           v-if="allImages[1]"
@@ -138,23 +158,7 @@
             class="w-full h-full object-cover scale-[1.2]"
           />
         </a>
-      </div>
 
-      <a
-        :href="allImages[0]"
-        data-fancybox="hotel-gallery"
-        :data-caption="hotel?.title"
-        class="hotel-gallery__image hotel-gallery__image--large rounded-xl overflow-hidden col-span-6 h-[400px]"
-      >
-        <NuxtImg
-          :src="allImages[0]"
-          class="w-full h-full object-cover scale-[1.2]"
-        />
-      </a>
-
-      <div
-        class="hotel-gallery__column hotel-gallery__column--left grid grid-rows-2 gap-3 col-span-3 h-[400px]"
-      >
         <a
           v-if="allImages[3]"
           :href="allImages[3]"
@@ -202,6 +206,7 @@
 </template>
 
 <script setup lang="ts">
+import VideoPlayer from "~/components/ui/videoPlayer.vue";
 import type { Hotel } from "~~/types/hotel";
 
 const props = defineProps<{ hotel: Hotel }>();
@@ -233,7 +238,7 @@ function openGallery(startIndex: number) {
 
 const allImages = computed(() => [
   props.hotel?.thumbnail ?? "",
-  ...(props.hotel?.gallery ?? []), 
+  ...(props.hotel?.gallery ?? []),
 ]);
 
 const remainingImages = computed(() => {

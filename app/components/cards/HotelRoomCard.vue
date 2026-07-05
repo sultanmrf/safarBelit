@@ -13,7 +13,7 @@
     </div>
 
     <div class="room-card__body p-4 flex flex-col gap-3">
-      <h3 class="room-card__title text-lg font-bold text-gray-900 text-right">
+      <h3 class="room-card__title text-sm font-bold text-gray-900 text-right">
         {{ room.title }}
       </h3>
 

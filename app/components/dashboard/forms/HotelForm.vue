@@ -378,6 +378,21 @@
       </UFormField>
     </div>
 
+    <div class="space-y-4">
+      <h3 class="text-lg font-semibold">ویدیو معرفی</h3>
+
+      <UFormField
+        label="ویدیو هتل"
+        name="video"
+        hint="ویدیویی کوتاه برای معرفی هتل آپلود کنید (حداکثر 5 دقیقه)"
+      >
+        <VideoUpload
+          v-model="formData.video"
+          v-model:poster="formData.videoPoster"
+        />
+      </UFormField>
+    </div>
+
     <USeparator />
 
     <div class="space-y-4">
@@ -446,6 +461,7 @@
 import { ref, computed, watch } from "vue";
 import ImageUpload from "../ImageUpload.vue";
 import type { Hotel } from "~~/types/hotel.js";
+import VideoUpload from "~/components/VideoUpload.vue";
 
 interface Amenity {
   id: number;
@@ -525,6 +541,8 @@ const createDefaultFormData = (): Hotel => ({
   amenities: [],
   checkInTime: "14:00",
   checkOutTime: "12:00",
+  video: "",
+  videoPoster: "",
   isAvailable: true,
   location: {
     address: "",

@@ -265,7 +265,7 @@ const mapHotelCard = (hotel: Hotel) => ({
       </aside>
 
       <div
-        class="col-span-12 lg:col-span-9 grid gap-4 mb-8 [grid-template-columns:repeat(auto-fill,minmax(18.5rem,1fr))] justify-start"
+        class="col-span-12 lg:col-span-9 grid gap-4 mb-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-start"
       >
         <HotelCardSkeleton v-if="pending" v-for="n in 9" :key="n" />
 

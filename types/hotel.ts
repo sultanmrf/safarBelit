@@ -11,6 +11,8 @@ export interface Hotel extends BaseEntity {
   description?: string;
   isAvailable?: boolean;
   location?: HotelLocation;
+  video?: string;
+  videoPoster?: string;
   createdAt?: Date;
   updatedAt?: Date;
 }

@@ -13,12 +13,12 @@
 
   <div v-else-if="selectedHotel" class="lg:pt-5 flex flex-col">
     <section
-      class="section-about flex flex-col gap-1 order-3 md:order-1 px-4 md:px-0 mb-3"
+      class="section-about flex flex-col gap-1 order-3 md:order-1 px-4 md:px-0 mb-3 mt-3"
     >
       <div class="section-about__starRating flex items-center gap-2">
         <UiStarRating :rating="selectedHotel.stars" />
 
-        <span class="text-base text-sm text-gray-4">
+        <span class="text-base text-sm text-gray-4" v-if="selectedHotel.stars">
           {{ selectedHotel.stars }} ستاره
         </span>
       </div>
