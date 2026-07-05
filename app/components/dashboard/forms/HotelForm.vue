@@ -720,6 +720,7 @@ const removeDistance = (index: number) => {
 };
 
 const handleSubmit = () => {
+  debugger;
   if (!formData.value.slug) {
     formData.value.slug = generateSlug(formData.value.title);
   }

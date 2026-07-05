@@ -3,12 +3,21 @@ import { writeFile, mkdir } from "fs/promises";
 import { join } from "path";
 import { randomUUID } from "crypto";
 
-const ALLOWED_FOLDERS = ["uploads/videos", "uploads/posters"] as const;
+const ALLOWED_FOLDERS = ["videos", "posters", "images", "hotels"] as const;
 type AllowedFolder = (typeof ALLOWED_FOLDERS)[number];
 
 const ALLOWED_MIME_TYPES: Record<AllowedFolder, string[]> = {
-  "uploads/videos": ["video/mp4", "video/webm", "video/ogg"],
-  "uploads/posters": ["image/jpeg", "image/png", "image/webp"],
+  videos: ["video/mp4", "video/webm", "video/ogg"],
+  posters: ["image/jpeg", "image/png", "image/webp"],
+  images: ["image/jpeg", "image/png", "image/webp"],
+  hotels: ["image/jpeg", "image/png", "image/webp"],
+};
+
+const MAX_FILE_SIZE: Record<AllowedFolder, number> = {
+  videos: 100 * 1024 * 1024,
+  posters: 5 * 1024 * 1024,
+  images: 5 * 1024 * 1024,
+  hotels: 5 * 1024 * 1024,
 };
 
 export default defineEventHandler(async (event) => {
@@ -40,20 +49,27 @@ export default defineEventHandler(async (event) => {
       });
     }
 
+    if (fileData.data.length > MAX_FILE_SIZE[folder]) {
+      throw createError({
+        statusCode: 400,
+        message: "حجم فایل بیش از حد مجاز است",
+      });
+    }
+
     const ext = fileData.filename.split(".").pop()?.toLowerCase();
     if (!ext) {
       throw createError({ statusCode: 400, message: "فرمت فایل نامعتبر است" });
     }
 
     const filename = `${randomUUID()}.${ext}`;
-    const uploadDir = join(process.cwd(), "public", folder);
+    const uploadDir = join(process.cwd(), "public", "uploads", folder);
     await mkdir(uploadDir, { recursive: true });
 
     const filepath = join(uploadDir, filename);
     await writeFile(filepath, fileData.data);
 
     return {
-      url: `/${folder}/${filename}`,
+      url: `/uploads/${folder}/${filename}`,
       name: fileData.filename,
       size: fileData.data.length,
     };
