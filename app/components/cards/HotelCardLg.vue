@@ -1,6 +1,6 @@
 <template>
   <div
-    class="hotel-card w-full h-[33rem] flex flex-col overflow-hidden rounded-2xl justify-between bg-gray-3 p-4 border border-gray-300 transition-all"
+    class="hotel-card w-full h-[33rem] flex flex-col overflow-hidden rounded-2xl justify-between bg-gray-3 p-3 border border-gray-300 transition-all"
   >
     <div
       class="hotel-card__media relative w-full aspect-[16/9] overflow-hidden rounded-xl bg-gray-200"
@@ -9,7 +9,7 @@
         :src="thumbnail"
         :alt="title"
         format="webp"
-        class="hotel-card__image absolute inset-0 h-full w-full object-cover"
+        class="hotel-card__image absolute inset-0 h-full w-full object-cover scale-110"
       />
     </div>
 
@@ -40,20 +40,22 @@
     <div class="hotel-card__features mt-3 flex flex-wrap gap-2">
       <div v-for="(feat, index) in amenities" :key="feat">
         <span
-          v-if="index < 4"
+         v-if="index < 3"
           class="hotel-card__feature rounded-full bg-gray-200 px-3 py-1 text-xs text-gray-700"
         >
           {{ feat.title }}
         </span>
       </div>
+    </div>
 
-      <span
-        v-if="discountPrice"
-        class="hotel-card__discount flex items-center gap-1 rounded-full bg-mokamel px-3 py-1 text-xs font-bold"
-      >
-        ٪{{ discountPrice }} تخفیف
-        <IconsOffer size="sm" icon-color="text-dark-main" />
-      </span>
+   <div class="hotel-card__discount flex">
+       <span
+       v-if="discountPercentage"
+          class="hotel-card__discount__content flex items-center gap-1 rounded-full bg-mokamel p-2 py-1 text-xs font-bold"
+        >
+          ٪{{ discountPercentage }} تخفیف
+         <IconsOffer size="sm" icon-color="text-dark-main" />
+     </span>
     </div>
 
     <div class="hotel-card__footer mt-5 border-t border-gray-1 pt-4">
@@ -102,6 +104,7 @@ export type HotelCardVm = {
   amenities: string[];
   price: number;
   discountPrice?: number;
+  discountPercentage?: number;
 };
 
 defineProps<HotelCardVm>();

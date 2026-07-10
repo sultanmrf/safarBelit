@@ -7,6 +7,7 @@ export interface BaseEntity {
   gallery?: string[]
   price: number
   discountPrice?: number
+  discountPercentage?: number
   rating: number
   reviewCount: number
   city: string

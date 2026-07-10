@@ -309,7 +309,7 @@ const validateDuration = (video: HTMLVideoElement): Promise<string | null> => {
 
 const uploadToServer = (
   file: File,
-  folder: "uploads/videos" | "uploads/posters",
+  folder: "videos" | "posters",
   onProgress: (percent: number) => void,
 ): Promise<string> => {
   return new Promise((resolve, reject) => {
@@ -384,7 +384,7 @@ const processVideo = async (file: File) => {
   try {
     const serverUrl = await uploadToServer(
       file,
-      "uploads/videos",
+      "videos",
       (percent) => {
         uploadProgress.value = percent;
       },
@@ -420,7 +420,7 @@ const processPoster = async (file: File) => {
   try {
     const serverUrl = await uploadToServer(
       file,
-      "uploads/posters",
+      "posters",
       (percent) => {
         posterUploadProgress.value = percent;
       },
@@ -461,8 +461,17 @@ const handlePosterDrop = (event: DragEvent) => {
   if (file) processPoster(file);
 };
 
-const handleRemoveVideo = () => {
+const handleRemoveVideo = async() => {
   if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);
+  
+
+    try {
+    const response = await $fetch<{ url: string }>("/api/upload", {
+      method: "DELETE",
+      body: {url: localVideo.value},
+    });
+    debugger;
+    
   localVideo.value = "";
   previewUrl.value = "";
   videoError.value = "";
@@ -470,6 +479,13 @@ const handleRemoveVideo = () => {
   emit("update:modelValue", "");
   if (videoInput.value) videoInput.value.value = "";
   handleRemovePoster();
+
+  } catch (err) {
+    error.value = "خطا در حذف فایل";
+    return null;
+  }
+
+
 };
 
 const handleRemovePoster = () => {

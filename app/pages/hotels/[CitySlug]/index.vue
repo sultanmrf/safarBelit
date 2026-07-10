@@ -133,6 +133,7 @@ const mapHotelCard = (hotel: Hotel) => ({
   amenities: hotel.amenities ?? hotel.amenities ?? [],
   price: hotel.price,
   discountPrice: hotel.discountPrice ?? hotel.discountPrice,
+  discountPercentage: hotel.discountPercentage ?? hotel.discountPercentage
 });
 </script>
 

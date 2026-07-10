@@ -49,7 +49,7 @@
       >
         <UButton
           icon="i-heroicons-arrow-path"
-          color="white"
+          color="neutral"
           size="sm"
           @click="triggerFileInput"
         >
@@ -57,7 +57,7 @@
         </UButton>
         <UButton
           icon="i-heroicons-trash"
-          color="red"
+          color="error"
           size="sm"
           @click="handleRemove"
         >
@@ -94,6 +94,8 @@ const isUploading = ref(false);
 const error = ref<string | null>(null);
 const fileInput = ref<HTMLInputElement | null>(null);
 
+let fileSelected = ref<string | null>(null);
+
 const triggerFileInput = (): void => {
   fileInput.value?.click();
 };
@@ -119,13 +121,16 @@ const validateFile = (file: File): boolean => {
 const uploadToServer = async (file: File): Promise<string | null> => {
   const formData = new FormData();
   formData.append("file", file);
-  formData.append("folder", "uploads/hotels");
+  formData.append("folder", "hotels");
 
   try {
     const response = await $fetch<{ url: string }>("/api/upload", {
       method: "POST",
       body: formData,
     });
+    debugger;
+    fileSelected.value = response.url;
+
     return response.url;
   } catch (err) {
     error.value = "خطا در آپلود فایل";
@@ -168,7 +173,23 @@ const handleDrop = async (event: DragEvent): Promise<void> => {
   }
 };
 
-const handleRemove = (): void => {
+const handleRemove = async() => {
+  
+  let fdf = fileSelected.value;
+      debugger;
+
+    try {
+    const response = await $fetch<{ url: string }>("/api/upload", {
+      method: "DELETE",
+      body: {url: fileSelected.value},
+    });
   emit("update:modelValue", null);
+
+  } catch (err) {
+    error.value = "خطا در حذف فایل";
+    return null;
+  }
+
+
 };
 </script>

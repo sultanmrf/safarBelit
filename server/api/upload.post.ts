@@ -1,5 +1,5 @@
 import { createError, H3Error } from "h3";
-import { writeFile, mkdir } from "fs/promises";
+import { writeFile, mkdir} from "fs/promises";
 import { join } from "path";
 import { randomUUID } from "crypto";
 
@@ -22,6 +22,7 @@ const MAX_FILE_SIZE: Record<AllowedFolder, number> = {
 
 export default defineEventHandler(async (event) => {
   try {
+
     const form = await readMultipartFormData(event);
 
     if (!form) {
