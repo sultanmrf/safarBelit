@@ -30,7 +30,7 @@ const { hotels, pending, error, fetchHotels } = useHotels();
 const filterItems = [
   { label: "جستجوی نام هتل", slot: "search" },
   { label: "ستاره هتل", slot: "stars" },
-  { label: "نوع هتل", slot: "types" },
+  // { label: "نوع هتل", slot: "types" },
   { label: "بازه قیمتی", slot: "price" },
 ];
 

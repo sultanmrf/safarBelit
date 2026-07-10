@@ -2,7 +2,15 @@
   <div class="hotel-gallery relative w-full" id="gallery">
     <div class="hotel-gallery__mobile block lg:hidden">
       <div class="hotel-gallery__hero relative h-64 w-full overflow-hidden">
+        <VideoPlayer
+        v-if="hotel?.video"
+        :video-source="hotel?.video"
+        :video-poster="hotel?.videoPoster"
+        class="hotel-gallery__video hotel-video--large rounded-xl overflow-hidden flex-1 h-full"
+      />
+
         <a
+        v-else
           :href="hotel?.thumbnail"
           data-fancybox="hotel-gallery"
           :data-caption="hotel?.title"
@@ -16,8 +24,7 @@
         </a>
 
         <div
-          class="hotel-gallery__overlay absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
-        ></div>
+          class="hotel-gallery__overlay absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" v-if="!hotel?.video"></div>
 
         <div
           class="hotel-gallery__actions absolute top-4 right-4 left-4 flex items-center justify-between"
@@ -38,26 +45,11 @@
             >
               <UIcon name="i-heroicons-share" class="w-5 h-5 text-white" />
             </button>
-
-            <button
-              type="button"
-              class="hotel-gallery__action-btn w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center"
-              @click="onBookmark"
-            >
-              <UIcon
-                :name="
-                  isBookmarked
-                    ? 'i-heroicons-bookmark-solid'
-                    : 'i-heroicons-bookmark'
-                "
-                class="w-5 h-5 text-white"
-              />
-            </button>
           </div>
         </div>
 
         <div
-          class="hotel-gallery__counter absolute bottom-4 right-4 flex items-end"
+          class="hotel-gallery__counter absolute bottom-4 right-4 flex items-end" v-if="!hotel?.video"
         >
           <button
             type="button"
