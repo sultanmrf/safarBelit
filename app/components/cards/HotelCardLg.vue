@@ -48,9 +48,8 @@
       </div>
     </div>
 
-   <div class="hotel-card__discount flex mt-3">
+   <div class="hotel-card__discount flex mt-3" v-if="discountPercentage">
        <span
-       v-if="discountPercentage"
           class="hotel-card__discount__content flex items-center gap-1 rounded-full bg-mokamel p-2 py-1 text-xs font-bold"
         >
           ٪{{ discountPercentage }} تخفیف
