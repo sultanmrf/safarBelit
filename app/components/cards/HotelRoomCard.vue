@@ -1,8 +1,8 @@
 <template>
-  <div
-    class="room-card bg-white rounded-2xl overflow-hidden border border-gray-300 p-3"
-  >
-    <div class="room-card__media relative w-full aspect-[16/9] overflow-hidden rounded-xl bg-gray-200 p-3">
+  <div class="room-card bg-white rounded-2xl overflow-hidden border border-gray-300 p-3">
+    <div
+      class="room-card__media relative w-full aspect-[16/9] overflow-hidden rounded-xl bg-gray-200 p-3"
+    >
       <NuxtImg
         :src="room.thumbnail"
         :alt="room.title"
@@ -28,7 +28,9 @@
         </div> -->
 
         <div
-          class="room-card__meal flex items-center gap-2 text-sm text-gray-600" v-for="(amenit , index) in room?.amenities" :key="index"
+          class="room-card__meal flex items-center gap-2 text-sm text-gray-600"
+          v-for="(amenit, index) in room?.amenities"
+          :key="index"
         >
           <IconsCheck size="sm" />
           <span class="room-card__meal-label">{{ amenit }}</span>
@@ -37,14 +39,12 @@
 
       <hr class="room-card__divider border-gray-3" />
 
-      <div class="room-card__footer flex flex-col gap-3  h-auto mt-auto">
+      <div class="room-card__footer flex flex-col gap-3 h-auto mt-auto">
         <div class="room-card__pricing flex flex-col gap-0.5">
           <span class="room-card__pricing-meta text-xs text-gray-400"
             >۱ شب، {{ room.capacity }} نفر</span
           >
-          <div
-            class="room-card__price-row flex items-baseline justify-end gap-1"
-          >
+          <div class="room-card__price-row flex items-baseline justify-end gap-1">
             <span class="room-card__price text-xl font-black">
               {{ getRoomPrice(room).toLocaleString("fa-IR") }}
             </span>

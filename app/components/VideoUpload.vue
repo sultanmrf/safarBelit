@@ -52,7 +52,7 @@
                 ویدیو را بکشید و رها کنید یا کلیک کنید
               </p>
               <p class="text-xs text-gray-500">
-                MP4, WebM یا OGG (حداکثر 50MB، تا 5 دقیقه)
+                MP4, WebM یا OGG (حداکثر 200 مگابایت)
               </p>
             </div>
           </div>
@@ -249,8 +249,8 @@ const videoInput = ref<HTMLInputElement>();
 const posterInput = ref<HTMLInputElement>();
 const videoPreview = ref<HTMLVideoElement>();
 
-const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
-const MAX_POSTER_SIZE = 5 * 1024 * 1024;
+const MAX_VIDEO_SIZE = 200 * 1024 * 1024;
+const MAX_POSTER_SIZE = 10 * 1024 * 1024;
 const MAX_DURATION = 300;
 const ALLOWED_VIDEO_FORMATS = ["video/mp4", "video/webm", "video/ogg"];
 const ALLOWED_IMAGE_FORMATS = ["image/jpeg", "image/png", "image/webp"];
