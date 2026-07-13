@@ -30,7 +30,7 @@
     class="section-banner w-full hidden lg:flex mx-auto flex-col gap-3 mb-8"
     dir="rtl"
   >
-    <div class="section-banner__top-row grid grid-cols-1 gap-3">
+    <div class="section-banner__top-row grid grid-cols-1 lg:grid-cols-[1fr_0.25fr]  gap-3">
       <div
         class="section-banner__main relative rounded-2xl overflow-hidden min-h-[320px]"
       >
@@ -61,15 +61,15 @@
         </SwiperBaseSlider>
       </div>
 
-      <!-- <div
+      <div
         class="section-banner__secondary relative rounded-2xl overflow-hidden min-h-[200px]"
       >
-        <NuxtImg
-          src="/images/banners/banner-main2.webp"
-          alt="بنر فرعی"
-          class="section-banner__secondary-image absolute inset-0 w-full h-full object-cover"
-        />
-      </div> -->
+
+        <video width="200" height="200" autoplay loop  class="section-banner__secondary-image absolute inset-0 w-full h-full object-cover">
+             <source src="/images/banners/banner-tablig.webm" type="video/webm">
+       </video>
+    
+      </div>
     </div>
 
     <div
