@@ -135,6 +135,15 @@ const mapHotelCard = (hotel: Hotel) => ({
   discountPrice: hotel.discountPrice ?? hotel.discountPrice,
   discountPercentage: hotel.discountPercentage ?? hotel.discountPercentage
 });
+
+let banners = [
+  {
+    src: "/images/banners/banner-mashhad.webm",
+    link: "/hotels",
+  },
+];
+
+
 </script>
 
 <template>
@@ -147,8 +156,30 @@ const mapHotelCard = (hotel: Hotel) => ({
       </template>
     </UBreadcrumb>
 
-    <SectionsBanner />
+    <SwiperBaseSlider
+      :items="banners"
+      :pagination="{ clickable: true }"
+      :autoplay="{
+        delay: 2500,
+        disableOnInteraction: false,
+      }"
+      :timer="false"
+      :breakpoints="{
+        0: { slidesPerView: 1, spaceBetween: 12 },
+        768: { slidesPerView: 1, spaceBetween: 12 },
+      }"
+      class="mb-8"
+    >
+      <template #default="{ item }">
+        <ULink :to="item.link">
+          <video width="400" height="200" autoplay loop class="w-full h-full object-cover rounded-3xl">
+             <source :src="item.src" type="video/webm">
+          </video>
+        </ULink>
+      </template>
+    </SwiperBaseSlider>
 
+    
     <FilterWrapper />
 
     <div class="grid grid-cols-12 gap-4 mb-6">
