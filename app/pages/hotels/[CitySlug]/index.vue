@@ -155,7 +155,7 @@ let banners = [
         <span class="mx-1 text-muted">/</span>
       </template>
     </UBreadcrumb>
-
+    
     <SwiperBaseSlider
       :items="banners"
       :pagination="{ clickable: true }"
@@ -178,8 +178,6 @@ let banners = [
         </ULink>
       </template>
     </SwiperBaseSlider>
-
-    
     <FilterWrapper />
 
     <div class="grid grid-cols-12 gap-4 mb-6">
@@ -327,3 +325,8 @@ let banners = [
     />
   </div>
 </template>
+<style >
+.swiper {
+  height: 19rem !important;
+}
+</style>

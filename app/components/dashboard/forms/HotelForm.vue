@@ -575,77 +575,7 @@ const onMarkerDrag = (latlng: any) => {
   }
 };
 
-const generateSlug = (title: string): string => {
-  const persianToLatin: Record<string, string> = {
-    ا: "a",
-    آ: "a",
-    ب: "b",
-    پ: "p",
-    ت: "t",
-    ث: "s",
-    ج: "j",
-    چ: "ch",
-    ح: "h",
-    خ: "kh",
-    د: "d",
-    ذ: "z",
-    ر: "r",
-    ز: "z",
-    ژ: "zh",
-    س: "s",
-    ش: "sh",
-    ص: "s",
-    ض: "z",
-    ط: "t",
-    ظ: "z",
-    ع: "a",
-    غ: "gh",
-    ف: "f",
-    ق: "gh",
-    ک: "k",
-    گ: "g",
-    ل: "l",
-    م: "m",
-    ن: "n",
-    و: "v",
-    ه: "h",
-    ی: "y",
-    ئ: "y",
-    ة: "h",
-    "\u200c": "-",
-  };
-
-  return title
-    .split("")
-    .map((char) => persianToLatin[char] ?? char)
-    .join("")
-    .toLowerCase()
-    .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9-]/g, "")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "")
-    .trim();
-};
-
 const isSlugManuallyEdited = ref(false);
-
-watch(
-  () => formData.value.title,
-  (newTitle) => {
-    if (!isSlugManuallyEdited.value) {
-      formData.value.slug = generateSlug(newTitle);
-    }
-  }
-);
-
-watch(
-  () => formData.value.slug,
-  (newSlug, oldSlug) => {
-    if (newSlug !== generateSlug(formData.value.title) && newSlug !== oldSlug) {
-      isSlugManuallyEdited.value = true;
-    }
-  }
-);
 
 watch(
   () => props.hotel,

@@ -4,7 +4,7 @@
   >
     <video
       ref="videoElement"
-      class="video-player-element h-full w-full object-cover transition-opacity duration-500"
+      class="video-player-element h-full w-full !bg-[#000] transition-opacity duration-500"
       muted
       controls
       playsinline

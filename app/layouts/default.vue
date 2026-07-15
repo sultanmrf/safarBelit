@@ -10,7 +10,7 @@
       />
     </header>
 
-    <main class="mx-auto max-w-[1250px] mt-[65px]">
+    <main class="mx-auto max-w-[1370px] mt-[65px]">
       <slot />
     </main>
 

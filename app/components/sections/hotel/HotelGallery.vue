@@ -100,13 +100,13 @@
     </div>
 
     <div
-      class="hotel-gallery__desktop hidden lg:flex flex-rowreverse gap-3 h-[420px]"
+      class="hotel-gallery__desktop hidden lg:flex flex-rowreverse gap-2 h-[420px]"
     >
       <VideoPlayer
         v-if="hotel?.video"
         :video-source="hotel?.video"
         :video-poster="hotel?.videoPoster"
-        class="hotel-gallery__video hotel-video--large rounded-xl overflow-hidden flex-1 h-full"
+        class="hotel-gallery__video hotel-video--large rounded-md overflow-hidden flex-1 h-full"
       />
 
       <a
@@ -114,7 +114,7 @@
         :href="allImages[0]"
         data-fancybox="hotel-gallery"
         :data-caption="hotel?.title"
-        class="hotel-gallery__image hotel-gallery__image--large rounded-xl overflow-hidden flex-1 h-full block"
+        class="hotel-gallery__image hotel-gallery__image--large rounded-r-2xl overflow-hidden flex-1 h-full block"
       >
         <NuxtImg
           :src="allImages[0]"
@@ -122,15 +122,14 @@
         />
       </a>
 
-      <div
-        class="hotel-gallery__column hotel-gallery__column--right grid grid-cols-2 grid-rows-2 gap-3 w-[500px] h-full shrink-0"
+      <div class="hotel-gallery__column hotel-gallery__column--right grid grid-cols-2 grid-rows-2 gap-2 w-[50%] h-full shrink-0"
       >
         <a
           v-if="allImages[1]"
           :href="allImages[1]"
           data-fancybox="hotel-gallery"
           :data-caption="`${hotel?.title} - تصویر 2`"
-          class="hotel-gallery__image hotel-gallery__image--small rounded-xl overflow-hidden"
+          class="hotel-gallery__image hotel-gallery__image--small overflow-hidden"
         >
           <NuxtImg
             :src="allImages[1]"
@@ -143,7 +142,8 @@
           :href="allImages[2]"
           data-fancybox="hotel-gallery"
           :data-caption="`${hotel?.title} - تصویر 3`"
-          class="hotel-gallery__image hotel-gallery__image--small rounded-xl overflow-hidden"
+          class="hotel-gallery__image hotel-gallery__image--small rounded-tl-2xl
+ overflow-hidden"
         >
           <NuxtImg
             :src="allImages[2]"
@@ -156,7 +156,7 @@
           :href="allImages[3]"
           data-fancybox="hotel-gallery"
           :data-caption="`${hotel?.title} - تصویر 4`"
-          class="hotel-gallery__image hotel-gallery__image--small rounded-xl overflow-hidden"
+          class="hotel-gallery__image hotel-gallery__image--small overflow-hidden"
         >
           <NuxtImg
             :src="allImages[3]"
@@ -169,7 +169,7 @@
           :href="allImages[4]"
           data-fancybox="hotel-gallery"
           :data-caption="`${hotel?.title} - تصویر 5`"
-          class="hotel-gallery__image hotel-gallery__image--small relative rounded-xl overflow-hidden"
+          class="hotel-gallery__image hotel-gallery__image--small relative rounded-bl-2xl overflow-hidden"
         >
           <NuxtImg :src="allImages[4]" class="w-full h-full object-cover" />
 

@@ -67,8 +67,7 @@
       <div
         class="section-banner__secondary relative rounded-2xl overflow-hidden min-h-[200px]"
       >
-
-        <video width="200" height="200" autoplay loop  class="section-banner__secondary-image absolute inset-0 w-full h-full object-cover">
+        <video autoplay loop muted playsinline class="section-banner__secondary-image absolute inset-0 w-full h-full object-cover">
              <source src="/images/banners/banner-tablig.webm" type="video/webm">
        </video>
     

@@ -23,10 +23,14 @@ export type RoomType =
   | "presidential";
 
 export const ROOM_TYPE_LABELS: Record<RoomType, string> = {
-  single: "تک نفره",
-  double: "دو نفره",
-  twin: "دو تخته",
+  single: "یک تخته",
+  double: "دو تخته",
+  twin: "دو تخته تویین",
+  triple: "سه تخته",
+  quad: "چهار تخته",
+  five: "پنچ تخته",
+  six: "شش تخته",
+  seven: "هفت تخته",
+  connect: "اتاق کانکت",
   suite: "سوئیت",
-  family: "خانوادگی",
-  presidential: "رئیس‌جمهوری",
 };

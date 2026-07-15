@@ -12,8 +12,7 @@
   </div>
 
   <div v-else-if="selectedHotel" class="lg:pt-5 flex flex-col">
-    <section
-      class="section-about flex flex-col gap-1 order-3 md:order-1 px-4 md:px-0 mb-3 mt-3"
+    <section class="section-about flex flex-col gap-1 order-3 md:order-1 px-4 md:px-0 mb-3 mt-3"
     >
       <div class="section-about__starRating flex items-center gap-2">
         <UiStarRating :rating="selectedHotel.stars" />
@@ -67,6 +66,36 @@
           />
         </section>
       </div>
+<!-- 
+      <section class="section-ser grid grid-cols-8 mx-30 ">
+        <div class="col-span-1 flex items-center flex-col text-xs">
+          <div class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2">
+              <IconsHaram/>
+          </div>
+          :فاصله تا حرم
+        </div>
+     
+        <div class="col-span-1 flex items-center flex-col text-xs">
+          <div class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center">
+              <IconsFoodMenu/>
+          </div>
+            :منوی غذایی
+        </div>
+
+        <div class="col-span-1 flex items-center flex-col text-xs">
+          <div class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center">
+              <IconsFoodMenu/>
+          </div>
+             تعداد اتاق‌ها:
+        </div>
+
+        <div class="col-span-1 flex items-center flex-col text-xs">
+          <div class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center">
+              <IconsFoodMenu/>
+          </div>
+             تعداد طبقات
+        </div>
+      </section> -->
 
       <section id="rooms">
         <h2 class="font-bold mb-4 text-gray-4">
