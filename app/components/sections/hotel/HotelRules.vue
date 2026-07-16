@@ -1,7 +1,7 @@
 <template>
   <section id="rules" class="my-8">
     <div class="rules__container mx-auto">
-      <h2 class="rules__title font-semibold mb-4 text-gray-4">
+      <h2 class="rules__title font-semibold mb-4">
         قوانین و مقررات
       </h2>
 

@@ -1,7 +1,7 @@
 <template>
   <section class="section-location space-y-4" v-if="location" id="location">
     <div class="section-location__header">
-      <h2 class="text-xl font-semibold text-gray-4 mb-3">
+      <h2 class="text-xl font-semibold mb-3">
         موقعیت مکانی {{ title }}
       </h2>
       <p class="text-sm mb-4">

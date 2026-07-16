@@ -52,13 +52,24 @@
           </div>
         </div>
 
+       <div class="flex justify-between gap-3">
+       
         <ULink
           to="tel:09153934053"
           block
-          class="room-card__cta bg-mokamel hover:bg-amber-400 text-center active:bg-amber-400 text-gray-900 font-bold text-base rounded-xl py-3 cursor-pointer disabled:opacity-50"
+          class="room-card__cta flex-1 bg-gray-200 hover:bg-gray-300 text-center active:bg-gray-300 hover:text-gray-800 text-gray-900 font-bold text-base rounded-xl py-3 cursor-pointer disabled:opacity-50"
+        >
+       رزرو اتاق + تور  
+        </ULink>
+
+        <ULink
+          to="tel:09153934053"
+          block
+          class="room-card__cta flex-1 bg-mokamel hover:bg-amber-400 text-center active:bg-amber-400 text-gray-900 font-bold text-base rounded-xl py-3 cursor-pointer disabled:opacity-50"
         >
           تماس برای رزرو
         </ULink>
+        </div>
       </div>
     </div>
   </div>

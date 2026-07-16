@@ -3,7 +3,7 @@
     class="section-hotel-amenities flex flex-col gap-3 mb-8"
     id="amenities"
   >
-    <h2 class="font-semibold text-gray-4">امکانات و ویژگی‌ها</h2>
+    <h2 class="font-semibold">امکانات و ویژگی‌ها</h2>
 
     <div class="amenities-wrapper bg-white rounded-lg border border-gray-200">
       <div

@@ -74,6 +74,27 @@ export const useHotelSeo = (hotel: Ref<any>, slug: Ref<string>) => {
     };
   });
 
+  const mapPersianCityToEnglish = (persianCity: string): string | undefined => {
+    const cityMap: Record<string, string> = {
+      'مشهد': 'mashhad',
+      'تهران': 'tehran',
+      'کیش': 'kish',
+      'شیراز': 'shiraz',
+      'اصفهان': 'isfehan'
+    };
+
+    const normalizedCity = persianCity.trim();
+
+    return cityMap[normalizedCity];
+};
+
+   const breadcrumbItems = [
+    { label: "رزرو هتل", to: "/hotels" },
+    { label: `هتل های ${hotel.value?.city}`, to: `/hotels/${mapPersianCityToEnglish(hotel.value?.city)}` },
+    { label: `${hotel.value?.title}`, to: `/hotels/${hotel.value?.slug}` },
+  ];
+
+
   const hotelSchema = computed(() => {
     if (!hotel.value) return null;
     return {
@@ -147,5 +168,6 @@ export const useHotelSeo = (hotel: Ref<any>, slug: Ref<string>) => {
     seoTitle,
     seoDescription,
     seoImage,
+    breadcrumbItems
   };
 };

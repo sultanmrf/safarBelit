@@ -2,7 +2,7 @@
   <section id="similar">
     <div class="similar-hotels__container max-w-7xl mx-auto my-8">
       <div class="similar-hotels__header text-right mb-10">
-        <h2 class="similar-hotels__title font-semibold text-gray-4 mb-2">
+        <h2 class="similar-hotels__title font-semibold mb-2">
           هتل های مشابه
         </h2>
         <p class="similar-hotels__subtitle text-gray-500">
