@@ -10,7 +10,7 @@ import { useHotelsSeo } from "~/composables/seo/useHotelsSeo";
 import HotelCardLg from "~/components/cards/HotelCardLg.vue";
 
 const items: BreadcrumbItem[] = [
-  { label: "رزرو هتل", to: "/hotels" },
+  { label: "رزرو هتل", to: "/" },
   { label: "هتل های مشهد", to: "/hotels/mashhad" },
 ];
 

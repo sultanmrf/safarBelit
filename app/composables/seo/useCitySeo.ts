@@ -41,7 +41,7 @@ export const useCitySeo = (citySlug: Ref<string>) => {
   );
 
   const breadcrumbItems = computed(() => [
-    { label: "رزرو هتل", to: "/hotels" },
+    { label: "رزرو هتل", to: "/" },
     {
       label: `هتل های ${currentCity.value.name}`,
       to: `/hotels/${citySlug.value}`,

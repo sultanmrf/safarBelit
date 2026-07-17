@@ -27,7 +27,7 @@
 
     <div class="section-shikar-hotels__body">
       <SwiperBaseSlider
-        :items="listHotels"
+        :items="hotels"
         :classSwiperSlide="['!w-auto']"
         :breakpoints="{
           0: { slidesPerView: 'auto', spaceBetween: 12 },
@@ -36,12 +36,12 @@
         <template #default="{ item }">
           <CardsHotelCard
             :title="item.title"
-            :src="item.src"
-            :link="item.link"
-            :address="item.address"
+            :src="item.thumbnail"
+            :link="'/hotels/' + item.city + '/' + item.slug"
+            :address="item.location?.address"
             :price="item.price"
-            :rate="item.rate"
-            :reviews="item.reviews"
+            :rate="item.rating"
+            :reviews="item.reviewCount"
             :stars="item.stars"
             class="my-3"
           />
@@ -52,46 +52,11 @@
 </template>
 
 <script setup lang="ts">
-let listHotels = [
-  {
-    link: "/search?q=LessThanOneMillion",
-    title: "هتل الماس 2 مشهد",
-    src: "/images/hotels/hotel1.webp",
-    address: "خیابان امام رضا 8",
-    price: "1,550,000",
-    rate: 5,
-    reviews: 40,
-    stars: 5,
-  },
-  {
-    link: "/search?q=LessThanOneMillion",
-    title: "هتل الماس 2 مشهد",
-    src: "/images/hotels/hotel2.webp",
-    address: "خیابان امام رضا 10",
-    price: "1,800,000",
-    rate: 4.8,
-    reviews: 50,
-    stars: 3,
-  },
-  {
-    link: "/search?q=LessThanOneMillion",
-    title: "هتل الماس 2 مشهد",
-    src: "/images/hotels/hotel4.webp",
-    address: "خیابان امام رضا 10",
-    price: "1,900,000",
-    rate: 4.8,
-    reviews: 50,
-    stars: 3,
-  },
-  {
-    link: "/search?q=LessThanOneMillion",
-    title: "هتل الماس 2 مشهد",
-    src: "/images/hotels/hotel3.webp",
-    address: "خیابان امام رضا 10",
-    price: "1,500,000",
-    rate: 4.2,
-    reviews: 50,
-    stars: 3,
-  },
-];
+
+const { hotels, fetchHotels } = useHotels();
+
+onMounted(async () => {
+  await fetchHotels();
+});
+
 </script>

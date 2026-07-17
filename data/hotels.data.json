@@ -138,7 +138,11 @@
           "transportType": "walking"
         }
       ]
-    }
+    },
+    "discountPercentage": 10,
+    "citySlug": "",
+    "video": "",
+    "videoPoster": ""
   },
   {
     "id": 3,

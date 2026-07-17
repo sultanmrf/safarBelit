@@ -1,15 +1,19 @@
 <template>
-  <ULink :to="link" class="hotel-card block">
+  <ULink :to="link" class="hotel-card block text-start">
     <UCard
       :ui="{ body: 'sm:p-0 p-0' }"
       class="w-[279px] overflow-hidden bg-white ring-0 rounded-2xl"
+    >    
+        <div
+      class="hotel-card__media relative w-full aspect-[16/9] overflow-hidden rounded-xl bg-gray-200"
     >
       <NuxtImg
         :src="src"
         :alt="title"
         format="webp"
-        class="hotel-card__image w-[279px] lg:w-[260] h-[180px] object-cover rounded-2xl"
+        class="hotel-card__image absolute inset-0 h-full w-full object-cover scale-110"
       />
+    </div>
 
       <div
         class="hotel-card__rating py-1 items-center justify-between flex text-xs text-gray-500 my-2"
@@ -23,7 +27,7 @@
           />
         </div>
 
-        <span class="w-[50%] text-nowrap text-[10px]">
+        <span class="w-[50%] text-nowrap text-[10px] text-end">
           {{ rate }} / {{ reviews }} (رضایت کاربران)
         </span>
       </div>

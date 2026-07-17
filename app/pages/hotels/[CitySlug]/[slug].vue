@@ -47,7 +47,39 @@
     <hr class="text-gray-1 lg:hidden order-3 my-3 mx-4" />
 
     <div class="container mx-auto px-4 space-y-12 order-4">
-      <div class="grid grid-cols-1 lg:grid-cols-11 lg:gap-25 mb-0 mt-10">
+      <!-- <section class="section-details-hotel grid grid-cols-4 mx-30 mt-10">
+        <div class="col-span-1 flex items-center flex-col text-xs">
+          <div class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2">
+              <IconsHaram/>
+          </div>
+          فاصله تا حرم:
+         <span class="mt-2">5 دقیقه</span>
+        </div>
+     
+        <div class="col-span-1 flex items-center flex-col text-xs">
+          <div class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center">
+              <IconsFoodMenu/>
+          </div>
+            منوی غذایی:
+        </div>
+
+        <div class="col-span-1 flex items-center flex-col text-xs">
+          <div class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center">
+              <IconsFoodMenu/>
+          </div>
+             تعداد اتاق‌ها:
+             <span class="mt-2"> {{rooms.length }} تا</span>
+        </div>
+
+        <div class="col-span-1 flex items-center flex-col text-xs">
+          <div class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center">
+              <IconsRoom class="w-11 h-11"/>
+          </div>
+             تعداد طبقات
+        </div>
+      </section> -->
+
+      <div class="grid grid-cols-1 lg:grid-cols-11 lg:gap-25 mb-0رزرو هتل mt-10">
         <section id="about" class="col-span-5">
           <h2 class="font-bold">معرفی {{ selectedHotel.title }}</h2>
 
@@ -71,36 +103,6 @@
           />
         </section>
       </div>
-      <!-- 
-      <section class="section-ser grid grid-cols-8 mx-30 ">
-        <div class="col-span-1 flex items-center flex-col text-xs">
-          <div class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2">
-              <IconsHaram/>
-          </div>
-          :فاصله تا حرم
-        </div>
-     
-        <div class="col-span-1 flex items-center flex-col text-xs">
-          <div class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center">
-              <IconsFoodMenu/>
-          </div>
-            :منوی غذایی
-        </div>
-
-        <div class="col-span-1 flex items-center flex-col text-xs">
-          <div class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center">
-              <IconsFoodMenu/>
-          </div>
-             تعداد اتاق‌ها:
-        </div>
-
-        <div class="col-span-1 flex items-center flex-col text-xs">
-          <div class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center">
-              <IconsFoodMenu/>
-          </div>
-             تعداد طبقات
-        </div>
-      </section> -->
 
       <section id="rooms">
         <h2 class="font-bold mb-4">اتاق‌های {{ selectedHotel.title }}</h2>

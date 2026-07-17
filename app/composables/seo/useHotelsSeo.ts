@@ -11,7 +11,7 @@ export const useHotelsSeo = () => {
     "رزرو هتل، هتل ایران، رزرو آنلاین هتل، قیمت هتل، هتل ارزان، تخفیف هتل، هتل مشهد، هتل تهران، هتل شیراز، مقایسه هتل";
 
   const breadcrumbItems = [
-    { label: "رزرو هتل", to: "/hotels" },
+    { label: "رزرو هتل", to: "/" },
     { label: "هتل های مشهد", to: "/hotels/mashhad" },
   ];
 

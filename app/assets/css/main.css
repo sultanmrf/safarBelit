@@ -22,7 +22,7 @@
   --vpd-color-primary: #your-primary-color;
   --vpd-color-primary-dark: #your-primary-dark;
 
-  --vpd-font-family: "IRANSansX-VF", sans-serif;
+  --vpd-font-family: "IRANSansX", sans-serif;
 
   --vpd-width: 300px;
   --vpd-z-index: 100000;
@@ -61,7 +61,7 @@
 }
 
 @theme {
-  --font-sans: "IRANSansX-VF", sans-serif;
+  --font-sans: "IRANSansX", sans-serif;
 
   --color-primary: var(--primary-color);
   --color-primary-40: var(--primary-color-40);
@@ -82,18 +82,18 @@
 
 html,
 body {
-  font-family: var(--font-sans); 
+  font-family: var(--font-sans);
   font-variation-settings: "wght" 500, "DOTS" 3;
   direction: rtl;
   font-size: 16px;
   color: var(--color-dark-main);
-  direction: rtl; 
+  direction: rtl;
 }
 
 @supports (font-variation-settings: normal) {
-    body {
-     font-family: var(--font-sans);
-    }
+  body {
+    font-family: var(--font-sans);
+  }
 }
 
 body.bg-default-body {
@@ -101,22 +101,32 @@ body.bg-default-body {
 }
 
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff;
+  border-radius: 15px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to top, #192aea, #192aea0c);
+  border-radius: 15px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to top, #1021e6, #192aea0c);
 }
 
 @layer utilities {
   .cut-ellipse {
-    mask-image: radial-gradient(
-      ellipse 85px 67px at center -0.5%,
-      transparent 60%,
-      black 61%
-    );
-    -webkit-mask-image: radial-gradient(
-      ellipse 85px 67px at center -0.5%,
-      transparent 60%,
-      black 61%
-    );
+    mask-image: radial-gradient(ellipse 85px 67px at center -0.5%,
+        transparent 60%,
+        black 61%);
+    -webkit-mask-image: radial-gradient(ellipse 85px 67px at center -0.5%,
+        transparent 60%,
+        black 61%);
     mask-repeat: no-repeat;
     -webkit-mask-repeat: no-repeat;
     mask-position: center top;
@@ -141,5 +151,9 @@ body.bg-default-body {
 @media (max-width: 996px) {
   body.bg-home-body {
     background-color: var(--primary-color);
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
   }
 }

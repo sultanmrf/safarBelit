@@ -70,9 +70,12 @@
         >
           <ULink
             to="tel:09153934053"
-            class="text-sm font-semibold text-dark-main"
+            class="text-sm font-semibold text-dark-main flex flex-row-reverse items-center gap-2"
             dir="ltr"
-            >0915 - 393 - 4053</ULink
+            >
+            <span class="h-5">0915 - 393 - 4053</span>
+            <IconsPhoneAnimate size="sm"/>
+            </ULink
           >
         </div>
       </div>

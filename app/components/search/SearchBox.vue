@@ -117,7 +117,7 @@ const formatDisplayDate = (date: string | undefined) => {
 
 <template>
   <div
-    class="relative w-full max-w-[71.5rem] mx-auto py-10 before:content search-mask before:border-[1px] before:w-[60px] before:h-[68px] before:top-[35.8%] before:border-gray-1 before:absolute before:left-[-2.6rem] before:rounded-full before:z-2 after:content after:border-[1px] after:border-gray-1 after:w-[60px] after:h-[68px] after:top-[35.8%] after:absolute after:right-[-2.6rem] after:rounded-full after:z-2"
+    class="relative w-full max-w-[79.5rem] mx-auto py-10 before:content search-mask before:border-[1px] before:w-[60px] before:h-[68px] before:top-[35.8%] before:border-gray-1 before:absolute before:left-[-2.6rem] before:rounded-full before:z-2 after:content after:border-[1px] after:border-gray-1 after:w-[60px] after:h-[68px] after:top-[35.8%] after:absolute after:right-[-2.6rem] after:rounded-full after:z-2"
   >
     <div class="flex items-center gap-2 absolute z-1 top-[17px] ms-10">
       <button

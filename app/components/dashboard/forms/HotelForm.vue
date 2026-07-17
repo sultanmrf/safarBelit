@@ -498,6 +498,7 @@ const createDefaultFormData = (): Hotel => ({
   rating: 5,
   reviewCount: 0,
   city: "tehran",
+  citySlug: "",
   stars: 3,
   amenities: [],
   checkInTime: "14:00",

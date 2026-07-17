@@ -9,10 +9,10 @@
       </p>
     </div>
 
-    <div class="section-locations__body grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="order-1 lg:order-2">
+    <div class="section-locations__body grid grid-cols-12 gap-6">
+      <div class="order-1 lg:order-2 col-span-12 lg:col-span-6">
         <LazyClientOnly>
-          <div class="h-[300px]">
+          <div class="h-80">
             <LMap
               :zoom="15"
               :center="[
@@ -39,8 +39,8 @@
         </LazyClientOnly>
       </div>
 
-      <div class="order-2 lg:order-1">
-        <div class="space-y-4">
+      <div class="order-2 lg:order-1 col-span-12 lg:col-span-6">
+        <div class="grid grid-cols-2 gap-4 h-80 overflow-y-auto overflow-x-hidden">
           <div
             v-for="(distance, index) in location.distances"
             :key="index"

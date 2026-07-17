@@ -76,24 +76,24 @@ export const useHotelSeo = (hotel: Ref<any>, slug: Ref<string>) => {
 
   const mapPersianCityToEnglish = (persianCity: string): string | undefined => {
     const cityMap: Record<string, string> = {
-      'مشهد': 'mashhad',
-      'تهران': 'tehran',
+     'mashhad': 'مشهد',
+     'tehran':  'تهران',
       'کیش': 'kish',
       'شیراز': 'shiraz',
       'اصفهان': 'isfehan'
     };
 
     const normalizedCity = persianCity.trim();
+    debugger;
 
     return cityMap[normalizedCity];
 };
 
    const breadcrumbItems = [
-    { label: "رزرو هتل", to: "/hotels" },
-    { label: `هتل های ${hotel.value?.city}`, to: `/hotels/${mapPersianCityToEnglish(hotel.value?.city)}` },
+    { label: "رزرو هتل", to: "/" },
+    { label: `هتل های ${mapPersianCityToEnglish(hotel.value?.city)}`, to: `/hotels/${hotel.value?.city}` },
     { label: `${hotel.value?.title}`, to: `/hotels/${hotel.value?.slug}` },
   ];
-
 
   const hotelSchema = computed(() => {
     if (!hotel.value) return null;
