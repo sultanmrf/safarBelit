@@ -78,9 +78,9 @@ export const useHotelSeo = (hotel: Ref<any>, slug: Ref<string>) => {
     const cityMap: Record<string, string> = {
      'mashhad': 'مشهد',
      'tehran':  'تهران',
-      'کیش': 'kish',
-      'شیراز': 'shiraz',
-      'اصفهان': 'isfehan'
+      'kish': 'کیش',
+      'shiraz': 'شیراز',
+       'isfehan':'اصفهان'
     };
 
     const normalizedCity = persianCity.trim();
