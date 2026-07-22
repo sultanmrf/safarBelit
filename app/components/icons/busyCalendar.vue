@@ -47,7 +47,7 @@ const sizeClass = computed(() => {
     md: "w-7 h-7",
     lg: "w-9 h-9",
     xl: "w-12 h-12",
-    xxl: "w-20 h-20",
+    xxl: "w-15 h-15",
   }[props.size];
 });
 </script>

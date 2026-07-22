@@ -470,7 +470,6 @@ const handleRemoveVideo = async() => {
       method: "DELETE",
       body: {url: localVideo.value},
     });
-    debugger;
     
   localVideo.value = "";
   previewUrl.value = "";

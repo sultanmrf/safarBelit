@@ -84,7 +84,6 @@ export const useHotelSeo = (hotel: Ref<any>, slug: Ref<string>) => {
     };
 
     const normalizedCity = persianCity.trim();
-    debugger;
 
     return cityMap[normalizedCity];
 };

@@ -167,6 +167,6 @@ const itemsMenuLg = ref<NavigationMenuItem[]>([
   //   to: "/about-us",
   //   class: "border-l border-gray-3 hidden lg:flex",
   // },
-  // { label: "تماس با ما", to: "/contact-us", class: "hidden lg:flex" },
+  { label: "تماس با ما", to: "/contact-us", class: "hidden lg:flex" },
 ]);
 </script>

@@ -10,6 +10,7 @@ interface Props {
   disabled?: boolean;
   error?: string;
   options?: string[];
+
 }
 const props = defineProps<Props>();
 
@@ -24,6 +25,7 @@ const model = computed({
 
 import type { SelectMenuItem } from "@nuxt/ui";
 import type { error } from "#build/ui";
+import { icon } from "leaflet";
 
 const items = ref<SelectMenuItem[]>([
   {

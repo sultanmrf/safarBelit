@@ -128,7 +128,6 @@ const uploadToServer = async (file: File): Promise<string | null> => {
       method: "POST",
       body: formData,
     });
-    debugger;
     fileSelected.value = response.url;
 
     return response.url;
@@ -174,10 +173,6 @@ const handleDrop = async (event: DragEvent): Promise<void> => {
 };
 
 const handleRemove = async() => {
-  
-  let fdf = fileSelected.value;
-      debugger;
-
     try {
     const response = await $fetch<{ url: string }>("/api/upload", {
       method: "DELETE",

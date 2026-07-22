@@ -67,7 +67,7 @@ const items = ref<NavigationMenuItem[]>([
   // },
   // { label: 'مجله سفر‌بلیط', to: '/blogs' },
   // { label: 'درباره ما',     to: '/about-us' },
-  // { label: 'تماس با ما',    to: '/contact-us' },
+  { label: 'تماس با ما',    to: '/contact-us' },
 ]);
 
 const route = useRoute();
