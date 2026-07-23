@@ -1,374 +1,267 @@
 <template>
-    
-<div class="container section-contact-us">
-
+  <div class="container section-contact-us">
     <div class="header">
+      <NuxtImg src="images/icons/contactUs/logo.png" class="logo" />
 
-    <img src="/images/icons/contactUs/logo.png" class="logo">
-
-    <div class="header-text">
-
+      <div class="header-text">
         <h1>سـفر بـلیـط</h1>
 
         <p>یک بلیط تا شروع سفر</p>
-
+      </div>
     </div>
-
-</div>
-
 
     <div class="content">
+      <h2>
+        برای دریافت مشاوره رایگان و راهنمایی رزرو
+        <br />
 
-        <h2>
+        از طریق
+        <span class="blue"> شبکه‌های اجتماعی زیر </span>
 
-            برای دریافت مشاوره رایگان و راهنمایی رزرو
-            <br>
+        با ما در تماس
 
-            از طریق
-            <span class="blue">
-            شبکه‌های اجتماعی زیر
-            </span>
+        <br />
 
-            با ما در تماس
+        باشید.پشتیبانی ما ۲۴ ساعته در کنار شماست.
 
-            <br>
+        <br />
 
-            باشید.پشتیبانی ما ۲۴ ساعته در کنار شماست.
+        (روی لینک های زیر کلیک کنید.👇)
+      </h2>
 
-            <br>
+      <a href="https://eitaa.com/@Safarbelit_support" class="card">
+        <NuxtImg src="/images/icons/contactUs/eita.png" class="icon" />
 
-            (روی لینک های زیر کلیک کنید.👇)
+        <div class="title">
+          <span class="black">لینک </span>
+          <span class="orange">ایتا</span>
+        </div>
+      </a>
 
-        </h2>
+      <a href="https://splus.ir/safarbelit_support" class="card">
+        <NuxtImg src="/images/icons/contactUs/soroush.png" class="icon" />
+        <div class="title">
+          <span class="black">لینک </span>
+          <span class="soroush">سروش</span>
+        </div>
+      </a>
 
+      <a href="https://rubika.ir/safarbelit" class="card">
+        <NuxtImg src="/images/icons/contactUs/rubika.png" class="icon" />
 
+        <div class="title">
+          <span class="black">لینک </span>
+          <span class="rubika">روبیکا</span>
+        </div>
+      </a>
 
+      <a href="https://ble.ir/safarbelit_support" class="card">
+        <NuxtImg src="/images/icons/contactUs/bale.png" class="icon" />
 
+        <div class="title">
+          <span class="black">لینک </span>
+          <span class="bale">بله</span>
+        </div>
+      </a>
 
-        <a href="https://eitaa.com/@Safarbelit_support" class="card">
+      <a href="https://t.me/safarbelit_support" class="card">
+        <NuxtImg src="/images/icons/contactUs/telegram.png" class="icon" />
 
-            <img src="/images/icons/contactUs/eita.png" class="icon">
+        <div class="title">
+          <span class="black">لینک </span>
+          <span class="telegram">تلگرام</span>
+        </div>
+      </a>
 
-            <div class="title">
+      <a href="https://api.whatsapp.com/send?phone=9153934053" class="card">
+        <NuxtImg src="/images/icons/contactUs/whatsapp.png" class="icon" />
 
-                <span class="black">لینک </span>
-                <span class="orange">ایتا</span>
+        <div class="title">
+          <span class="black">لینک </span>
+          <span class="whatsapp">واتساپ</span>
+        </div>
+      </a>
 
-            </div>
+      <a href="tel:09153934053" class="card">
+        <NuxtImg src="/images/icons/contactUs/phone.png" class="icon" />
 
-        </a>
-
-
-        <a href="https://splus.ir/safarbelit_support" class="card">
-            <img src="/images/icons/contactUs/soroush.png" class="icon">
-            <div class="title">
-                <span class="black">لینک </span>
-                <span class="soroush">سروش</span>
-            </div>
-        </a>
-
-        <a href="https://rubika.ir/safarbelit" class="card">
-            <img src="/images/icons/contactUs/rubika.png" class="icon">
-
-            <div class="title">
-                <span class="black">لینک </span>
-                <span class="rubika">روبیکا</span>
-            </div>
-        </a>
-    
-        <a href="https://ble.ir/safarbelit_support" class="card">
-
-            <img src="/images/icons/contactUs/bale.png" class="icon">
-
-            <div class="title">
-
-                <span class="black">لینک </span>
-                <span class="bale">بله</span>
-
-            </div>
-
-        </a>
-
-
-
-
-
-        <a href="https://t.me/safarbelit_support" class="card">
-
-            <img src="/images/icons/contactUs/telegram.png" class="icon">
-
-            <div class="title">
-
-                <span class="black">لینک </span>
-                <span class="telegram">تلگرام</span>
-
-            </div>
-
-        </a>
-
-
-
-
-
-        <a href="https://api.whatsapp.com/send?phone=9153934053" class="card">
-
-            <img src="/images/icons/contactUs/whatsapp.png" class="icon">
-
-            <div class="title">
-
-                <span class="black">لینک </span>
-                <span class="whatsapp">واتساپ</span>
-
-            </div>
-
-        </a>
-
-
-
-
-
-        <a href="tel:09153934053" class="card">
-
-            <img src="/images/icons/contactUs/phone.png" class="icon">
-
-            <div class="title">
-
-                <span class="black">
-۰۹۱۵-۳۹۳-۴۰۵۳
-</span>
-
-            </div>
-
-        </a>
-
+        <div class="title">
+          <span class="black"> ۰۹۱۵-۳۹۳-۴۰۵۳ </span>
+        </div>
+      </a>
     </div>
-
-</div>
+  </div>
 </template>
 
 <style scoped>
-
-
-.section-contact-us a{
+.section-contact-us a {
   font-weight: 600 !important;
 }
-.container{
+.container {
+  max-width: 500px;
 
-    max-width:500px;
+  margin: auto;
 
-    margin:auto;
+  background: white;
 
-    background:white;
-
-    min-height:100vh;
-
+  min-height: 100vh;
 }
 
-.header{
+.header {
+  display: flex;
 
-    display:flex;
+  align-items: center;
 
-    align-items:center;
+  justify-content: center;
 
-    justify-content:center;
+  gap: 20px;
 
-    gap:20px;
-
-    padding:40px 20px;
-
+  padding: 40px 20px;
 }
 
-.header-text{
+.header-text {
+  display: flex;
 
-    display:flex;
+  flex-direction: column;
 
-    flex-direction:column;
-
-    text-align:right;
-
+  text-align: right;
 }
 
-.logo{
+.logo {
+  width: 90px;
 
-    width:90px;
+  height: 90px;
 
-    height:90px;
-
-    object-fit:contain;
-
+  object-fit: contain;
 }
 
-.header h1{
+.header h1 {
+  font-size: 32px;
 
-    font-size:32px;
-
-    margin:0;
-
+  margin: 0;
 }
 
-.header p{
+.header p {
+  font-size: 18px;
 
-    font-size:18px;
+  color: #666;
 
-    color:#666;
-
-    margin-top:8px;
-
+  margin-top: 8px;
 }
 
-.content{
+.content {
+  background: #f5f5f5;
 
-    background:#f5f5f5;
-
-    padding:25px;
-
+  padding: 25px;
 }
 
-.content h2{
+.content h2 {
+  text-align: center;
 
-    text-align:center;
+  line-height: 2;
 
-    line-height:2;
+  font-size: 22px;
 
-    font-size:22px;
+  margin-bottom: 30px;
 
-    margin-bottom:30px;
-
-    font-weight:500;
-
+  font-weight: 500;
 }
 
-.blue{
-
-    color:#192aea;
-
+.blue {
+  color: #192aea;
 }
 
-.card{
+.card {
+  background: #fff;
 
-    background:#fff;
+  border-radius: 20px;
 
-    border-radius:20px;
+  display: flex;
 
-    display:flex;
+  flex-direction: row-reverse;
 
-    flex-direction:row-reverse;
+  justify-content: space-between;
 
-    justify-content:space-between;
+  align-items: center;
 
-    align-items:center;
+  padding: 18px 22px;
 
-    padding:18px 22px;
+  margin-bottom: 18px;
 
-    margin-bottom:18px;
+  text-decoration: none;
 
-    text-decoration:none;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 
-    box-shadow:0 3px 12px rgba(0,0,0,.08);
-
-    transition:.3s;
-
+  transition: 0.3s;
 }
 
-.card:hover{
-
-    transform:translateY(-3px);
-
+.card:hover {
+  transform: translateY(-3px);
 }
 
-.icon{
+.icon {
+  width: 80px;
 
-    width:80px;
+  height: 80px;
 
-    height:80px;
-
-    object-fit:contain;
-
+  object-fit: contain;
 }
 
-.title{
-
-    font-size:40px;
-
+.title {
+  font-size: 40px;
 }
 
-.black{
-
-    color:#000;
-
+.black {
+  color: #000;
 }
 
-.orange{
-
-    color:#ff8400;
-
+.orange {
+  color: #ff8400;
 }
 
-.soroush{
-
-    color:#2b67ff;
-
+.soroush {
+  color: #2b67ff;
 }
 
-.rubika{
-
-    color:#e74b5b;
-
+.rubika {
+  color: #e74b5b;
 }
 
-.bale{
-
-    color:#53c9bb;
-
+.bale {
+  color: #53c9bb;
 }
 
-.telegram{
-
-    color:#34a9ff;
-
+.telegram {
+  color: #34a9ff;
 }
 
-.whatsapp{
-
-    color:#30c958;
-
+.whatsapp {
+  color: #30c958;
 }
 
-@media(max-width:500px){
+@media (max-width: 500px) {
+  .logo {
+    width: 90px;
+  }
 
-.logo{
+  .header h1 {
+    font-size: 34px;
+  }
 
-    width:90px;
+  .content h2 {
+    font-size: 18px;
+  }
 
-}
+  .title {
+    font-size: 32px;
 
-.header h1{
+    text-align: right;
+  }
 
-    font-size:34px;
+  .icon {
+    width: 60px;
 
-}
-
-.content h2{
-
-    font-size:18px;
-
-}
-
-.title{
-
-    font-size:32px;
-
-    text-align:right;
-
-}
-
-.icon{
-
-    width:60px;
-
-    height:60px;
-
-}
-
+    height: 60px;
+  }
 }
 </style>
