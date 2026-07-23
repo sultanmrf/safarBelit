@@ -22,33 +22,36 @@
 
     <HotelNavbar :sections="navSections" gallery-id="gallery" />
 
-    <div class="container mx-auto px-4 lg:px-0 space-y-12 order-4 mt-3">
-      <section
-        class="section-about flex flex-col gap-1 order-3 md:order-1 px-0 mb-3 md:mt-0"
-      >
-        <div class="section-about__starRating flex items-center gap-2">
-          <UiStarRating :rating="selectedHotel.stars" />
-
-          <span
-            class="text-base text-sm text-gray-4"
-            v-if="selectedHotel.stars"
+    <div class="container mx-auto px-4 lg:px-0 space-y-12 order-4 mt-10">
+      <div class="grid grid-cols-12 lg:mt-10 gap-4">
+        <div class="col-span-12 md:col-span-8">
+          <section
+            class="section-about flex flex-col gap-1 order-3 md:order-1 px-4 md:px-0 mb-3 mt-3 md:mt-0"
           >
-            {{ selectedHotel.stars }} ستاره
-          </span>
-        </div>
+            <div class="section-about__starRating flex items-center gap-2">
+              <UiStarRating :rating="selectedHotel.stars" />
 
-        <h1 class="section-about__title font-bold text-gray-900">
-          {{ selectedHotel.title }}
-        </h1>
+              <span
+                class="text-base text-sm text-gray-4"
+                v-if="selectedHotel.stars"
+              >
+                {{ selectedHotel.stars }} ستاره
+              </span>
+            </div>
 
-        <div class="section-about__description flex items-center gap-2 text-sm">
-          <p class="text-gray-4 text-md">
-            {{ selectedHotel.location?.address ?? "آدرس ثبت نشده" }}
-          </p>
-        </div>
-      </section>
-      <!-- <div class="grid grid-cols-12 gap-4 mb-0">
-        <div class="col-span-12">
+            <h1 class="section-about__title font-bold text-gray-900">
+              {{ selectedHotel.title }}
+            </h1>
+
+            <div
+              class="section-about__description flex items-center gap-2 text-sm"
+            >
+              <p class="text-gray-4 text-md">
+                {{ selectedHotel.location?.address ?? "آدرس ثبت نشده" }}
+              </p>
+            </div>
+          </section>
+
           <section
             class="section-details-hotel grid grid-cols-2 lg:grid-cols-4 mt-10 justify-center lg:justify-start"
           >
@@ -97,7 +100,7 @@
             class="grid grid-cols-1 md:grid-cols-12 gap-5 rounded-2xl border border-gray-400 p-4"
             @submit.prevent="submitHotelSearch"
           >
-            <div class="col-span-12 md:col-span-6">
+            <!-- <div class="col-span-12 md:col-span-6">
               <UiDatePicker
                 v-model="hotelCheckin"
                 custom-input=".input-hotel-checkin"
@@ -115,9 +118,9 @@
                   <NuxtImg :src="listIcons.iconDateIn" class="w-4 h-4.75" />
                 </template>
               </UiInputsSearchField>
-            </div>
+            </div> -->
 
-            <div class="col-span-12 md:col-span-6">
+            <!-- <div class="col-span-12 md:col-span-6">
               <UiDatePicker
                 v-model="hotelCheckout"
                 custom-input=".input-hotel-checkout"
@@ -135,7 +138,7 @@
                   <NuxtImg :src="listIcons.iconDateOut" class="w-4 h-4.75" />
                 </template>
               </UiInputsSearchField>
-            </div>
+            </div> -->
 
             <div class="col-span-12">
               <UiInputsSearchField>
@@ -143,7 +146,7 @@
                   <NuxtImg :src="listIcons.iconUsers" class="w-4 h-4.75" />
                   <span
                     class="text-gray-2 absolute right-1 top-7 block text-nowrap"
-                    >{{ hotelCountGuests }}</span
+                    >{{ filters.guests }}</span
                   >
                 </template>
 
@@ -152,19 +155,19 @@
                     <button
                       type="button"
                       class="flex h-9 w-9 items-center justify-center border border-gray-2 rounded-r-lg bg-transparent"
-                      @click="increaseHotelGuests"
+                      @click="increaseGuests"
                     >
                       +
                     </button>
                     <div
                       class="flex h-9 min-w-[60px] items-center justify-center border-gray-2 border-y bg-transparent"
                     >
-                      {{ hotelGuests }}
+                      {{ filters.guests }}
                     </div>
                     <button
                       type="button"
                       class="flex h-9 w-9 items-center justify-center border border-gray-2 rounded-l-lg bg-transparent"
-                      @click="decreaseHotelGuests"
+                      @click="decreaseGuests"
                     >
                       −
                     </button>
@@ -181,6 +184,7 @@
             </div>
 
             <UButton
+              type="submit"
               variant="solid"
               color="primary"
               class="text-center block text-md h-13 rounded-xl w-full col-span-12"
@@ -189,7 +193,7 @@
             </UButton>
           </form>
         </div>
-      </div> -->
+      </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-11 lg:gap-25 mb-5 mt-10">
         <section id="about" class="col-span-5">
@@ -290,37 +294,20 @@ const retry = async () => {
   }
 };
 
-const formatDisplayDate = (date: string | undefined) => {
-  if (!date) return "";
-
-  if (date.includes("/")) return date;
-
-  try {
-    const gDate = new Date(date);
-    return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      numberingSystem: "latn",
-    }).format(gDate);
-  } catch (e) {
-    return date;
-  }
-};
-
 const {
-  checkin: hotelCheckin,
-  checkout: hotelCheckout,
-  guests: hotelGuests,
-  cityError: hotelCityError,
-  checkinError: hotelCheckinError,
-  checkoutError: hotelCheckoutError,
-  guestsError: hotelGuestsError,
-  countGuests: hotelCountGuests,
-  increaseGuests: increaseHotelGuests,
-  decreaseGuests: decreaseHotelGuests,
-  submit: submitHotelSearch,
-} = useHotelSearchForm();
+  filters,
+  rooms: filterRooms,
+  setGuests,
+  increaseGuests,
+  decreaseGuests,
+  applyFilters,
+} = useFilterRooms(rooms);
+
+const submitHotelSearch = () => {
+  setGuests(filters.guests);
+  applyFilters();
+  rooms.value = filterRooms.value;
+};
 
 const listIcons = {
   iconDateIn: "/images/icons/plane-land.webp",
