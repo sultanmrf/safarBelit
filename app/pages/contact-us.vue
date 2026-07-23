@@ -1,7 +1,7 @@
 <template>
   <div class="container section-contact-us">
     <div class="header">
-      <NuxtImg src="images/icons/contactUs/logo.png" class="logo" />
+      <NuxtImg src="/images/icons/contactUS/logo.png" class="logo" />
 
       <div class="header-text">
         <h1>سـفر بـلیـط</h1>
@@ -30,7 +30,7 @@
       </h2>
 
       <a href="https://eitaa.com/@Safarbelit_support" class="card">
-        <NuxtImg src="/images/icons/contactUs/eita.png" class="icon" />
+        <NuxtImg src="/images/icons/contactUS/eita.png" class="icon" />
 
         <div class="title">
           <span class="black">لینک </span>
@@ -39,7 +39,7 @@
       </a>
 
       <a href="https://splus.ir/safarbelit_support" class="card">
-        <NuxtImg src="/images/icons/contactUs/soroush.png" class="icon" />
+        <NuxtImg src="/images/icons/contactUS/soroush.png" class="icon" />
         <div class="title">
           <span class="black">لینک </span>
           <span class="soroush">سروش</span>
@@ -47,7 +47,7 @@
       </a>
 
       <a href="https://rubika.ir/safarbelit" class="card">
-        <NuxtImg src="/images/icons/contactUs/rubika.png" class="icon" />
+        <NuxtImg src="/images/icons/contactUS/rubika.png" class="icon" />
 
         <div class="title">
           <span class="black">لینک </span>
@@ -56,7 +56,7 @@
       </a>
 
       <a href="https://ble.ir/safarbelit_support" class="card">
-        <NuxtImg src="/images/icons/contactUs/bale.png" class="icon" />
+        <NuxtImg src="/images/icons/contactUS/bale.png" class="icon" />
 
         <div class="title">
           <span class="black">لینک </span>
@@ -65,7 +65,7 @@
       </a>
 
       <a href="https://t.me/safarbelit_support" class="card">
-        <NuxtImg src="/images/icons/contactUs/telegram.png" class="icon" />
+        <NuxtImg src="/images/icons/contactUS/telegram.png" class="icon" />
 
         <div class="title">
           <span class="black">لینک </span>
@@ -74,7 +74,7 @@
       </a>
 
       <a href="https://api.whatsapp.com/send?phone=9153934053" class="card">
-        <NuxtImg src="/images/icons/contactUs/whatsapp.png" class="icon" />
+        <NuxtImg src="/images/icons/contactUS/whatsapp.png" class="icon" />
 
         <div class="title">
           <span class="black">لینک </span>
@@ -83,7 +83,7 @@
       </a>
 
       <a href="tel:09153934053" class="card">
-        <NuxtImg src="/images/icons/contactUs/phone.png" class="icon" />
+        <NuxtImg src="/images/icons/contactUS/phone.png" class="icon" />
 
         <div class="title">
           <span class="black"> ۰۹۱۵-۳۹۳-۴۰۵۳ </span>
