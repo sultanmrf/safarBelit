@@ -81,6 +81,41 @@
     <USeparator />
 
     <div class="space-y-4">
+      <h3 class="text-lg font-semibold">چزئیات هتل</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <UFormField label="نوع منو غذایی" name="typeMenuFood">
+          <USelect
+            v-model="formData.foodMenuType"
+            :items="typeMenuFood"
+            placeholder="نوع منو غذایی را انتخاب کنید"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField label="تعدا اتاق های هتل" name="countRoom">
+          <UInput
+            v-model.number="formData.roomCount"
+            type="number"
+            placeholder="تعداد اتاق ها"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField label="تعداد طبقات هتل" name="countRoofs">
+          <UInput
+            v-model.number="formData.floorCount"
+            type="number"
+            placeholder="تعداد طبقات "
+            class="w-full"
+          />
+        </UFormField>
+      </div>
+    </div>
+
+    <USeparator />
+
+    <div class="space-y-4">
       <h3 class="text-lg font-semibold">امتیاز و نظرات</h3>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -130,11 +165,21 @@
         </UFormField>
 
         <UFormField label="زمان ورود" name="checkInTime">
-          <UInput v-model="formData.checkInTime" type="time" required class="w-full" />
+          <UInput
+            v-model="formData.checkInTime"
+            type="time"
+            required
+            class="w-full"
+          />
         </UFormField>
 
         <UFormField label="زمان خروج" name="checkOutTime">
-          <UInput v-model="formData.checkOutTime" type="time" required class="w-full" />
+          <UInput
+            v-model="formData.checkOutTime"
+            type="time"
+            required
+            class="w-full"
+          />
         </UFormField>
       </div>
 
@@ -148,14 +193,19 @@
       </UFormField>
 
       <div class="space-y-2">
-        <label class="text-sm font-medium text-gray-700">انتخاب موقعیت روی نقشه</label>
+        <label class="text-sm font-medium text-gray-700"
+          >انتخاب موقعیت روی نقشه</label
+        >
         <div
           class="w-full h-80 rounded-xl overflow-hidden border border-gray-200 z-10 relative"
         >
           <ClientOnly>
             <LMap
               :zoom="14"
-              :center="[locationLatitude || 36.2972, locationLongitude || 59.6065]"
+              :center="[
+                locationLatitude || 36.2972,
+                locationLongitude || 59.6065,
+              ]"
               :use-global-leaflet="false"
               class="w-full h-full"
               @click="onMapClick"
@@ -167,7 +217,10 @@
                 name="OpenStreetMap"
               />
               <LMarker
-                :lat-lng="[locationLatitude || 36.2972, locationLongitude || 59.6065]"
+                :lat-lng="[
+                  locationLatitude || 36.2972,
+                  locationLongitude || 59.6065,
+                ]"
                 draggable
                 @update:lat-lng="onMarkerDrag"
               />
@@ -230,7 +283,9 @@
           class="p-4 border border-gray-200 rounded-lg space-y-3"
         >
           <div class="flex justify-between items-start">
-            <span class="text-sm font-medium text-gray-700">فاصله {{ index + 1 }}</span>
+            <span class="text-sm font-medium text-gray-700"
+              >فاصله {{ index + 1 }}</span
+            >
             <UButton
               type="button"
               size="xs"
@@ -283,7 +338,10 @@
               </div>
             </UFormField>
 
-            <UFormField :label="`زمان ${index + 1}`" :name="`distances.${index}.time`">
+            <UFormField
+              :label="`زمان ${index + 1}`"
+              :name="`distances.${index}.time`"
+            >
               <div class="flex gap-2">
                 <UInput
                   v-model.number="distance.time"
@@ -291,7 +349,11 @@
                   placeholder="0"
                   class="flex-1"
                 />
-                <USelect v-model="distance.timeUnit" :items="timeUnits" class="w-32" />
+                <USelect
+                  v-model="distance.timeUnit"
+                  :items="timeUnits"
+                  class="w-32"
+                />
               </div>
             </UFormField>
           </div>
@@ -318,10 +380,16 @@
       <UFormField label="گالری تصاویر" name="gallery">
         <div class="space-y-4">
           <div class="grid grid-cols-2 gap-4">
-            <div v-for="(image, index) in formData.gallery" :key="index" class="relative">
+            <div
+              v-for="(image, index) in formData.gallery"
+              :key="index"
+              class="relative"
+            >
               <ImageUpload
                 :model-value="image"
-                @update:model-value="(value) => updateGalleryImage(index, value)"
+                @update:model-value="
+                  (value) => updateGalleryImage(index, value)
+                "
               />
               <button
                 type="button"
@@ -357,7 +425,10 @@
         name="video"
         hint="ویدیویی کوتاه برای معرفی هتل آپلود کنید (حداکثر 5 دقیقه)"
       >
-        <VideoUpload v-model="formData.video" v-model:poster="formData.videoPoster" />
+        <VideoUpload
+          v-model="formData.video"
+          v-model:poster="formData.videoPoster"
+        />
       </UFormField>
     </div>
 
@@ -385,7 +456,11 @@
           class="flex gap-3 items-end"
         >
           <div class="flex-1">
-            <UInput v-model="amenity.title" placeholder="نام امکان" class="w-full" />
+            <UInput
+              v-model="amenity.title"
+              placeholder="نام امکان"
+              class="w-full"
+            />
           </div>
           <USelect v-model="amenity.type" :items="amenityTypes" class="w-28" />
           <UButton
@@ -406,7 +481,12 @@
     </div>
 
     <div class="flex gap-3 justify-end">
-      <UButton type="button" color="neutral" variant="outline" @click="$emit('cancel')">
+      <UButton
+        type="button"
+        color="neutral"
+        variant="outline"
+        @click="$emit('cancel')"
+      >
         انصراف
       </UButton>
       <UButton type="submit" color="primary">
@@ -414,13 +494,12 @@
       </UButton>
     </div>
   </form>
-
 </template>
 
 <script setup lang="ts">
 import { ref, computed, watch } from "vue";
 import ImageUpload from "../ImageUpload.vue";
-import type { Hotel } from "~~/types/hotel.js";
+import type { Hotel, FoodMenuType } from "~~/types/hotel.js";
 import VideoUpload from "~/components/VideoUpload.vue";
 
 interface Amenity {
@@ -444,6 +523,12 @@ const hotelTypes = [
   { label: "هتل آپارتمان", value: "hotel-apartment" },
   { label: "سوئیت آپارتمان", value: "hotel-suit" },
   { label: "ویلا باغ", value: "hotel-bagh" },
+];
+
+const typeMenuFood = [
+  { label: "سفارشی ", value: "custom" },
+  { label: "سلف سرویس", value: "self-service" },
+  { label: "بوفه", value: "bofe" },
 ];
 
 const cities = [
@@ -500,6 +585,9 @@ const createDefaultFormData = (): Hotel => ({
   city: "tehran",
   citySlug: "",
   stars: 3,
+  foodMenuType: "سفارشی",
+  roomCount: 1,
+  floorCount: 1,
   amenities: [],
   checkInTime: "14:00",
   checkOutTime: "12:00",
@@ -524,7 +612,9 @@ watchEffect(() => {
     formData.value.discountPrice &&
     formData.value.price > 0
   ) {
-    const discountAmount = Math.abs(formData.value.discountPrice - formData.value.price);
+    const discountAmount = Math.abs(
+      formData.value.discountPrice - formData.value.price,
+    );
     const percentage = (discountAmount / formData.value.price) * 100;
 
     formData.value.discountPercentage = Number(Math.abs(percentage).toFixed(0));
@@ -586,7 +676,7 @@ watch(
       ? { ...createDefaultFormData(), ...newHotel }
       : createDefaultFormData();
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const addGallerySlot = () => {

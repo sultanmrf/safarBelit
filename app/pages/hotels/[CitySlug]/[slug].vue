@@ -23,7 +23,7 @@
     <HotelNavbar :sections="navSections" gallery-id="gallery" />
 
     <div class="container mx-auto px-4 lg:px-0 space-y-12 order-4 mt-10">
-      <div class="grid grid-cols-12 lg:mt-10 gap-4">
+      <div class="grid grid-cols-12 gap-4">
         <div class="col-span-12 md:col-span-8">
           <section
             class="section-about flex flex-col gap-1 order-3 md:order-1 px-4 md:px-0 mb-3 mt-3 md:mt-0"
@@ -62,7 +62,17 @@
                 <IconsHaram size="xxl" />
               </div>
               فاصله تا حرم:
-              <span class="mt-2">5 دقیقه</span>
+              <div
+                class="mt-2"
+                v-for="distance in selectedHotel.location?.distances"
+              >
+                <span
+                  class="font-semibold"
+                  v-if="distance.landmark == 'حرم امام رضا'"
+                >
+                  {{ distance.time }} {{ distance.timeUnit }} (پیاده)
+                </span>
+              </div>
             </div>
 
             <div class="col-span-1 flex flex-col text-xs w-20 text-center">
@@ -72,6 +82,9 @@
                 <IconsFoodMenu size="xxl" />
               </div>
               منوی غذایی:
+              <span class="mt-2 font-semibold">
+                {{ selectedHotel.foodMenuType }}</span
+              >
             </div>
 
             <div class="col-span-1 flex flex-col text-xs w-20 text-center">
@@ -81,7 +94,9 @@
                 <IconsBed size="xxl" />
               </div>
               تعداد اتاق‌ها:
-              <span class="mt-2"> {{ rooms.length }} تا</span>
+              <span class="mt-2 font-semibold">
+                {{ selectedHotel.roomCount }}</span
+              >
             </div>
 
             <div class="col-span-1 flex flex-col text-xs w-20 text-center">
@@ -90,7 +105,10 @@
               >
                 <IconsRoof size="xxl" />
               </div>
-              تعداد طبقات
+              تعداد طبقات:
+              <span class="mt-2 font-semibold">
+                {{ selectedHotel.floorCount }}</span
+              >
             </div>
           </section>
         </div>
