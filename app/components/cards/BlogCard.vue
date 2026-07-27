@@ -2,7 +2,7 @@
   <ULink :to="link" class="blog-card block">
     <UCard
       :ui="{ body: 'sm:p-0 p-0' }"
-      class="w-full overflow-hidden bg-white ring-0 rounded-2xl"
+      class="w-full overflow-hidden bg-white ring-0 rounded-2xl hover:shadow-md transition-shadow"
     >
       <NuxtImg
         :src="src"
@@ -12,33 +12,32 @@
       />
 
       <div
-        class="blog-card__description rounded-xl bg-yellow-400 h-[150px] mask-multi-circles text-dark-main p-3 px-6"
+        class="blog-card__description rounded-xl bg-yellow-400 h-[150px] mask-multi-circles text-dark-main p-3 px-6 flex flex-col justify-center"
       >
-        <h3 class="my-1">پل طبیعت تهران + عکس و آدرس</h3>
-        <p class="text-sm">
-          مشهد یکی از مهم‌ترین قطب های سینمایی ایران محسوب می شود. این شهر به
-          دلیل جمعیت بالا و حضور میلیون ها زائر و گردشگر، دارای چندین سینما و
-          پردیس سینمایی فعال است.
+        <p v-if="categoryLabel" class="text-xs mb-1 opacity-80">
+          {{ categoryLabel }}
         </p>
+        <h3 class="my-1 font-bold line-clamp-1">{{ title }}</h3>
+        <p class="text-sm line-clamp-2">{{ description }}</p>
       </div>
     </UCard>
   </ULink>
 </template>
 
 <script setup lang="ts">
-type VillaProps = {
-  link: string;
-  src: string;
-  title: string;
-  description: string;
-};
+type BlogCardProps = {
+  link: string
+  src: string
+  title: string
+  description: string
+  categoryLabel?: string
+}
 
-const { link, src, title, description } = defineProps<VillaProps>();
+defineProps<BlogCardProps>()
 </script>
 
 <style scoped>
 .mask-multi-circles {
-  /* 9 دایره – فاصله‌ها قابل تنظیم */
   -webkit-mask-image:
     radial-gradient(circle 8px at right 5px, transparent 100%, black 100%),
     radial-gradient(circle 8px at right 30px, transparent 100%, black 100%),

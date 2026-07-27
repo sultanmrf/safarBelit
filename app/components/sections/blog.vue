@@ -1,9 +1,20 @@
 <template>
-  <section class="section-blog flex flex-col gap-1 mb-8">
-    <div class="section-blog__body">
+  <section class="section-blog flex flex-col gap-4 mb-8">
+    <div class="flex items-center justify-between px-1">
+      <h2 class="text-xl font-bold text-gray-900">مجله سفربلیط</h2>
+      <ULink to="/blogs" class="text-sm text-primary hover:underline">
+        مشاهده همه
+      </ULink>
+    </div>
+
+    <div v-if="pending" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <BlogCardSkeleton v-for="n in 2" :key="n" />
+    </div>
+
+    <div v-else-if="blogs.length" class="section-blog__body">
       <SwiperBaseSlider
-        :items="listvilla"
-        :loop="true"
+        :items="blogItems"
+        :loop="blogItems.length > 1"
         :timer="true"
         :autoplay="{
           delay: 3000,
@@ -21,6 +32,7 @@
             :src="item.src"
             :link="item.link"
             :description="item.description"
+            :category-label="item.categoryLabel"
             class="my-3"
           />
         </template>
@@ -30,56 +42,22 @@
 </template>
 
 <script setup lang="ts">
-let listvilla = [
-  {
-    link: "/villa",
-    title: "ویلا دو خوابه استخر دار",
-    src: "/images/hotels/hotel1.webp",
-    address: "مشهد",
-    price: "1,200,000",
-    descriptionAdd: "2 نفر پایه + 26 نفر اضافه",
-    roomCount: "2 اتاق",
-    rate: 4.8,
-    reviews: 92,
-    stars: 1,
-  },
-  {
-    link: "/villa",
-    title: "ویلا سه خوابه استخر دار",
-    src: "/images/hotels/hotel1.webp",
-    address: "مشهد",
-    price: "1,200,000",
-    descriptionAdd: "2 نفر پایه + 3 نفر اضافه",
-    roomCount: "2 اتاق",
-    rate: 4.8,
-    reviews: 92,
-    stars: 1,
-  },
-  {
-    link: "/villa",
-    title: "ویلا دو خوابه استخر دار",
-    src: "/images/hotels/hotel1.webp",
-    address: "مشهد",
-    price: "1,200,000",
-    descriptionAdd: "2 نفر پایه + 5 نفر اضافه",
-    roomCount: "3 اتاق",
-    rate: 4.8,
-    reviews: 20,
-    stars: 1,
-  },
-  {
-    link: "/villa",
-    title: "ویلا دو خوابه استخر دار",
-    src: "/images/hotels/hotel1.webp",
-    address: "مشهد",
-    price: "1,200,000",
-    descriptionAdd: "2 نفر پایه + 26 نفر اضافه",
-    roomCount: "2 اتاق",
-    rate: 4.8,
-    reviews: 50,
-    stars: 1,
-  },
-];
+import { getBlogCategoryLabel, getBlogLink } from "~/utils/blog"
+import BlogCardSkeleton from "~/components/skeleton/BlogCardSkeleton.vue"
+
+const { blogs, pending, fetchFeaturedBlogs } = useBlogs()
+
+onMounted(() => fetchFeaturedBlogs(4))
+
+const blogItems = computed(() =>
+  blogs.value.map((blog) => ({
+    title: blog.title,
+    src: blog.thumbnail,
+    link: getBlogLink(blog.slug),
+    description: blog.excerpt,
+    categoryLabel: getBlogCategoryLabel(blog.category),
+  })),
+)
 </script>
 
 <style scoped>
