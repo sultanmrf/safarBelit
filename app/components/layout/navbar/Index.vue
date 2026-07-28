@@ -69,14 +69,13 @@
           class="hidden lg:flex items-center gap-2 border-r ps-3 border-gray-3 h-8"
         >
           <ULink
-            to="tel:09153934053"
+            to="tel:05191099913"
             class="text-sm font-semibold text-dark-main flex flex-row-reverse items-center gap-2"
             dir="ltr"
-            >
-            <span class="h-5">0915 - 393 - 4053</span>
-            <IconsPhoneAnimate size="sm"/>
-            </ULink
           >
+            <span class="h-5">051-91099913</span>
+            <IconsPhoneAnimate size="sm" />
+          </ULink>
         </div>
       </div>
     </div>

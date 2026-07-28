@@ -113,58 +113,19 @@
           </section>
         </div>
 
-        <div class="col-span-12 md:col-span-4">
+        <!-- <div class="col-span-12 md:col-span-4">
           <form
             class="grid grid-cols-1 md:grid-cols-12 gap-5 rounded-2xl border border-gray-400 p-4"
             @submit.prevent="submitHotelSearch"
           >
-            <!-- <div class="col-span-12 md:col-span-6">
-              <UiDatePicker
-                v-model="hotelCheckin"
-                custom-input=".input-hotel-checkin"
-              />
-
-              <UiInputsSearchField
-                :model-value="formatDisplayDate(hotelCheckin)"
-                placeholder="تاریخ ورود"
-                :error="hotelCheckinError"
-                input-class="input-hotel-checkin"
-                readonly
-                @update:model-value="hotelCheckin = $event"
-              >
-                <template #icon>
-                  <NuxtImg :src="listIcons.iconDateIn" class="w-4 h-4.75" />
-                </template>
-              </UiInputsSearchField>
-            </div> -->
-
-            <!-- <div class="col-span-12 md:col-span-6">
-              <UiDatePicker
-                v-model="hotelCheckout"
-                custom-input=".input-hotel-checkout"
-              />
-
-              <UiInputsSearchField
-                :model-value="formatDisplayDate(hotelCheckout)"
-                placeholder="تاریخ خروج"
-                input-class="input-hotel-checkout"
-                :error="hotelCheckoutError"
-                readonly
-                @update:model-value="hotelCheckout = $event"
-              >
-                <template #icon>
-                  <NuxtImg :src="listIcons.iconDateOut" class="w-4 h-4.75" />
-                </template>
-              </UiInputsSearchField>
-            </div> -->
-
+       
             <div class="col-span-12">
               <UiInputsSearchField>
                 <template #icon>
                   <NuxtImg :src="listIcons.iconUsers" class="w-4 h-4.75" />
                   <span
                     class="text-gray-2 absolute right-1 top-7 block text-nowrap"
-                    >{{ filters.guests }}</span
+                    >{{ filters.guests }} نفر</span
                   >
                 </template>
 
@@ -196,7 +157,7 @@
 
             <div class="pricin col-span-12 justify-between flex">
               <p class="m-0">شروع قیمت از نفری</p>
-              <span class="font-semibold text-lg"
+              <span class="font-semibold text-lg text-primary"
                 >{{ selectedHotel.discountPrice }} تومان
               </span>
             </div>
@@ -210,7 +171,7 @@
               مشاهده اتاق ها و رزرو
             </UButton>
           </form>
-        </div>
+        </div> -->
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-11 lg:gap-25 mb-5 mt-10">
@@ -314,7 +275,7 @@ const retry = async () => {
 
 const {
   filters,
-  rooms: filterRooms,
+  roomRes: filterRooms,
   setGuests,
   increaseGuests,
   decreaseGuests,
