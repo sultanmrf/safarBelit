@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { Blog } from "~~/types/blog";
-import { BLOG_CATEGORY_LABELS } from "~~/types/blog";
 import { getBlogCategoryLabel, getBlogLink } from "~/utils/blog";
 import { useBlogsSeo } from "~/composables/seo/useBlogsSeo";
 import BlogCardSkeleton from "~/components/skeleton/BlogCardSkeleton.vue";
@@ -31,34 +30,50 @@ const mapBlogCard = (blog: Blog) => ({
   categoryLabel: getBlogCategoryLabel(blog.category),
 });
 
-const slides = [
+const posts = [
   {
+    slug: "best-villas-north",
+    title: "بهترین ویلاهای شمال ایران برای سفر تابستانی",
     image: "/images/blogs/kish.jpg",
-    title: "سفر به دل طبیعت ایران",
-    subtitle: "کشف مناطق بکر و دیدنی سرزمین ما",
+    category: "ویلا",
+    date: "۱۴۰۵/۰۴/۱۵",
   },
   {
+    slug: "cheap-hotels-mashhad",
+    title: "ارزان‌ترین هتل‌های مشهد نزدیک حرم",
     image: "/images/blogs/kish.jpg",
-    title: "معماری تاریخی ایران",
-    subtitle: "نگاهی به شاهکارهای معماری کهن",
+    category: "هتل",
+    date: "۱۴۰۵/۰۴/۱۰",
   },
   {
+    slug: "kish-travel-guide",
+    title: "راهنمای کامل سفر به کیش در فصل گرما",
     image: "/images/blogs/kish.jpg",
-    title: "غذاهای سنتی و اصیل",
-    subtitle: "طعم‌های فراموش‌نشدنی از اقصی نقاط ایران",
+    category: "تور",
+    date: "۱۴۰۵/۰۴/۰۵",
+  },
+  {
+    slug: "isfahan-weekend",
+    title: "سفر آخر هفته به اصفهان؛ چه ببینیم؟",
+    image: "/images/blogs/kish.jpg",
+    category: "گردشگری",
+    date: "۱۴۰۵/۰۳/۲۸",
+  },
+  {
+    slug: "shiraz-hotels",
+    title: "بهترین هتل‌های شیراز با نزدیک‌ترین فاصله به جاذبه‌ها",
+    image: "/images/blogs/kish.jpg",
+    category: "هتل",
+    date: "۱۴۰۵/۰۳/۲۰",
   },
 ];
 
-const currentSlide = ref(0);
-let timer: ReturnType<typeof setInterval>;
-
-onMounted(() => {
-  timer = setInterval(() => {
-    currentSlide.value = (currentSlide.value + 1) % slides.length;
-  }, 4000);
-});
-
-onUnmounted(() => clearInterval(timer));
+const sliderBreakpoints = {
+  0: { slidesPerView: 1.3 },
+  480: { slidesPerView: 2.2 },
+  768: { slidesPerView: 3 },
+  1024: { slidesPerView: 5 },
+};
 </script>
 
 <template>
@@ -69,58 +84,39 @@ onUnmounted(() => clearInterval(timer));
       </template>
     </UBreadcrumb>
 
-    <!-- Hero Slider -->
+    <SectionsBlogHero
+      v-model:search-query="searchQuery"
+      v-model:selected-category="selectedCategory"
+      @search="runSearch"
+    />
+
+    <SectionsBlogIranology />
+
     <section
-      class="relative mb-8 rounded-2xl overflow-hidden h-[320px] md:h-[420px]"
+      class="blogs-latest w-full py-6 overflow-hidden"
+      aria-label="جدیدترین نوشته‌ها"
     >
-      <transition-group name="fade">
-        <div
-          v-for="(slide, i) in slides"
-          v-show="currentSlide === i"
-          :key="i"
-          class="absolute inset-0"
-        >
-          <img
-            :src="slide.image"
-            :alt="slide.title"
-            class="w-full h-full object-cover"
-          />
-          <div
-            class="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-center px-4 gap-4"
-          >
-            <!-- Search inside slider -->
-            <div class="flex gap-2 w-full max-w-md mt-2">
-              <UInput
-                v-model="searchQuery"
-                placeholder="جستجو در مقالات..."
-                class="flex-1 h-10"
-                :ui="{ base: 'h-10' }"
-                @keyup.enter="runSearch"
-              >
-                <template #trailing>
-                  <IconsMagnify size="md" />
-                </template>
-              </UInput>
-            </div>
-
-            <h2 class="text-white text-2xl md:text-4xl font-bold">
-              {{ slide.title }}
-            </h2>
-            <p class="text-white/80 text-sm md:text-lg">{{ slide.subtitle }}</p>
-          </div>
-        </div>
-      </transition-group>
-
-      <!-- Dots -->
-      <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
-        <button
-          v-for="(_, i) in slides"
-          :key="i"
-          class="w-2.5 h-2.5 rounded-full transition-all"
-          :class="currentSlide === i ? 'bg-white scale-125' : 'bg-white/50'"
-          @click="currentSlide = i"
-        />
+      <div
+        class="blogs-latest__header flex items-center justify-between mb-4 px-1"
+      >
+        <h2 class="blogs-latest__title text-base font-semibold text-dark-main">
+          جدیدترین نوشته‌ها
+        </h2>
+        <NuxtLink to="/blog" class="blogs-latest__more text-sm text-primary">
+          مشاهده همه
+        </NuxtLink>
       </div>
+
+      <SwiperBaseSlider
+        :items="posts"
+        :space-between="12"
+        :breakpoints="sliderBreakpoints"
+        :timer="false"
+      >
+        <template #default="{ item }">
+          <BlogCategoryCard :post="item" />
+        </template>
+      </SwiperBaseSlider>
     </section>
 
     <div
@@ -148,14 +144,3 @@ onUnmounted(() => clearInterval(timer));
     </div>
   </div>
 </template>
-
-<style scoped>
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.6s ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-</style>
