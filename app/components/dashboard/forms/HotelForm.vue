@@ -526,9 +526,10 @@ const hotelTypes = [
 ];
 
 const typeMenuFood = [
-  { label: "سفارشی ", value: "custom" },
-  { label: "سلف سرویس", value: "self-service" },
-  { label: "بوفه", value: "bofe" },
+  { label: "انتخابی ", value: "انتخابی" },
+  { label: "سلف سرویس", value: "سلف سرویس" },
+  { label: "بوفه", value: "بوفه" },
+  { label: "صبحانه", value: "صبحانه"}
 ];
 
 const cities = [
