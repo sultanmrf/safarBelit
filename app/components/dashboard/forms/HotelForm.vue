@@ -586,7 +586,7 @@ const createDefaultFormData = (): Hotel => ({
   city: "tehran",
   citySlug: "",
   stars: 3,
-  foodMenuType: "سفارشی",
+  foodMenuType: "انتخابی",
   roomCount: 1,
   floorCount: 1,
   amenities: [],

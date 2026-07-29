@@ -79,15 +79,17 @@
   --color-gray-4: var(--gray-4-color);
 }
 
-
 html,
 body {
   font-family: var(--font-sans);
-  font-variation-settings: "wght" 500, "DOTS" 3;
+  font-variation-settings:
+    "wght" 500,
+    "DOTS" 3;
   direction: rtl;
   font-size: 16px;
   color: var(--color-dark-main);
   direction: rtl;
+  scroll-behavior: smooth;
 }
 
 @supports (font-variation-settings: normal) {
@@ -121,12 +123,16 @@ body.bg-default-body {
 
 @layer utilities {
   .cut-ellipse {
-    mask-image: radial-gradient(ellipse 85px 67px at center -0.5%,
-        transparent 60%,
-        black 61%);
-    -webkit-mask-image: radial-gradient(ellipse 85px 67px at center -0.5%,
-        transparent 60%,
-        black 61%);
+    mask-image: radial-gradient(
+      ellipse 85px 67px at center -0.5%,
+      transparent 60%,
+      black 61%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 85px 67px at center -0.5%,
+      transparent 60%,
+      black 61%
+    );
     mask-repeat: no-repeat;
     -webkit-mask-repeat: no-repeat;
     mask-position: center top;

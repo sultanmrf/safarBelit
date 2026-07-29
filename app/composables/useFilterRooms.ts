@@ -1,3 +1,4 @@
+import { ref, reactive, computed, toValue, type Ref } from "vue";
 import type { Room } from "~~/types/room";
 
 type MaybeRefRooms = Ref<Room[]> | Room[];
@@ -6,26 +7,25 @@ type RoomFilters = {
   guests: number;
 };
 
-export const useFilterRooms = (sourceRooms?: MaybeRefRooms) => {
-  const rooms = ref<Room[]>([]);
+export const useFilterRooms = (sourceRooms: MaybeRefRooms) => {
   const filters = reactive<RoomFilters>({
     guests: 1,
   });
 
-  const getRooms = () => {
-    if (!sourceRooms) return rooms.value;
+  const appliedFilters = reactive<RoomFilters>({
+    guests: 1,
+  });
 
-    return Array.isArray(sourceRooms) ? sourceRooms : sourceRooms.value;
-  };
+  const filteredRooms = computed(() => {
+    const rawRooms = toValue(sourceRooms) || [];
+    if (appliedFilters.guests <= 1) {
+      return rawRooms;
+    }
+    return rawRooms.filter((room) => room.bedCount === appliedFilters.guests);
+  });
 
   const applyFilters = () => {
-    const allRooms = getRooms();
-
-    rooms.value = allRooms.filter((room) => room.bedCount === filters.guests);
-  };
-
-  const setRooms = (newRooms: Room[]) => {
-    rooms.value = newRooms;
+    appliedFilters.guests = filters.guests;
   };
 
   const setGuests = (guests: number) => {
@@ -34,6 +34,7 @@ export const useFilterRooms = (sourceRooms?: MaybeRefRooms) => {
 
   const resetFilters = () => {
     filters.guests = 1;
+    appliedFilters.guests = 1;
   };
 
   function increaseGuests() {
@@ -47,10 +48,9 @@ export const useFilterRooms = (sourceRooms?: MaybeRefRooms) => {
   }
 
   return {
-    rooms,
     filters,
+    filteredRooms,
     applyFilters,
-    setRooms,
     setGuests,
     resetFilters,
     increaseGuests,

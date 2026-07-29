@@ -22,12 +22,10 @@
 
     <HotelNavbar :sections="navSections" gallery-id="gallery" />
 
-    <div class="container mx-auto px-4 lg:px-0 space-y-12 order-4 mt-10">
-      <div class="grid grid-cols-12 gap-4">
+    <div class="px-4 lg:px-0 space-y-12 order-4 mt-5 mt-md-10">
+      <div class="grid grid-cols-12 gap-8 gap-md-4">
         <div class="col-span-12 md:col-span-8">
-          <section
-            class="section-about flex flex-col gap-1 order-3 md:order-1 px-4 md:px-0 mb-3 mt-3 md:mt-0"
-          >
+          <section class="section-about flex flex-col gap-1 order-3 md:order-1">
             <div class="section-about__starRating flex items-center gap-2">
               <UiStarRating :rating="selectedHotel.stars" />
 
@@ -53,31 +51,31 @@
           </section>
 
           <section
-            class="section-details-hotel grid grid-cols-2 lg:grid-cols-4 mt-10 justify-center lg:justify-start"
+            class="section-details-hotel grid grid-cols-4 grid-rows-1 mt-10 justify-items-center lg:justify-start"
           >
-            <div class="col-span-1 flex flex-col text-xs w-20 text-center">
+            <div
+              class="col-span-1 flex flex-col text-xs w-18 w-md-20 text-center"
+            >
               <div
-                class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center"
+                class="rounded-2xl w-18 h-18 w-md-20 h-md-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center"
               >
                 <IconsHaram size="xxl" />
               </div>
               فاصله تا حرم:
               <div
-                class="mt-2"
-                v-for="distance in selectedHotel.location?.distances"
+                v-for="distance in haramDistances"
+                :key="distance.landmark"
+                class="mt-2 font-semibold"
               >
-                <span
-                  class="font-semibold"
-                  v-if="distance.landmark == 'حرم امام رضا'"
-                >
-                  {{ distance.time }} {{ distance.timeUnit }} (پیاده)
-                </span>
+                {{ distance.time }} {{ distance.timeUnit }} (پیاده)
               </div>
             </div>
 
-            <div class="col-span-1 flex flex-col text-xs w-20 text-center">
+            <div
+              class="col-span-1 flex flex-col text-xs w-18 w-md-20 text-center"
+            >
               <div
-                class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center"
+                class="rounded-2xl w-18 h-18 w-md-20 h-md-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center"
               >
                 <IconsFoodMenu size="xxl" />
               </div>
@@ -87,9 +85,11 @@
               >
             </div>
 
-            <div class="col-span-1 flex flex-col text-xs w-20 text-center">
+            <div
+              class="col-span-1 flex flex-col text-xs w-18 w-md-20 text-center"
+            >
               <div
-                class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center"
+                class="rounded-2xl w-18 h-18 w-md-20 h-md-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center"
               >
                 <IconsBed size="xxl" />
               </div>
@@ -99,9 +99,11 @@
               >
             </div>
 
-            <div class="col-span-1 flex flex-col text-xs w-20 text-center">
+            <div
+              class="col-span-1 flex flex-col text-xs w-18 w-md-20 text-center"
+            >
               <div
-                class="rounded-2xl w-20 h-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center"
+                class="rounded-2xl w-18 h-18 w-md-20 h-md-20 bg-gray-100 border border-gray-400 mb-2 items-center flex justify-center"
               >
                 <IconsRoof size="xxl" />
               </div>
@@ -113,12 +115,11 @@
           </section>
         </div>
 
-        <!-- <div class="col-span-12 md:col-span-4">
+        <div class="col-span-12 md:col-span-4 self-center">
           <form
             class="grid grid-cols-1 md:grid-cols-12 gap-5 rounded-2xl border border-gray-400 p-4"
             @submit.prevent="submitHotelSearch"
           >
-       
             <div class="col-span-12">
               <UiInputsSearchField>
                 <template #icon>
@@ -171,7 +172,7 @@
               مشاهده اتاق ها و رزرو
             </UButton>
           </form>
-        </div> -->
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-11 lg:gap-25 mb-5 mt-10">
@@ -205,11 +206,11 @@
         <h2 class="font-bold mb-4">اتاق‌های {{ selectedHotel.title }}</h2>
 
         <div
-          v-if="rooms.length"
+          v-if="rooms && rooms.length"
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
         >
           <LazyCardsHotelRoomCard
-            v-for="room in rooms"
+            v-for="room in filteredRooms"
             :key="room.id"
             :room="room"
             ux
@@ -242,18 +243,21 @@
 </template>
 
 <script setup lang="ts">
+import { computed, onUnmounted } from "vue";
+import { useRoute } from "vue-router";
 import { useHotels } from "~/composables/useHotels";
 import { useHotelRooms } from "~/composables/useHotelRooms";
+import { useFilterRooms } from "~/composables/useFilterRooms";
 import HotelGallery from "~/components/sections/hotel/HotelGallery.vue";
 import HotelNavbar from "~/components/sections/hotel/HotelNavbar.vue";
 import HotelAmenities from "~/components/sections/hotel/HotelAmenities.vue";
 import HotelLocation from "~/components/sections/hotel/HotelLocation.vue";
 import HotelRules from "~/components/sections/hotel/HotelRules.vue";
 import { useHotelSeo } from "~/composables/seo/useHotelSeo";
-import { useHotelSearchForm } from "~/composables/search/useHotelSearch";
 
 const route = useRoute();
 const slug = computed(() => route.params.slug as string);
+const router = useRouter();
 
 const { selectedHotel, pending, error, fetchHotelBySlug, clearSelectedHotel } =
   useHotels();
@@ -273,20 +277,24 @@ const retry = async () => {
   }
 };
 
-const {
-  filters,
-  roomRes: filterRooms,
-  setGuests,
-  increaseGuests,
-  decreaseGuests,
-  applyFilters,
-} = useFilterRooms(rooms);
+const { filters, filteredRooms, applyFilters, increaseGuests, decreaseGuests } =
+  useFilterRooms(rooms);
 
-const submitHotelSearch = () => {
-  setGuests(filters.guests);
+const submitHotelSearch = async () => {
   applyFilters();
-  rooms.value = filterRooms.value;
+  await router.push({
+    path: route.path,
+    hash: "#rooms",
+  });
 };
+
+const haramDistances = computed(() => {
+  return (
+    selectedHotel.value?.location?.distances?.filter(
+      (distance) => distance.landmark === "حرم امام رضا",
+    ) ?? []
+  );
+});
 
 const listIcons = {
   iconDateIn: "/images/icons/plane-land.webp",
