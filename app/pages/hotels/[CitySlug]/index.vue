@@ -19,7 +19,8 @@ const citySlug = computed(() => route.params.CitySlug as string);
 const { setupSeo, breadcrumbItems } = useCitySeo(citySlug);
 setupSeo();
 
-const { filters, applyFilters, resetFilters, priceRange, DEFAULTS } = useFilters();
+const { filters, applyFilters, resetFilters, priceRange, DEFAULTS } =
+  useFilters();
 const { hotels, pending, error, fetchHotels } = useHotels();
 
 const filterItems = [
@@ -55,14 +56,17 @@ const hotelTypeLabels: Record<string, string> = {
 };
 
 const selectedFilterChips = computed(() => {
-  const chips: Array<{ label: string; onRemove: () => void | Promise<void> }> = [];
+  const chips: Array<{ label: string; onRemove: () => void | Promise<void> }> =
+    [];
 
   if (filters.starRating?.length) {
     filters.starRating.forEach((star: number) => {
       chips.push({
         label: `${star} ستاره`,
         onRemove: async () => {
-          filters.starRating = filters.starRating.filter((item: number) => item !== star);
+          filters.starRating = filters.starRating.filter(
+            (item: number) => item !== star,
+          );
           await runSearch();
         },
       });
@@ -94,12 +98,13 @@ const selectedFilterChips = computed(() => {
   const hasCustomPrice =
     filters.price_min !== undefined &&
     filters.price_max !== undefined &&
-    (filters.price_min !== DEFAULTS.priceMin || filters.price_max !== DEFAULTS.priceMax);
+    (filters.price_min !== DEFAULTS.priceMin ||
+      filters.price_max !== DEFAULTS.priceMax);
 
   if (hasCustomPrice) {
     chips.push({
       label: `${filters.price_min?.toLocaleString(
-        "fa-IR"
+        "fa-IR",
       )} تا ${filters.price_max?.toLocaleString("fa-IR")} تومان`,
       onRemove: async () => {
         filters.price_min = DEFAULTS.priceMin;
@@ -294,7 +299,9 @@ let banners = [
       >
         <HotelCardSkeleton v-if="pending" v-for="n in 9" :key="n" />
 
-        <div v-else-if="error" class="text-red-500">خطا در دریافت اطلاعات هتل‌ها</div>
+        <div v-else-if="error" class="text-red-500">
+          خطا در دریافت اطلاعات هتل‌ها
+        </div>
 
         <HotelCardLg
           v-else
@@ -307,12 +314,7 @@ let banners = [
 
     <!-- <SectionsLanding /> -->
 
-    <section class="section-help-banner flex flex-col lg:flex-row w-full gap-4 mb-6">
-      <NuxtImg
-        src="/images/banners/banner-home2.webp"
-        class="object-cover w-full md:w-[50%] h-full rounded-xl flex-1"
-      />
-    </section>
+    <SectionsBannerFooter />
 
     <SectionsDescriptionContent
       :title="content.title"
@@ -320,8 +322,3 @@ let banners = [
     />
   </div>
 </template>
-<style>
-/* .swiper {
-  height: 19rem !important;
-} */
-</style>
