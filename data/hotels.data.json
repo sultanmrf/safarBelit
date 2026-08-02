@@ -26,8 +26,8 @@
       "/uploads/hotels/880ef800-c918-4a5f-92f1-fc80160419ce.webp",
       "/uploads/hotels/23cd8971-bca7-44fd-ac15-8f447dce93d0.webp"
     ],
-    "price": 989000,
-    "discountPrice": 889000,
+    "price": 1199000,
+    "discountPrice": 899000,
     "rating": 4.9,
     "reviewCount": 5,
     "city": "mashhad",
@@ -139,7 +139,7 @@
         }
       ]
     },
-    "discountPercentage": 10,
+    "discountPercentage": 25,
     "video": "",
     "videoPoster": "",
     "citySlug": "",
@@ -209,8 +209,8 @@
       "/uploads/hotels/81eeb881-aee5-4e2a-b921-a456a53a33c5.webp",
       "/uploads/hotels/2dda67d9-c7b1-4e0f-97e8-2cdde1b4bc74.webp"
     ],
-    "price": 1189000,
-    "discountPrice": 1089000,
+    "price": 1399000,
+    "discountPrice": 1099000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -329,9 +329,13 @@
       "mapLink": "",
       "distances": []
     },
-    "discountPercentage": 8,
+    "discountPercentage": 21,
     "video": "",
-    "videoPoster": ""
+    "videoPoster": "",
+    "citySlug": "",
+    "foodMenuType": "انتخابی",
+    "roomCount": 1,
+    "floorCount": 1
   },
   {
     "id": 4,
@@ -375,8 +379,8 @@
       "/uploads/hotels/5e281137-c66d-4fbd-b631-45a99e9fed52.webp",
       "/uploads/hotels/94e29d88-99da-4538-82bf-8ef69c3afc72.webp"
     ],
-    "price": 1189000,
-    "discountPrice": 1089000,
+    "price": 1399000,
+    "discountPrice": 1099000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -524,9 +528,13 @@
         }
       ]
     },
-    "discountPercentage": 8,
+    "discountPercentage": 21,
     "video": "",
-    "videoPoster": ""
+    "videoPoster": "",
+    "citySlug": "",
+    "foodMenuType": "انتخابی",
+    "roomCount": 1,
+    "floorCount": 1
   },
   {
     "id": 5,
@@ -551,8 +559,8 @@
       "/uploads/hotels/dc375fd1-69ba-4a53-a234-5be05897af3c.webp",
       "/uploads/hotels/5b4a17d7-bf9e-4858-96d0-66529df112f7.webp"
     ],
-    "price": 689000,
-    "discountPrice": 489000,
+    "price": 799000,
+    "discountPrice": 499000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -664,9 +672,13 @@
         }
       ]
     },
-    "discountPercentage": 29,
+    "discountPercentage": 38,
     "video": "",
-    "videoPoster": ""
+    "videoPoster": "",
+    "citySlug": "",
+    "foodMenuType": "انتخابی",
+    "roomCount": 1,
+    "floorCount": 1
   },
   {
     "id": 6,
@@ -684,8 +696,8 @@
       "/uploads/hotels/2e6ee744-8847-4839-8db3-5ad3dfacb46b.webp",
       "/uploads/hotels/540c1b97-2aeb-4d28-9093-33680e0ba925.webp"
     ],
-    "price": 1449000,
-    "discountPrice": 1349000,
+    "price": 1659000,
+    "discountPrice": 1359000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -821,9 +833,13 @@
         }
       ]
     },
-    "discountPercentage": 7,
+    "discountPercentage": 18,
     "video": "",
-    "videoPoster": ""
+    "videoPoster": "",
+    "citySlug": "",
+    "foodMenuType": "انتخابی",
+    "roomCount": 1,
+    "floorCount": 1
   },
   {
     "id": 7,
@@ -844,9 +860,9 @@
       "/uploads/hotels/10067916-5ef5-4dce-881d-3f65f506a500.jpg",
       "/uploads/hotels/4af5ffb7-2326-4dfa-aa43-b85b50086216.jpg"
     ],
-    "price": 489000,
-    "discountPrice": 389000,
-    "discountPercentage": 20,
+    "price": 699000,
+    "discountPrice": 399000,
+    "discountPercentage": 43,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -959,7 +975,11 @@
           "transportType": "walking"
         }
       ]
-    }
+    },
+    "citySlug": "",
+    "foodMenuType": "انتخابی",
+    "roomCount": 1,
+    "floorCount": 1
   },
   {
     "id": 8,
@@ -1002,9 +1022,9 @@
       "/uploads/hotels/c0c75444-6b77-4825-92a5-f6e9325a8e2d.webp",
       "/uploads/hotels/72f067e3-dbc4-4be8-b276-86f37d771d1a.webp"
     ],
-    "price": 1589000,
-    "discountPrice": 1189000,
-    "discountPercentage": 25,
+    "price": 1599000,
+    "discountPrice": 1299000,
+    "discountPercentage": 19,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -1052,7 +1072,7 @@
       },
       {
         "id": 1785264193634,
-        "title": "کولر آبی",
+        "title": "اسپیلت",
         "icon": "",
         "type": "room"
       },
