@@ -5,9 +5,9 @@ export interface Blog {
   excerpt: string;
   content: string;
   author: string;
-  category?: ArticleCategory;
+  category?: BlogCategory;
   thumbnail: string;
-  readingTime: number;
+  readingTime: string;
   publishedAt: string;
   tags: string[];
   featured?: boolean;
@@ -27,7 +27,7 @@ export interface BlogFilters {
   limit?: number;
 }
 
-export interface ArticleCategory {
+export interface BlogCategory {
   id: number | string;
   title: string;
   slug: string;
