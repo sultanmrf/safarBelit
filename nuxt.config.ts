@@ -45,6 +45,10 @@ export default defineNuxtConfig({
       titleTemplate: "%s | سفربلیط",
     },
   },
+    routeRules: {
+    '/_nuxt/**': { headers: { 'cache-control': 'max-age=31536000, immutable' } },
+    '/images/**': { headers: { 'cache-control': 'max-age=2592000' } },
+  },
   modules: [
     "@nuxt/ui",
     "@nuxt/image",
@@ -57,9 +61,8 @@ export default defineNuxtConfig({
     "~/assets/css/main.css",
     "swiper/css",
     "swiper/css/pagination",
-    "swiper/css/autoplay",
-    "@fancyapps/ui/dist/fancybox/fancybox.css",
-  ],
+    "swiper/css/autoplay"
+    ],
   compatibilityDate: "2025-07-15",
   vite: {
     plugins: [tailwindcss()],
