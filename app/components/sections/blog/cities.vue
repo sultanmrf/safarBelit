@@ -1,47 +1,29 @@
 <template>
-  <div class="max-w-7xl mx-auto space-y-12">
+  <div class="space-y-12">
     <section aria-labelledby="iran-section-title" class="grid grid-cols-12">
-      <div class="col-span-5">
-        <header class="flex flex-col gap-4 mb-6">
-          <h2 id="iran-section-title" class="text-2xl font-bold text-gray-900">
-            ایران شناسی
-          </h2>
-          <nav
-            aria-label="دسته‌بندی شهرها"
-            class="flex gap-3 overflow-x-auto pb-2"
-          >
-            <button
-              v-for="cat in categories"
-              :key="cat.slug"
-              :aria-pressed="selectedCategory === cat.slug"
-              :class="[
-                'px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap border-none cursor-pointer transition-all duration-200',
-                selectedCategory === cat.slug
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200',
-              ]"
-              @click="selectedCategory = cat.slug"
-            >
-              {{ cat.title }}
-            </button>
-          </nav>
-        </header>
+      <header class="col-span-12 flex flex-col gap-4 mb-6">
+        <h2 id="iran-section-title" class="text-2xl font-bold text-gray-900">
+          ایران شناسی
+        </h2>
+        <nav aria-label="دسته‌بندی شهرها" class="flex gap-3 overflow-x-auto pb-2">
+          <button v-for="cat in categories" :key="cat.slug" :aria-pressed="selectedCategory === cat.slug" :class="[
+            'px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap border-none cursor-pointer transition-all duration-200',
+            selectedCategory === cat.slug
+              ? 'bg-blue-600 text-white'
+              : 'bg-gray-100 text-gray-600 hover:bg-gray-200',
+          ]" @click="selectedCategory = cat.slug">
+            {{ cat.title }}
+          </button>
+        </nav>
+      </header>
 
-        <article
-          class="grid grid-cols-1 md:grid-cols-[400px_1fr] gap-6 bg-white rounded-2xl overflow-hidden mb-5"
-        >
-          <NuxtImg
-            src="/images/blogs/kish.jpg"
-            alt="نقشه متروی تهران"
-            class="w-full h-full object-cover rounded-xl aspect-video md:aspect-auto"
-            loading="eager"
-          />
+      <div class="col-span-12 lg:col-span-6">
+        <article class="grid gap-6 bg-white rounded-2xl overflow-hidden mb-5">
+          <NuxtImg src="/images/blogs/kish.jpg" alt="نقشه متروی تهران"
+            class="w-full h-full object-cover rounded-xl aspect-video md:aspect-auto" loading="eager" />
           <div class="flex flex-col gap-4">
             <h3 class="text-xl font-bold leading-7 text-gray-900">
-              <NuxtLink
-                to="/blog/tehran-metro-map"
-                class="hover:text-blue-600 transition-colors"
-              >
+              <NuxtLink to="/blog/tehran-metro-map" class="hover:text-blue-600 transition-colors line-clamp-1">
                 نقشه مترو تهران | آخرین آپدیت ساعت حرکت و راهنمای کامل تمام خطوط
               </NuxtLink>
             </h3>
@@ -57,35 +39,18 @@
         </article>
       </div>
 
-      <ul
-        class="col-span-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 list-none"
-      >
+      <ul class="col-span-12 lg:col-span-6 list-none ms-5 space-y-3">
         <li v-for="post in cityPosts" :key="post.slug">
           <article
-            class="flex bg-white rounded-xl overflow-hidden hover:-translate-y-1 hover:shadow-md transition-all duration-200"
-          >
-            <NuxtImg
-              :src="post.thumbnail"
-              :alt="post.title"
-              class="w-28 h-20 object-cover rounded-xl"
-              loading="lazy"
-            />
+            class="flex bg-white rounded-xl overflow-hidden transition-all duration-200">
+            <NuxtImg :src="post.thumbnail" :alt="post.title" class="w-28 h-24 object-cover rounded-xl" loading="lazy" />
             <div class="flex flex-col gap-3 p-4">
-              <h3
-                class="text-[15px] font-semibold leading-6 text-gray-900 line-clamp-2"
-              >
-                <NuxtLink
-                  :to="`/blog/${post.slug}`"
-                  class="hover:text-blue-600 transition-colors"
-                >
+              <h3 class="text-[15px] font-semibold leading-6 text-gray-900 line-clamp-2">
+                <NuxtLink :to="`/blog/${post.slug}`" class="hover:text-blue-600 transition-colors line-clamp-1">
                   {{ post.title }}
                 </NuxtLink>
               </h3>
-              <time
-                :datetime="post.publishedAt"
-                class="text-[13px] text-gray-400"
-                >{{ post.readingTime }}</time
-              >
+              <time :datetime="post.publishedAt" class="text-[13px] text-gray-400">{{ post.readingTime }}</time>
             </div>
           </article>
         </li>
@@ -130,6 +95,13 @@ const cityPosts: Blog[] = [
     publishedAt: "2026-04-24",
   },
   {
+    slug: "kish-dolphin-park",
+    title: "پارک دلفین کیش کجاست | آدرس و قیمت بلیط + عکس",
+    thumbnail: "/images/blogs/kish.jpg",
+    readingTime: "۲ اردیبهشت ۱۴۰۵",
+    publishedAt: "2026-04-22",
+  },
+   {
     slug: "kish-dolphin-park",
     title: "پارک دلفین کیش کجاست | آدرس و قیمت بلیط + عکس",
     thumbnail: "/images/blogs/kish.jpg",
