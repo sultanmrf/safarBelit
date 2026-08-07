@@ -22,7 +22,6 @@ const { isLoading } = useLoading();
 </script>
 
 <style scoped>
-@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@700;900&display=swap");
 
 .loader {
   display: grid;

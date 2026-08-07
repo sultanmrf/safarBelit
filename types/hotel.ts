@@ -11,11 +11,16 @@ export interface Hotel extends BaseEntity {
   description?: string;
   isAvailable?: boolean;
   location?: HotelLocation;
+  foodMenuType?: FoodMenuType;
+  roomCount?: number;
+  floorCount?: number;
   video?: string;
   videoPoster?: string;
   createdAt?: Date;
   updatedAt?: Date;
 }
+
+export type FoodMenuType = "انتخابی" | "سلف سرویس" | "بوفه";
 
 export interface HotelFacility {
   id: number;

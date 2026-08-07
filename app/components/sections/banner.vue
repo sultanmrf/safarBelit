@@ -1,5 +1,5 @@
 <template>
-  <section class="section-banner-mobile">
+  <section class="section-banner-mobile ">
     <SwiperBaseSlider
       :items="banners"
       :pagination="{ clickable: true }"
@@ -20,7 +20,10 @@
             :src="item.image"
             :alt="item.alt || 'بنر تبلیغاتی'"
             height="170"
+            preload 
             loading="eager"
+            fetchpriority="high"
+              decoding="async"
             class="w-full h-full max-h-100 object-cover rounded-3xl"
           />
         </ULink>

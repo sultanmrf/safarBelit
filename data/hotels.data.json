@@ -26,8 +26,8 @@
       "/uploads/hotels/880ef800-c918-4a5f-92f1-fc80160419ce.webp",
       "/uploads/hotels/23cd8971-bca7-44fd-ac15-8f447dce93d0.webp"
     ],
-    "price": 989000,
-    "discountPrice": 889000,
+    "price": 1199000,
+    "discountPrice": 899000,
     "rating": 4.9,
     "reviewCount": 5,
     "city": "mashhad",
@@ -139,10 +139,13 @@
         }
       ]
     },
-    "discountPercentage": 10,
+    "discountPercentage": 25,
     "video": "",
     "videoPoster": "",
-    "citySlug": ""
+    "citySlug": "",
+    "foodMenuType": "بوفه",
+    "roomCount": 6,
+    "floorCount": 10
   },
   {
     "id": 3,
@@ -206,8 +209,8 @@
       "/uploads/hotels/81eeb881-aee5-4e2a-b921-a456a53a33c5.webp",
       "/uploads/hotels/2dda67d9-c7b1-4e0f-97e8-2cdde1b4bc74.webp"
     ],
-    "price": 1189000,
-    "discountPrice": 1089000,
+    "price": 1399000,
+    "discountPrice": 1099000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -326,9 +329,13 @@
       "mapLink": "",
       "distances": []
     },
-    "discountPercentage": 8,
+    "discountPercentage": 21,
     "video": "",
-    "videoPoster": ""
+    "videoPoster": "",
+    "citySlug": "",
+    "foodMenuType": "انتخابی",
+    "roomCount": 1,
+    "floorCount": 1
   },
   {
     "id": 4,
@@ -372,8 +379,8 @@
       "/uploads/hotels/5e281137-c66d-4fbd-b631-45a99e9fed52.webp",
       "/uploads/hotels/94e29d88-99da-4538-82bf-8ef69c3afc72.webp"
     ],
-    "price": 1189000,
-    "discountPrice": 1089000,
+    "price": 1399000,
+    "discountPrice": 1099000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -521,9 +528,13 @@
         }
       ]
     },
-    "discountPercentage": 8,
+    "discountPercentage": 21,
     "video": "",
-    "videoPoster": ""
+    "videoPoster": "",
+    "citySlug": "",
+    "foodMenuType": "انتخابی",
+    "roomCount": 1,
+    "floorCount": 1
   },
   {
     "id": 5,
@@ -548,8 +559,8 @@
       "/uploads/hotels/dc375fd1-69ba-4a53-a234-5be05897af3c.webp",
       "/uploads/hotels/5b4a17d7-bf9e-4858-96d0-66529df112f7.webp"
     ],
-    "price": 689000,
-    "discountPrice": 489000,
+    "price": 799000,
+    "discountPrice": 499000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -661,9 +672,13 @@
         }
       ]
     },
-    "discountPercentage": 29,
+    "discountPercentage": 38,
     "video": "",
-    "videoPoster": ""
+    "videoPoster": "",
+    "citySlug": "",
+    "foodMenuType": "انتخابی",
+    "roomCount": 1,
+    "floorCount": 1
   },
   {
     "id": 6,
@@ -681,8 +696,8 @@
       "/uploads/hotels/2e6ee744-8847-4839-8db3-5ad3dfacb46b.webp",
       "/uploads/hotels/540c1b97-2aeb-4d28-9093-33680e0ba925.webp"
     ],
-    "price": 1449000,
-    "discountPrice": 1349000,
+    "price": 1659000,
+    "discountPrice": 1359000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -818,9 +833,13 @@
         }
       ]
     },
-    "discountPercentage": 7,
+    "discountPercentage": 18,
     "video": "",
-    "videoPoster": ""
+    "videoPoster": "",
+    "citySlug": "",
+    "foodMenuType": "انتخابی",
+    "roomCount": 1,
+    "floorCount": 1
   },
   {
     "id": 7,
@@ -841,9 +860,9 @@
       "/uploads/hotels/10067916-5ef5-4dce-881d-3f65f506a500.jpg",
       "/uploads/hotels/4af5ffb7-2326-4dfa-aa43-b85b50086216.jpg"
     ],
-    "price": 489000,
-    "discountPrice": 389000,
-    "discountPercentage": 20,
+    "price": 699000,
+    "discountPrice": 399000,
+    "discountPercentage": 43,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -952,6 +971,190 @@
           "distance": 0,
           "distanceUnit": "متر",
           "time": 2,
+          "timeUnit": "دقیقه",
+          "transportType": "walking"
+        }
+      ]
+    },
+    "citySlug": "",
+    "foodMenuType": "انتخابی",
+    "roomCount": 1,
+    "floorCount": 1
+  },
+  {
+    "id": 8,
+    "slug": "arzanhotel",
+    "createdAt": "2026-07-28T18:44:31.810Z",
+    "title": "هتل آپارتمان ارزان مشهد",
+    "description": "هتل آپارتمان ارزان نزدیک حرم\n\nاگر به دنبال هتل آپارتمان ارزان نزدیک حرم امام رضا (ع) هستید که هم از نظر قیمت مقرون‌به‌صرفه باشد و هم دسترسی آسانی به بارگاه مطهر داشته باشد، این اقامتگاه می‌تواند یکی از بهترین انتخاب‌های شما در مشهد باشد. فاصله بسیار کم تا حرم امام رضا (ع) باعث می‌شود بدون نیاز به صرف زمان و هزینه زیاد برای رفت‌وآمد، در کوتاه‌ترین زمان به زیارت مشرف شوید.\n\nاین هتل آپارتمان نزدیک حرم با ارائه قیمت‌های اقتصادی، گزینه‌ای مناسب برای خانواده‌ها، زائران و افرادی است که به دنبال اقامتی باکیفیت و در عین حال ارزان در مشهد هستند. اتاق‌های هتل به‌تازگی بازسازی شده‌اند و با فضایی تمیز، نوسازی‌شده و امکانات مناسب، اقامتی راحت و دلنشین را برای مهمانان فراهم می‌کنند.\n\nوجود لابی و آسانسور از دیگر امکانات این هتل آپارتمان است که رفاه بیشتری را برای مسافران، به‌ویژه سالمندان و خانواده‌های دارای کودک، فراهم می‌کند.\n\nاگر قصد رزرو هتل آپارتمان ارزان نزدیک حرم امام رضا را دارید و می‌خواهید علاوه بر صرفه‌جویی در هزینه اقامت، در فاصله‌ای نزدیک به حرم مطهر اقامت داشته باشید، این هتل با اتاق‌های بازسازی‌شده، امکانات مناسب و قیمت اقتصادی، انتخابی ایده‌آل برای سفر به مشهد خواهد بود.\n",
+    "thumbnail": "/uploads/hotels/712a0855-6767-4fbb-9a9c-dc8912b12e55.webp",
+    "types": "hotel-apartment",
+    "gallery": [
+      "/uploads/hotels/655df896-f4bb-4e77-9ffd-8dc4ab9cbfeb.webp",
+      "/uploads/hotels/233eb6e2-29b7-40ae-9122-fc06b8c9adc2.webp",
+      "/uploads/hotels/d0cd545e-ed41-4069-b7ee-7fffdab50256.webp",
+      "/uploads/hotels/6bdcda1e-1f3f-4f66-a40e-ac10a69c064a.webp",
+      "/uploads/hotels/01425ac2-988c-4e45-99a3-399571686387.webp",
+      "/uploads/hotels/6af2fbaa-e3ba-40ed-a6c0-5121662c7fec.webp",
+      "/uploads/hotels/b165b64b-6fe9-4ac1-9547-e2eb2ce974fa.webp",
+      "/uploads/hotels/4265ac19-c099-4e30-b169-76b8ca9b1e3f.webp",
+      "/uploads/hotels/a3f2fa65-22c9-48ec-a24c-68a3af9ba7f8.webp",
+      "/uploads/hotels/1ddc8667-78c5-444c-9696-f73eeef34b4f.webp",
+      "/uploads/hotels/d2f3c0c8-e26b-438d-b7a1-75389df4257a.webp",
+      "/uploads/hotels/6f197dcb-1b86-43e2-9e58-2a5b76347185.webp",
+      "/uploads/hotels/de5127c9-249a-4a6b-9305-7954ef355f61.webp",
+      "/uploads/hotels/4eeb63c4-85d4-40db-8be8-da4be6732544.webp",
+      "/uploads/hotels/f0f6b39d-2f2c-4c32-995d-f3137e4a1d24.webp",
+      "/uploads/hotels/e2ea736f-9073-489f-983d-94cc6797ac9a.webp",
+      "/uploads/hotels/b89ba92a-160b-4bae-b009-e0200967d019.webp",
+      "/uploads/hotels/0a52fb0f-2d51-4efc-9e43-9997731ef2f7.webp",
+      "/uploads/hotels/230f01fc-f6aa-46ec-970e-c87d7c4a60c5.webp",
+      "/uploads/hotels/5f894dc8-52f1-44d8-a460-cb6d14741615.webp",
+      "/uploads/hotels/76cd2eec-f51c-47cc-8730-14e6d8414856.webp",
+      "/uploads/hotels/fed6e30d-8333-4388-b89a-9a94d71eb73b.webp",
+      "/uploads/hotels/f885ab8a-0d59-4dbb-bd84-6bde06eaccf8.webp",
+      "/uploads/hotels/f87aa746-f454-4f6a-8591-a260c80c7aea.webp",
+      "/uploads/hotels/2f5574e7-227f-4f0a-ac54-baf4afefaab8.webp",
+      "/uploads/hotels/276a1278-4979-45f9-bbbe-b05ca1a508e7.webp",
+      "/uploads/hotels/bce863f0-d796-4b37-972a-7cf0326ce611.webp",
+      "/uploads/hotels/3fed7e2e-35df-43f9-9206-78e01963d121.webp",
+      "/uploads/hotels/7716978e-76be-451d-ad4c-58dba60afb28.webp",
+      "/uploads/hotels/c0c75444-6b77-4825-92a5-f6e9325a8e2d.webp",
+      "/uploads/hotels/72f067e3-dbc4-4be8-b276-86f37d771d1a.webp"
+    ],
+    "price": 1599000,
+    "discountPrice": 1299000,
+    "discountPercentage": 19,
+    "rating": 5,
+    "reviewCount": 5,
+    "city": "mashhad",
+    "citySlug": "",
+    "stars": 0,
+    "foodMenuType": "سفارشی",
+    "roomCount": 16,
+    "floorCount": 4,
+    "amenities": [
+      {
+        "id": 1785264191250,
+        "title": "لابی",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1785264192494,
+        "title": "آسانسور",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1785264192998,
+        "title": "تلویزیون",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1785264193154,
+        "title": "یخچال",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1785264193312,
+        "title": "اجاق گاز",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1785264193464,
+        "title": "سینک ظرفشویی",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1785264193634,
+        "title": "اسپیلت",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1785264193794,
+        "title": "شوفاژ",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1785264193960,
+        "title": "وسایل پخت و پز",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1785264194092,
+        "title": "جاکفشی",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1785264248738,
+        "title": "حمام و سرویس بهداشتی",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1785265220419,
+        "title": "پذیرش 24ساعته",
+        "icon": "",
+        "type": "hotel"
+      }
+    ],
+    "checkInTime": "14:00",
+    "checkOutTime": "12:00",
+    "video": "",
+    "videoPoster": "",
+    "isAvailable": true,
+    "location": {
+      "address": "مشهد، خیابان امام رضا، امام رضا 5",
+      "latitude": 36.282682,
+      "longitude": 59.60706,
+      "mapLink": "",
+      "distances": [
+        {
+          "landmark": "حرم امام رضا",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 5,
+          "timeUnit": "دقیقه",
+          "transportType": "walking"
+        },
+        {
+          "landmark": "ترمینال",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 11,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        },
+        {
+          "landmark": "فرودگاه",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 16,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        },
+        {
+          "landmark": "راه آهن",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 16,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        },
+        {
+          "landmark": "بازار رضا",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 4,
           "timeUnit": "دقیقه",
           "transportType": "walking"
         }
