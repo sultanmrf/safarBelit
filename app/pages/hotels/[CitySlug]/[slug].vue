@@ -20,7 +20,7 @@
     <HotelNavbar :sections="navSections" gallery-id="gallery" />
 
     <div class="px-4 lg:px-0 space-y-12 order-4 mt-5 mt-md-10">
-      <div class="grid grid-cols-12 gap-8 gap-md-4">
+      <div class="grid grid-cols-12 space-y-8 md:space-y-0 md:gap-4">
         <div class="col-span-12 md:col-span-8">
           <section class="section-about flex flex-col gap-1 order-3 md:order-1">
             <div class="section-about__starRating flex items-center gap-2">

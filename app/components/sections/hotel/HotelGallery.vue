@@ -184,16 +184,6 @@
         </a>
       </div>
     </div>
-
-    <div class="hidden">
-      <a
-        v-for="(img, index) in remainingImages"
-        :key="`hidden-${index}`"
-        :href="img"
-        data-fancybox="hotel-gallery"
-        :data-caption="`${hotel?.title} - تصویر ${index + 6}`"
-      ></a>
-    </div>
   </div>
 </template>
 
