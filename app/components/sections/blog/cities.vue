@@ -39,7 +39,7 @@
         </article>
       </div>
 
-      <ul class="col-span-12 lg:col-span-6 list-none ms-5 space-y-3">
+      <ul class="col-span-12 lg:col-span-6 list-none ms-0 lg:ms-5 space-y-3">
         <li v-for="post in cityPosts" :key="post.slug">
           <article
             class="flex bg-white rounded-xl overflow-hidden transition-all duration-200">

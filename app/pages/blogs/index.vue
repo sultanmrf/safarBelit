@@ -121,7 +121,7 @@ const sliderBreakpoints = {
 
     <SectionsBlogCities />
 
-    <div
+    <!-- <div
       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8 justify-start mt-5"
     >
       <BlogCardSkeleton v-if="pending" v-for="n in 6" :key="n" />
@@ -144,5 +144,6 @@ const sliderBreakpoints = {
         v-bind="mapBlogCard(blog)"
       />
     </div>
-  </div>
+  -->
+  </div> 
 </template>

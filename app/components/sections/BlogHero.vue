@@ -2,15 +2,10 @@
   <section
     class="section-hero relative mb-10 rounded-2xl overflow-hidden bg-gradient-to-br from-primary/90 via-primary/70 to-secondary/60 min-h-[300px] md:min-h-[420px] flex items-center"
   >
-    <NuxtImg
-      src="/images/banners/site-main-banner.webp"
-      alt="مجله سفربلیط"
-      format="webp"
-      class="absolute inset-0 w-full h-full object-cover opacity-20"
-    />
-
+  
+  
     <div
-      class="relative z-10 w-full flex flex-col items-center text-center px-5 py-12 md:py-16 gap-5 md:gap-7"
+      class="relative z-1 w-full flex flex-col items-center text-center px-5 py-12 md:py-16 gap-5 md:gap-7"
     >
       <div class="flex flex-col gap-2">
         <h1
