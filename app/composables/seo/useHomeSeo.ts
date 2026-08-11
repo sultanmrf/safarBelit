@@ -8,21 +8,21 @@ export const useHomeSeo = () => {
   const seoUrl = "https://safarbelit.ir/";
 
   const seoKeywords =
-    "رزرو هتل، اجاره ویلا، تور، هتل مشهد، هتل تهران، هتل کیش، هتل شیراز، هتل قشم، سفربلیط";
+    "رزرو هتل، اجاره ویلا، تور، هتل مشهد، هتل تهران، هتل کیش، هتل شیراز، هتل قشم، سفر بلیط";
 
   const setupSeo = () => {
     useSeoMeta({
       title: seoTitle,
       description: seoDescription,
-      ogTitle: "سفربلیط | رزرو هتل، تور و اجاره ویلا در ایران",
+      ogTitle: "سفر بلیط | رزرو هتل، تور و اجاره ویلا در ایران",
       ogDescription: seoDescription,
       ogImage: seoImage,
       ogUrl: seoUrl,
       ogType: "website",
-      ogSiteName: "سفربلیط",
+      ogSiteName: "سفر بلیط",
       ogLocale: "fa_IR",
       twitterCard: "summary_large_image",
-      twitterTitle: "سفربلیط | رزرو هتل، تور و اجاره ویلا در ایران",
+      twitterTitle: "سفر بلیط | رزرو هتل، تور و اجاره ویلا در ایران",
       twitterDescription: seoDescription,
       twitterImage: seoImage,
       robots: "index, follow",

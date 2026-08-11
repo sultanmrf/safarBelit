@@ -20,7 +20,7 @@ export interface Hotel extends BaseEntity {
   updatedAt?: Date;
 }
 
-export type FoodMenuType = "انتخابی" | "سلف سرویس" | "بوفه";
+export type FoodMenuType = "انتخابی" | "سلف سرویس" | "بوفه" | "صبحانه" | "بدون غذا";
 
 export interface HotelFacility {
   id: number;

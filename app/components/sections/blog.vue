@@ -1,7 +1,7 @@
 <template>
   <section class="section-blog flex flex-col gap-4 mb-8">
     <div class="flex items-center justify-between px-1">
-      <h2 class="text-xl font-bold text-gray-900">مجله سفربلیط</h2>
+      <h2 class="text-xl font-bold text-gray-900">مجله سفر بلیط</h2>
       <ULink to="/blogs" class="text-sm text-primary hover:underline">
         مشاهده همه
       </ULink>

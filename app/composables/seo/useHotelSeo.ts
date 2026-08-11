@@ -4,7 +4,7 @@ export const useHotelSeo = (hotel: Ref<any>, slug: Ref<string>) => {
     const hotelName = hotel.value.title;
     const stars = hotel.value.stars ? `${hotel.value.stars} ستاره` : "";
     const city = hotel.value.location?.city || "";
-    return `رزرو ${hotelName} ${stars} ${city} | سفر بلیط`;
+    return `رزرو ${hotelName} ${stars} ${city}`;
   });
 
   const seoDescription = computed(() => {

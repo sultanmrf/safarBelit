@@ -10,7 +10,7 @@
     <template #content>
       <div class="p-6 w-full" dir="rtl">
         <div class="flex items-center justify-between mb-5">
-          <h2 class="text-lg font-bold text-gray-800">جستجو در سفربلیط</h2>
+          <h2 class="text-lg font-bold text-gray-800">جستجو در سفر بلیط</h2>
           <IconsXmark
             v-if="query"
             size="sm"

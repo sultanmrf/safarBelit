@@ -2,7 +2,11 @@
   <div class="py-8">
     <div class="flex justify-between items-center mb-6">
       <h1 class="text-2xl font-bold">مدیریت هتل‌ها</h1>
-      <UButton icon="i-heroicons-plus" color="primary" @click="openCreateModal">
+      <UButton
+        icon="i-heroicons-plus"
+        color="primary"
+        @click="navigateTo('/admin/hotels/create')"
+      >
         افزودن هتل جدید
       </UButton>
     </div>
@@ -65,7 +69,7 @@
             size="sm"
             color="neutral"
             variant="soft"
-            @click="openEditModal(row.original)"
+            @click="navigateTo(`/admin/hotels/${row.original.id}/edit`)"
           />
           <UButton
             icon="i-heroicons-trash"
@@ -79,36 +83,11 @@
       </template>
     </UTable>
 
-    <ClientOnly>
-      <UModal
-        v-model:open="isModalOpen"
-        :ui="{
-          content: 'max-h-[90vh] max-w-[60rem] overflow-y-auto',
-          body: 'overflow-visible',
-        }"
-      >
-        <template #content>
-          <div class="p-6">
-            <h2 class="text-xl font-bold mb-4">
-              {{ editingHotel ? "ویرایش هتل" : "افزودن هتل جدید" }}
-            </h2>
-            <HotelForm
-              v-if="isModalOpen"
-              :hotel="editingHotel"
-              @submit="handleSubmit"
-              @cancel="closeModal"
-            />
-          </div>
-        </template>
-      </UModal>
-    </ClientOnly>
-
     <UNotifications />
   </div>
 </template>
 
 <script setup lang="ts">
-import HotelForm from "~/components/dashboard/forms/HotelForm.vue";
 import type { Hotel } from "~~/types/hotel";
 
 definePageMeta({ layout: "admin" });
@@ -141,10 +120,7 @@ const cityFilterItems = [
 const toast = useToast();
 const hotels = ref<Hotel[]>([]);
 const loading = ref(false);
-const submitting = ref(false);
 const deletingId = ref<number | null>(null);
-const isModalOpen = ref(false);
-const editingHotel = ref<Hotel | null>(null);
 const filterCity = ref("all");
 
 const filteredHotels = computed(() => {
@@ -167,67 +143,6 @@ const fetchHotels = async () => {
     console.error("خطا در دریافت هتل‌ها:", error);
   } finally {
     loading.value = false;
-  }
-};
-
-const openCreateModal = () => {
-  editingHotel.value = null;
-  isModalOpen.value = true;
-};
-
-const openEditModal = (hotel: Hotel) => {
-  editingHotel.value = { ...hotel };
-  isModalOpen.value = true;
-};
-
-const closeModal = () => {
-  isModalOpen.value = false;
-  editingHotel.value = null;
-};
-
-const handleSubmit = async (hotelData: Hotel) => {
-  if (submitting.value) return;
-
-  submitting.value = true;
-  try {
-    if (editingHotel.value?.id) {
-      await $fetch(`/api/dashboard/hotels/${editingHotel.value.id}`, {
-        method: "PUT",
-        body: hotelData,
-      });
-
-      toast.add({
-        title: "موفقیت",
-        description: "هتل با موفقیت ویرایش شد",
-        color: "success",
-        icon: "i-heroicons-check-circle",
-      });
-    } else {
-      await $fetch("/api/dashboard/hotels", {
-        method: "POST",
-        body: hotelData,
-      });
-
-      toast.add({
-        title: "موفقیت",
-        description: "هتل با موفقیت اضافه شد",
-        color: "success",
-        icon: "i-heroicons-check-circle",
-      });
-    }
-
-    await fetchHotels();
-    closeModal();
-  } catch (error) {
-    toast.add({
-      title: "خطا",
-      description: "خطا در ذخیره اطلاعات هتل",
-      color: "error",
-      icon: "i-heroicons-x-circle",
-    });
-    console.error("خطا در ذخیره هتل:", error);
-  } finally {
-    submitting.value = false;
   }
 };
 

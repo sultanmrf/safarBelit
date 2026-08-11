@@ -24,7 +24,7 @@ export const useCitySeo = (citySlug: Ref<string>) => {
 
   const seoDescription = computed(
     () =>
-      `رزرو آنلاین هتل در ${currentCity.value.name} با بهترین قیمت و تخفیف ویژه. مقایسه امکانات، قیمت و موقعیت هتل‌های ${currentCity.value.name}. انتخاب و رزرو آسان هتل ${currentCity.value.name} در سفربلیط`,
+      `رزرو آنلاین هتل در ${currentCity.value.name} با بهترین قیمت و تخفیف ویژه. مقایسه امکانات، قیمت و موقعیت هتل‌های ${currentCity.value.name}. انتخاب و رزرو آسان هتل ${currentCity.value.name} در سفر بلیط`,
   );
 
   const seoImage = computed(
@@ -52,7 +52,7 @@ export const useCitySeo = (citySlug: Ref<string>) => {
     useSeoMeta({
       title: seoTitle,
       description: seoDescription,
-      ogTitle: computed(() => `رزرو هتل ${currentCity.value.name} | سفربلیط`),
+      ogTitle: computed(() => `رزرو هتل ${currentCity.value.name} | سفر بلیط`),
       ogDescription: computed(
         () =>
           `بهترین هتل‌های ${currentCity.value.name} با قیمت مناسب و امکانات کامل. رزرو آنلاین و آسان`,
@@ -60,11 +60,11 @@ export const useCitySeo = (citySlug: Ref<string>) => {
       ogImage: seoImage,
       ogUrl: seoUrl,
       ogType: "website",
-      ogSiteName: "سفربلیط",
+      ogSiteName: "سفر بلیط",
       ogLocale: "fa_IR",
       twitterCard: "summary_large_image",
       twitterTitle: computed(
-        () => `رزرو هتل ${currentCity.value.name} | سفربلیط`,
+        () => `رزرو هتل ${currentCity.value.name} | سفر بلیط`,
       ),
       twitterDescription: computed(
         () =>

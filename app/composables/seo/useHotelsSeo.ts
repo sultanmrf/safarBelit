@@ -2,7 +2,7 @@ export const useHotelsSeo = () => {
   const seoTitle = "رزرو هتل در ایران | جستجو و مقایسه قیمت هتل";
 
   const seoDescription =
-    "رزرو آنلاین هتل در تمام شهرهای ایران با بهترین قیمت. مقایسه هتل‌ها براساس امکانات، موقعیت و نظرات کاربران. تخفیف ویژه رزرو هتل در سفربلیط";
+    "رزرو آنلاین هتل در تمام شهرهای ایران با بهترین قیمت. مقایسه هتل‌ها براساس امکانات، موقعیت و نظرات کاربران. تخفیف ویژه رزرو هتل در سفر بلیط";
 
   const seoImage = "https://safarbelit.ir/images/og-hotels.jpg";
   const seoUrl = "https://safarbelit.ir/hotels";
@@ -19,16 +19,16 @@ export const useHotelsSeo = () => {
     useSeoMeta({
       title: seoTitle,
       description: seoDescription,
-      ogTitle: "رزرو هتل در ایران | سفربلیط",
+      ogTitle: "رزرو هتل در ایران | سفر بلیط",
       ogDescription:
         "رزرو آنلاین هتل در تمام شهرهای ایران با بهترین قیمت و تخفیف ویژه. مقایسه امکانات و قیمت هتل‌ها",
       ogImage: seoImage,
       ogUrl: seoUrl,
       ogType: "website",
-      ogSiteName: "سفربلیط",
+      ogSiteName: "سفر بلیط",
       ogLocale: "fa_IR",
       twitterCard: "summary_large_image",
-      twitterTitle: "رزرو هتل در ایران | سفربلیط",
+      twitterTitle: "رزرو هتل در ایران | سفر بلیط",
       twitterDescription:
         "رزرو آنلاین هتل در تمام شهرهای ایران با بهترین قیمت و تخفیف ویژه",
       twitterImage: seoImage,

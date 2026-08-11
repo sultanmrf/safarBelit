@@ -2,12 +2,12 @@ import type { Blog } from "~~/types/blog"
 
 export const useBlogSeo = (blog: Ref<Blog | null>, slug: Ref<string>) => {
   const seoTitle = computed(() => {
-    if (!blog.value) return "مجله سفربلیط"
-    return `${blog.value.title} | مجله سفربلیط`
+    if (!blog.value) return "مجله سفر بلیط"
+    return `${blog.value.title} | مجله سفر بلیط`
   })
 
   const seoDescription = computed(() => {
-    if (!blog.value) return "مقالات سفر و گردشگری در سفربلیط"
+    if (!blog.value) return "مقالات سفر و گردشگری در سفر بلیط"
     return blog.value.excerpt?.substring(0, 160) ?? blog.value.title
   })
 
@@ -30,7 +30,7 @@ export const useBlogSeo = (blog: Ref<Blog | null>, slug: Ref<string>) => {
 
   const breadcrumbItems = computed(() => [
     { label: "خانه", to: "/" },
-    { label: "مجله سفربلیط", to: "/blogs" },
+    { label: "مجله سفر بلیط", to: "/blogs" },
     { label: blog.value?.title ?? "مقاله", to: `/blogs/${slug.value}` },
   ])
 

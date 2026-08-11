@@ -52,24 +52,6 @@
           <span>اتاق‌ها</span>
         </NuxtLink>
 
-        <NuxtLink
-          to="/admin/guests"
-          class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition"
-          active-class="bg-blue-50 text-blue-600 font-semibold"
-        >
-          <UIcon name="i-heroicons-users" class="w-5 h-5" />
-          <span>میهمانان</span>
-        </NuxtLink>
-
-        <NuxtLink
-          to="/admin/reports"
-          class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition"
-          active-class="bg-blue-50 text-blue-600 font-semibold"
-        >
-          <UIcon name="i-heroicons-document-chart-bar" class="w-5 h-5" />
-          <span>گزارش‌ها</span>
-        </NuxtLink>
-
         <UDivider class="my-4" />
 
         <button

@@ -17,8 +17,8 @@
             />
           </div>
           <p class="text-md leading-6 font-medium">
-            سفربلیط فعالیت خود را به عنوان سامانه ای آنلاین برای رزرو هتل، تور و
-            ویلا آغاز کرده است؛ تیم کارشناسان حرفه ای سفربلیط آماده‌اند تا شما
+            سفر بلیط فعالیت خود را به عنوان سامانه ای آنلاین برای رزرو هتل، تور و
+            ویلا آغاز کرده است؛ تیم کارشناسان حرفه ای سفر بلیط آماده‌اند تا شما
             را در تمام مراحل سفر همراهی کنند.
           </p>
         </div>
@@ -52,7 +52,7 @@
       >
          <div class="flex flex-col md:flex-col items-center gap-4">
           <span class="text-md font-bold"
-            >سفربلیط را در شبکه‌های اجتماعی دنبال کنید:</span
+            >سفر بلیط را در شبکه‌های اجتماعی دنبال کنید:</span
           >
 
           <div class="flex items-center gap-3">
@@ -97,7 +97,7 @@
 
       <div class="text-center pt-2">
         <p class="text-[12px] text-gray-500">
-          کلیه حقوق وب‌سایت محفوظ و متعلق به شرکت سفربلیط می‌باشد.
+          کلیه حقوق وب‌سایت محفوظ و متعلق به شرکت سفر بلیط می‌باشد.
         </p>
       </div>
     </div>
@@ -166,7 +166,7 @@ const footerCols = [
         class: "opacity-50 pointer-events-none cursor-not-allowed",
       },
       {
-        title: "چگونه به سفربلیط اعتماد کنیم؟",
+        title: "چگونه به سفر بلیط اعتماد کنیم؟",
         link: "/help/trust",
         class: "opacity-50 pointer-events-none cursor-not-allowed",
       },

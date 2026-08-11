@@ -14,8 +14,8 @@ export default defineNuxtConfig({
         { name: "theme-color", content: "#192aea" },
 
         { name: "robots", content: "index, follow" },
-        { name: "apple-mobile-web-app-title", content: "سفربلیط" },
-        { name: "application-name", content: "سفربلیط" },
+        { name: "apple-mobile-web-app-title", content: "سفر بلیط" },
+        { name: "application-name", content: "سفر بلیط" },
       ],
 
       link: [
@@ -42,7 +42,7 @@ export default defineNuxtConfig({
           href: "/images/favicon/apple-touch-icon.png",
         },
       ],
-      titleTemplate: "%s | سفربلیط",
+      titleTemplate: "%s | سفر بلیط",
     },
   },
     routeRules: {

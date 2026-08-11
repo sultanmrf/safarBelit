@@ -11,7 +11,7 @@
         <h1
           class="text-white text-2xl md:text-4xl lg:text-5xl font-bold leading-tight"
         >
-          مجله سفربلیط
+          مجله سفر بلیط
         </h1>
         <p class="text-white/80 text-sm md:text-base lg:text-lg max-w-lg">
           راهنمای سفر، جاذبه‌های گردشگری و نکات کاربردی برای برنامه‌ریزی یک سفر
