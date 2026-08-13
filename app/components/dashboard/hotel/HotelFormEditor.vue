@@ -146,7 +146,6 @@ const submit = async () => {
 
     navigateTo("/admin/hotels");
   } catch (err) {
-    console.error("خطا در ذخیره هتل:", err);
     toast.add({
       title: "خطا",
       description: "خطا در ذخیره اطلاعات هتل",

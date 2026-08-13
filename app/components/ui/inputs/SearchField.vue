@@ -69,7 +69,7 @@ let errorClass = "border border-red-600 placeholder:text-[12px]";
           placeholder: 'انتخاب شهر یا هتل',
         }"
         :class="[
-          'h-14 w-full text-xs rounded-xl px-3 justify-end pe-3',
+          'h-14 w-full text-xs rounded-xl px-3 pe-3',
           'bg-[#F9FAFC]',
           'focus:outline-none',
           inputClass,

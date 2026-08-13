@@ -18,6 +18,7 @@
           :step="100000"
           size="lg"
           class="price-slider"
+          dir="ltr"
         />
       </div>
 
@@ -104,9 +105,7 @@ const applyPricin = () => {
 </script>
 
 <style scoped>
-.dir-rtl {
-  direction: rtl;
-}
+
 
 :deep(.price-slider) {
   --ui-primary: #3b82f6;

@@ -1,5 +1,5 @@
 <template>
-  <UApp class="relative h-screen w-full bg-primary overflow-x-hidden">
+  <UApp class="relative h-screen w-full bg-primary overflow-x-hidden" dir="rtl">
     <Loading v-if="isLoading" />
     <NuxtLayout>
       <NuxtPage />

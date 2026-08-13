@@ -26,21 +26,12 @@
         </NuxtLink>
 
         <NuxtLink
-          to="/admin/reservations"
-          class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition"
-          active-class="bg-blue-50 text-blue-600 font-semibold"
-        >
-          <UIcon name="i-heroicons-calendar" class="w-5 h-5" />
-          <span>رزروها</span>
-        </NuxtLink>
-
-        <NuxtLink
           to="/admin/hotels"
           class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition"
           active-class="bg-blue-50 text-blue-600 font-semibold"
         >
           <UIcon name="i-heroicons-building-library" class="w-5 h-5" />
-          <span>هتل‌ها</span>
+          <span>مدیریت هتل ها</span>
         </NuxtLink>
 
         <NuxtLink
@@ -49,7 +40,7 @@
           active-class="bg-blue-50 text-blue-600 font-semibold"
         >
           <UIcon name="i-heroicons-home" class="w-5 h-5" />
-          <span>اتاق‌ها</span>
+          <span>مدیریت اتاق ها</span>
         </NuxtLink>
 
         <UDivider class="my-4" />

@@ -11,9 +11,104 @@
       </UButton>
     </div>
 
-    <div class="mb-4 flex gap-4">
-      <USelect v-model="filterCity" :items="cityFilterItems" class="w-48" />
-    </div>
+    <UCard class="mb-6" :ui="{ body: '!p-0' }">
+      <template #header>
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div
+              class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50 dark:bg-primary-950 text-primary-500"
+            >
+              <UIcon name="i-heroicons-funnel" class="w-5 h-5" />
+            </div>
+            <div>
+              <h2 class="font-semibold text-gray-500 text-lg">جستجوی هتل ها</h2>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <UBadge
+              v-if="activeFilterCount"
+              color="primary"
+              variant="soft"
+              size="sm"
+            >
+              {{ activeFilterCount }} فیلتر فعال
+            </UBadge>
+
+            <UButton
+              :trailing-icon="isFilterOpen ? 'i-heroicons-chevron-up' : 'i-heroicons-chevron-down'"
+              color="neutral"
+              variant="outline"
+              size="lg"
+              @click="isFilterOpen = !isFilterOpen"
+            >
+              
+            </UButton>
+          </div>
+        </div>
+      </template>
+
+      <UCollapsible v-model:open="isFilterOpen" :unmount-on-hide="false">
+        <template #content>
+          <div class="p-4 sm:p-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            
+            <UFormField label="نام هتل" name="filter-title">
+              <UInput
+                v-model="filterTitle"
+                icon="i-heroicons-magnifying-glass"
+                placeholder="جستجوی نام هتل..."
+                class="w-full"
+                size="lg"
+              >         
+              </UInput>
+            </UFormField>
+
+            <UFormField label="اسلاگ" name="filter-slug">
+              <UInput
+                v-model="filterSlug"
+                icon="i-heroicons-link"
+                placeholder="جستجوی اسلاگ..."
+                class="w-full"
+                size="lg"
+              >
+              </UInput>
+            </UFormField>
+
+
+            <UFormField label="شهر" name="filter-city">
+              <USelect
+                v-model="filterCity"
+                :items="cityFilterItems"
+                icon="i-heroicons-map-pin"
+                placeholder="انتخاب شهر..."
+                class="w-full"
+                size="lg"
+              />
+            </UFormField>
+          </div>
+
+          <div
+            class="flex items-center justify-between mt-5 pt-4 border-t border-gray-100 dark:border-gray-800"
+          >
+            <p class="text-sm text-gray-500">
+              {{ filteredHotels.length.toLocaleString("fa-IR") }} هتل یافت شد
+            </p>
+            <UButton
+              v-if="activeFilterCount"
+              icon="i-heroicons-x-mark"
+              color="neutral"
+              variant="outline"
+              size="sm"
+              @click="clearFilters"
+            >
+              پاکسازی فیلترها
+            </UButton>
+          </div>
+          </div>
+        </template>
+      </UCollapsible>
+    </UCard>
 
     <div v-if="loading" class="flex justify-center items-center py-12">
       <UIcon
@@ -22,12 +117,25 @@
       />
     </div>
 
-    <UTable v-else :data="filteredHotels" :columns="columns" class="w-full">
+    <div v-else-if="!filteredHotels.length" class="py-24 text-center space-y-4">
+      <UIcon name="i-heroicons-inbox" class="w-12 h-12 mx-auto text-gray-300" />
+      <p class="text-gray-500">هتلی با این مشخصات یافت نشد</p>
+      <UButton
+        color="neutral"
+        variant="outline"
+        size="sm"
+        @click="clearFilters"
+      >
+        پاکسازی فیلترها
+      </UButton>
+    </div>
+
+    <UTable v-else :data="filteredHotels" :columns="columns" class="w-full bg-white rounded-xl border border-gray-100">
       <template #thumbnail-cell="{ row }">
         <img
           :src="row.original.thumbnail"
           :alt="row.original.title"
-          class="w-16 h-16 object-cover rounded"
+          class="w-16 h-16 object-cover rounded-xl"
         />
       </template>
 
@@ -89,6 +197,7 @@
 
 <script setup lang="ts">
 import type { Hotel } from "~~/types/hotel";
+import { HOTEL_CITIES } from "~/utils/dashboard/hotelOptions";
 
 definePageMeta({ layout: "admin" });
 
@@ -100,6 +209,7 @@ interface TableColumn {
 const columns: TableColumn[] = [
   { accessorKey: "thumbnail", header: "تصویر" },
   { accessorKey: "title", header: "نام هتل" },
+  { accessorKey: "slug", header: "اسلاگ" },
   { accessorKey: "city", header: "شهر" },
   { accessorKey: "stars", header: "ستاره" },
   { accessorKey: "price", header: "قیمت" },
@@ -109,23 +219,41 @@ const columns: TableColumn[] = [
 
 const cityFilterItems = [
   { label: "همه شهرها", value: "all" },
-  { label: "تهران", value: "tehran" },
-  { label: "مشهد", value: "mashhad" },
-  { label: "اصفهان", value: "isfahan" },
-  { label: "شیراز", value: "shiraz" },
-  { label: "کیش", value: "kish" },
-  { label: "تبریز", value: "tabriz" },
+  ...HOTEL_CITIES,
 ];
 
 const toast = useToast();
 const hotels = ref<Hotel[]>([]);
 const loading = ref(false);
 const deletingId = ref<number | null>(null);
+const filterSlug = ref("");
+const filterTitle = ref("");
 const filterCity = ref("all");
+const isFilterOpen = ref(false);
+
+const activeFilterCount = computed(
+  () =>
+    (filterSlug.value ? 1 : 0) +
+    (filterTitle.value ? 1 : 0) +
+    (filterCity.value !== "all" ? 1 : 0),
+);
+
+const clearFilters = () => {
+  filterSlug.value = "";
+  filterTitle.value = "";
+  filterCity.value = "all";
+};
 
 const filteredHotels = computed(() => {
-  if (filterCity.value === "all") return hotels.value;
-  return hotels.value.filter((h) => h.city === filterCity.value);
+  const slug = filterSlug.value.trim().toLowerCase();
+  const title = filterTitle.value.trim().toLowerCase();
+
+  return hotels.value.filter((h) => {
+    if (slug && !h.slug.toLowerCase().includes(slug)) return false;
+    if (title && !h.title.toLowerCase().includes(title)) return false;
+    if (filterCity.value !== "all" && h.city !== filterCity.value) return false;
+    return true;
+  });
 });
 
 const fetchHotels = async () => {
