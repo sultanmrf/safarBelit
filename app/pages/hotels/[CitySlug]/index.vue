@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed, onMounted } from "vue";
 // import BookingSummaryCard from "~/components/cards/BookingSummaryCard.vue";
 import type { Hotel } from "~~/types/hotel";
 import type { HotelFilters } from "~~/types/filter";
@@ -40,14 +39,13 @@ const toHotelFilters = (): HotelFilters => ({
   price_max: filters.price_max ?? undefined,
 });
 
+await fetchHotels(toHotelFilters());
+
 const runSearch = async () => {
   await applyFilters();
   await fetchHotels(toHotelFilters());
 };
 
-onMounted(async () => {
-  await fetchHotels(toHotelFilters());
-});
 
 const hotelTypeLabels: Record<string, string> = {
   apartment: "هتل آپارتمان",
@@ -154,29 +152,16 @@ let banners = [
       </template>
     </UBreadcrumb>
 
-    <SwiperBaseSlider
-      :items="banners"
-      :pagination="{ clickable: true }"
-      :autoplay="{
-        delay: 2500,
-        disableOnInteraction: false,
-      }"
-      :timer="false"
-      :breakpoints="{
+    <SwiperBaseSlider :items="banners" :pagination="{ clickable: true }" :autoplay="{
+      delay: 2500,
+      disableOnInteraction: false,
+    }" :timer="false" :breakpoints="{
         0: { slidesPerView: 1, spaceBetween: 12 },
         768: { slidesPerView: 1, spaceBetween: 12 },
-      }"
-      class="mb-8"
-    >
+      }" class="mb-8">
       <template #default="{ item }">
         <ULink :to="item.link">
-          <video
-            width="400"
-            height="200"
-            autoplay
-            loop
-            class="w-full h-full object-cover rounded-3xl"
-          >
+          <video width="400" height="200" autoplay loop class="w-full h-full object-cover rounded-3xl">
             <source :src="item.src" type="video/webm" />
           </video>
         </ULink>
@@ -186,38 +171,20 @@ let banners = [
 
     <div class="grid grid-cols-12 gap-4 mb-6">
       <aside
-        class="section-sidebar-filter p-2 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-18"
-      >
-        <div
-          class="section-sidebar-filter_header flex flex-col border-b border-gray-1 py-2"
-        >
-          <div
-            class="section-sidebar-filter-header_title flex justify-between items-center"
-          >
+        class="section-sidebar-filter p-2 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-18">
+        <div class="section-sidebar-filter_header flex flex-col border-b border-gray-1 py-2">
+          <div class="section-sidebar-filter-header_title flex justify-between items-center">
             <p>فیلتر های هتل</p>
 
-            <UButton
-              v-if="selectedFilterChips.length"
-              variant="ghost"
-              color="error"
-              @click="handleResetFilters"
-            >
+            <UButton v-if="selectedFilterChips.length" variant="ghost" color="error" @click="handleResetFilters">
               لغو فیلتر ها
             </UButton>
           </div>
 
-          <div
-            v-if="selectedFilterChips.length"
-            class="section-sidebar-filter-header__result__filter w-full gap-2 flex flex-wrap mt-3"
-          >
-            <UButton
-              v-for="chip in selectedFilterChips"
-              :key="chip.label"
-              variant="ghost"
-              color="info"
-              class="border border-gray-200 rounded-2xl"
-              @click="chip.onRemove()"
-            >
+          <div v-if="selectedFilterChips.length"
+            class="section-sidebar-filter-header__result__filter w-full gap-2 flex flex-wrap mt-3">
+            <UButton v-for="chip in selectedFilterChips" :key="chip.label" variant="ghost" color="info"
+              class="border border-gray-200 rounded-2xl" @click="chip.onRemove()">
               <span>{{ chip.label }}</span>
               <IconsXmark size="xs" />
             </UButton>
@@ -227,45 +194,27 @@ let banners = [
         <div class="section-sidebar-filter__body">
           <div class="flex h-full flex-col bg-white">
             <div class="min-h-0 flex-1 overflow-y-auto">
-              <UAccordion
-                type="multiple"
-                :items="filterItems"
-                :unmount-on-hide="false"
-                :default-value="openItems"
-                :ui="{
-                  trigger: 'text-base',
-                  body: 'text-base text-muted',
-                }"
-                class="w-full"
-              >
+              <UAccordion type="multiple" :items="filterItems" :unmount-on-hide="false" :default-value="openItems" :ui="{
+                trigger: 'text-base',
+                body: 'text-base text-muted',
+              }" class="w-full">
                 <template #trailing="{ open }">
-                  <IconsArrowDown
-                    :class="[
-                      open ? 'rotate-180' : 'rotate-0',
-                      'transition-transform duration-200 ms-auto',
-                    ]"
-                    size="md"
-                    icon-color="text-gray-2"
-                  />
+                  <IconsArrowDown :class="[
+                    open ? 'rotate-180' : 'rotate-0',
+                    'transition-transform duration-200 ms-auto',
+                  ]" size="md" icon-color="text-gray-2" />
                 </template>
 
                 <template #search>
                   <div class="pb-4">
-                    <FilterContentSearch
-                      v-model="filters.search"
-                      filter-type="filters"
-                      @update:model-value="runSearch"
-                    />
+                    <FilterContentSearch v-model="filters.search" filter-type="filters"
+                      @update:model-value="runSearch" />
                   </div>
                 </template>
 
                 <template #stars>
                   <div class="pb-4">
-                    <FilterContentStarRating
-                      v-model="filters.starRating"
-                      filter-type="filters"
-                      @apply="runSearch"
-                    />
+                    <FilterContentStarRating v-model="filters.starRating" filter-type="filters" @apply="runSearch" />
                   </div>
                 </template>
 
@@ -281,11 +230,8 @@ let banners = [
 
                 <template #price>
                   <div class="pb-4">
-                    <FilterContentPriceRange
-                      v-model="priceRange"
-                      filter-type="filters"
-                      @update:model-value="runSearch"
-                    />
+                    <FilterContentPriceRange v-model="priceRange" filter-type="filters"
+                      @update:model-value="runSearch" />
                   </div>
                 </template>
               </UAccordion>
@@ -294,21 +240,15 @@ let banners = [
         </div>
       </aside>
 
-      <div
-        class="col-span-12 lg:col-span-9 grid gap-4 mb-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-start"
-      >
+      <div class="col-span-12 lg:col-span-9 grid gap-4 mb-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-start">
         <HotelCardSkeleton v-if="pending" v-for="n in 9" :key="n" />
 
         <div v-else-if="error" class="text-red-500">
           خطا در دریافت اطلاعات هتل‌ها
         </div>
 
-        <HotelCardLg
-          v-else
-          v-for="hotel in hotels"
-          :key="(hotel as any).slug ?? (hotel as any).id"
-          v-bind="mapHotelCard(hotel)"
-        />
+        <HotelCardLg v-else v-for="hotel in hotels" :key="(hotel as any).slug ?? (hotel as any).id"
+          v-bind="mapHotelCard(hotel)" :priority="index === 0"/>
       </div>
     </div>
 
@@ -316,9 +256,6 @@ let banners = [
 
     <SectionsBannerFooter />
 
-    <SectionsDescriptionContent
-      :title="content.title"
-      :description="content.descrition"
-    />
+    <SectionsDescriptionContent :title="content.title" :description="content.descrition" />
   </div>
 </template>
