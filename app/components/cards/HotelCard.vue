@@ -11,6 +11,8 @@
         :src="src"
         :alt="title"
         format="webp"
+        loading="lazy"
+        decoding="async"
         class="hotel-card__image absolute inset-0 h-full w-full object-cover scale-110"
       />
     </div>

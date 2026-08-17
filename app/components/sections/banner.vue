@@ -53,13 +53,15 @@
             768: { slidesPerView: 1, spaceBetween: 12 },
           }"
         >
-          <template #default="{ item }">
+          <template #default="{ item, index }">
             <ULink to="/hotels/">
               <NuxtImg
                 :src="item.image"
                 :alt="item.alt || 'بنر تبلیغاتی'"
                 height="170"
+                :fetchpriority="index === 0 ? 'high' : 'auto'"
                 loading="eager"
+                decoding="async"
                 class="w-full h-full max-h-100 object-cover rounded-3xl"
               />
             </ULink>
@@ -70,7 +72,16 @@
       <div
         class="section-banner__secondary relative rounded-2xl overflow-hidden min-h-[200px]"
       >
-        <video autoplay loop muted playsinline class="section-banner__secondary-image absolute inset-0 w-full h-full object-cover">
+        <video
+          ref="videoRef"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="none"
+          poster="/images/banners/site-main-banner.webp"
+          class="section-banner__secondary-image absolute inset-0 w-full h-full object-cover"
+        >
              <source src="/images/banners/banner-tablig.webm" type="video/webm">
        </video>
     
@@ -84,6 +95,8 @@
         <NuxtImg
           src="/images/banners/site-down-banner.webp"
           alt="بنر پایین"
+          loading="lazy"
+          decoding="async"
           class="section-banner__bottom-image absolute inset-0 w-full h-full object-cover"
         />
       </NuxtLink>
@@ -92,6 +105,30 @@
 </template>
 
 <script setup lang="ts">
+const videoRef = ref<HTMLVideoElement | null>(null);
+
+useHead({
+  link: [
+    {
+      rel: "preload",
+      as: "image",
+      href: "/images/banners/site-main-banner.webp",
+      fetchpriority: "high",
+    },
+  ],
+});
+
+useIntersectionObserver(
+  videoRef,
+  ([entry]) => {
+    if (entry.isIntersecting) {
+      videoRef.value?.play();
+    } else {
+      videoRef.value?.pause();
+    }
+  },
+  { threshold: 0.15 },
+);
 let banners = [
   {
     image: "/images/banners/site-main-banner.webp",

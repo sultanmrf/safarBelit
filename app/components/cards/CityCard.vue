@@ -8,6 +8,8 @@
         :src="src"
         :alt="title"
         format="webp"
+        loading="lazy"
+        decoding="async"
         class="w-[100px] h-[130px] md:w-[180px] md:h-[250px] object-cover rounded-xl"
       />
 

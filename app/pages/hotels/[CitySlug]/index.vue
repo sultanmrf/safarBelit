@@ -161,7 +161,7 @@ let banners = [
       }" class="mb-8">
       <template #default="{ item }">
         <ULink :to="item.link">
-          <video width="400" height="200" autoplay loop class="w-full h-full object-cover rounded-3xl">
+          <video width="400" height="200" autoplay loop class="w-full object-cover rounded-3xl h-auto md:h-90">
             <source :src="item.src" type="video/webm" />
           </video>
         </ULink>
