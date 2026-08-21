@@ -26,8 +26,8 @@
       "/uploads/hotels/880ef800-c918-4a5f-92f1-fc80160419ce.webp",
       "/uploads/hotels/23cd8971-bca7-44fd-ac15-8f447dce93d0.webp"
     ],
-    "price": 1199000,
-    "discountPrice": 899000,
+    "price": 1220000,
+    "discountPrice": 998000,
     "rating": 4.9,
     "reviewCount": 5,
     "city": "mashhad",
@@ -139,13 +139,13 @@
         }
       ]
     },
-    "discountPercentage": 25,
+    "discountPercentage": 18,
     "video": "",
     "videoPoster": "",
     "citySlug": "",
     "foodMenuType": "انتخابی",
-    "roomCount": 6,
-    "floorCount": 10
+    "roomCount": 25,
+    "floorCount": 5
   },
   {
     "id": 3,
@@ -209,8 +209,8 @@
       "/uploads/hotels/81eeb881-aee5-4e2a-b921-a456a53a33c5.webp",
       "/uploads/hotels/2dda67d9-c7b1-4e0f-97e8-2cdde1b4bc74.webp"
     ],
-    "price": 1399000,
-    "discountPrice": 1099000,
+    "price": 1620000,
+    "discountPrice": 1399000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -329,7 +329,7 @@
       "mapLink": "",
       "distances": []
     },
-    "discountPercentage": 21,
+    "discountPercentage": 14,
     "video": "",
     "videoPoster": "",
     "citySlug": "",
@@ -379,8 +379,8 @@
       "/uploads/hotels/5e281137-c66d-4fbd-b631-45a99e9fed52.webp",
       "/uploads/hotels/94e29d88-99da-4538-82bf-8ef69c3afc72.webp"
     ],
-    "price": 1399000,
-    "discountPrice": 1099000,
+    "price": 1620000,
+    "discountPrice": 1399000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -528,13 +528,13 @@
         }
       ]
     },
-    "discountPercentage": 21,
+    "discountPercentage": 14,
     "video": "",
     "videoPoster": "",
     "citySlug": "",
     "foodMenuType": "انتخابی",
-    "roomCount": 1,
-    "floorCount": 1
+    "roomCount": 12,
+    "floorCount": 4
   },
   {
     "id": 5,
@@ -559,8 +559,8 @@
       "/uploads/hotels/dc375fd1-69ba-4a53-a234-5be05897af3c.webp",
       "/uploads/hotels/5b4a17d7-bf9e-4858-96d0-66529df112f7.webp"
     ],
-    "price": 799000,
-    "discountPrice": 499000,
+    "price": 920000,
+    "discountPrice": 699000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -672,13 +672,13 @@
         }
       ]
     },
-    "discountPercentage": 38,
+    "discountPercentage": 24,
     "video": "",
     "videoPoster": "",
     "citySlug": "",
     "foodMenuType": "بدون غذا",
-    "roomCount": 1,
-    "floorCount": 1
+    "roomCount": 5,
+    "floorCount": 5
   },
   {
     "id": 6,
@@ -838,8 +838,8 @@
     "videoPoster": "",
     "citySlug": "",
     "foodMenuType": "انتخابی",
-    "roomCount": 1,
-    "floorCount": 1
+    "roomCount": 25,
+    "floorCount": 6
   },
   {
     "id": 7,
@@ -861,8 +861,8 @@
       "/uploads/hotels/4af5ffb7-2326-4dfa-aa43-b85b50086216.jpg"
     ],
     "price": 699000,
-    "discountPrice": 399000,
-    "discountPercentage": 43,
+    "discountPrice": 1499000,
+    "discountPercentage": 114,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -978,8 +978,8 @@
     },
     "citySlug": "",
     "foodMenuType": "انتخابی",
-    "roomCount": 1,
-    "floorCount": 1
+    "roomCount": 12,
+    "floorCount": 4
   },
   {
     "id": 8,
@@ -1022,9 +1022,9 @@
       "/uploads/hotels/c0c75444-6b77-4825-92a5-f6e9325a8e2d.webp",
       "/uploads/hotels/72f067e3-dbc4-4be8-b276-86f37d771d1a.webp"
     ],
-    "price": 1599000,
-    "discountPrice": 1299000,
-    "discountPercentage": 19,
+    "price": 920000,
+    "discountPrice": 699000,
+    "discountPercentage": 24,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
