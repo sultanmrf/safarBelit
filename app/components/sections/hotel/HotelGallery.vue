@@ -26,7 +26,12 @@
         <div
           class="hotel-gallery__overlay absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" v-if="!hotel?.video"></div>
 
-        <div
+
+
+
+
+
+          <div
           class="hotel-gallery__actions absolute top-4 right-4 left-4 flex items-center justify-between"
         >
           <button

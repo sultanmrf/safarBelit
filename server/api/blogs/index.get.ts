@@ -14,7 +14,6 @@ export default defineEventHandler(async (event) => {
   const search = toStr(q.search)
   const category = toStr(q.category)
   const tag = toStr(q.tag)
-  const featured = q.featured !== undefined ? toBool(q.featured) : undefined
   const limit = toNum(q.limit)
 
   let result: Blog[] = await readBlogs()
@@ -34,10 +33,6 @@ export default defineEventHandler(async (event) => {
 
   if (tag) {
     result = result.filter((b) => b.tags?.includes(tag))
-  }
-
-  if (featured === true) {
-    result = result.filter((b) => b.featured)
   }
 
   result = result.sort(

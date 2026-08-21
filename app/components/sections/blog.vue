@@ -45,9 +45,7 @@
 import { getBlogCategoryLabel, getBlogLink } from "~/utils/blog"
 import BlogCardSkeleton from "~/components/skeleton/BlogCardSkeleton.vue"
 
-const { blogs, pending, fetchFeaturedBlogs } = useBlogs()
-
-onMounted(() => fetchFeaturedBlogs(4))
+const { blogs, pending } = useBlogs()
 
 const blogItems = computed(() =>
   blogs.value.map((blog) => ({

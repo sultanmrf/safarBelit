@@ -3,7 +3,7 @@ import path, { dirname } from "path"
 import type { Blog } from "~~/types/blog"
 
 const DATA_PATH = path.join(process.cwd(), "data", "blogs.data.json")
-
+console.log(DATA_PATH);
 export async function readBlogs(): Promise<Blog[]> {
   try {
     const content = await readFile(DATA_PATH, "utf-8")

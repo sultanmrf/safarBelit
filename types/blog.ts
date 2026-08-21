@@ -8,22 +8,23 @@ export interface Blog {
   category?: BlogCategory;
   thumbnail: string;
   readingTime: string;
-  publishedAt: string;
   tags: string[];
-  featured?: boolean;
   seo?: {
     title?: string;
     description?: string;
     keywords?: string[];
     image?: string;
   };
+  status: StatusPublished;
+  publishedAt: string;
+  createAt: string;
+  updaterAt: string;
 }
 
 export interface BlogFilters {
   search?: string;
   category?: string;
   tag?: string;
-  featured?: boolean;
   limit?: number;
 }
 
@@ -32,6 +33,9 @@ export interface BlogCategory {
   title: string;
   slug: string;
 }
+
+
+export type StatusPublished = "published" | "draft";
 
 export const BLOG_CATEGORY_LABELS: Record<string, string> = {
   travel: "سفر و گردشگری",

@@ -40,21 +40,6 @@ export const useBlogs = () => {
     }
   }
 
-  const fetchFeaturedBlogs = async (limit = 4) => {
-    store.error = null
-
-    try {
-      const data = await loader.run(() => repo.getFeatured(limit))
-
-      if (data) {
-        store.setBlogs(data)
-      }
-    } catch (err: any) {
-      store.setBlogs([])
-      store.error = err?.message ?? "خطا در دریافت مقالات"
-    }
-  }
-
   const clearSelectedBlog = () => {
     store.setSelected(null)
   }
@@ -66,7 +51,6 @@ export const useBlogs = () => {
     error,
     fetchBlogs,
     fetchBlogBySlug,
-    fetchFeaturedBlogs,
     clearSelectedBlog,
   }
 }
