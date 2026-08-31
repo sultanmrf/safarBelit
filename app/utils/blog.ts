@@ -12,7 +12,7 @@ export const getBlogCategoryLabel = (category: string) => {
   return BLOG_CATEGORY_LABELS[category] ?? category
 }
 
-export const getBlogLink = (slug: string) => `/blogs/${slug}`
+export const getBlogLink = (slug: string) => `/blog/${slug}`
 
 export const splitBlogContent = (content: string) => {
   return content

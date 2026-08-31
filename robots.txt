@@ -1,1 +1,2 @@
 Disallow: /admin/
+Disallow: /blog/

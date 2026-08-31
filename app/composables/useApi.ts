@@ -5,18 +5,22 @@ export function useApi() {
   const { start, stop } = useLoading();
   const error = ref<any>(null);
 
+  // -------------------------
+  // $fetch
+  // -------------------------
+
   const request = async <T>(
     url: string,
     options: any = {},
   ): Promise<T | null> => {
-
     const showLoading = options.showLoading !== false;
 
     try {
       error.value = null;
+
       if (showLoading) start();
 
-      const response = await $fetch<T>(url, {
+      return await $fetch<T>(url, {
         baseURL: config.public.apiBase,
         headers: {
           Accept: "application/json",
@@ -25,8 +29,6 @@ export function useApi() {
         },
         ...options,
       });
-
-      return response;
     } catch (err: any) {
       error.value = err?.data || err?.message || err;
       return null;
@@ -36,16 +38,57 @@ export function useApi() {
   };
 
   const get = <T>(url: string, options = {}) =>
-    request<T>(url, { method: "GET", ...options });
+    request<T>(url, {
+      method: "GET",
+      ...options,
+    });
 
   const post = <T>(url: string, body?: any, options = {}) =>
-    request<T>(url, { method: "POST", body, ...options });
+    request<T>(url, {
+      method: "POST",
+      body,
+      ...options,
+    });
 
   const put = <T>(url: string, body?: any, options = {}) =>
-    request<T>(url, { method: "PUT", body, ...options });
+    request<T>(url, {
+      method: "PUT",
+      body,
+      ...options,
+    });
 
   const del = <T>(url: string, options = {}) =>
-    request<T>(url, { method: "DELETE", ...options });
+    request<T>(url, {
+      method: "DELETE",
+      ...options,
+    });
 
-  return { error, get, post, put, del };
+
+  // -------------------------
+  // useFetch
+  // -------------------------
+
+  const useGet = <T>(
+    url: string,
+    options: any = {},
+  ) => {
+    return useFetch<T>(url, {
+      baseURL: config.public.apiBase,
+      ...options,
+    });
+  };
+
+
+  return {
+    error,
+
+    // $fetch
+    get,
+    post,
+    put,
+    del,
+
+    // useFetch
+    useGet,
+  };
 }

@@ -45,9 +45,14 @@ export default defineNuxtConfig({
       titleTemplate: "%s | سفر بلیط",
     },
   },
-    routeRules: {
-    '/_nuxt/**': { headers: { 'cache-control': 'max-age=31536000, immutable' } },
-    '/images/**': { headers: { 'cache-control': 'max-age=2592000' } },
+  routeRules: {
+    "/contact-us": {
+      prerender: true,
+    },
+    "/_nuxt/**": {
+      headers: { "cache-control": "max-age=31536000, immutable" },
+    },
+    "/images/**": { headers: { "cache-control": "max-age=2592000" } },
   },
   modules: [
     "@nuxt/ui",
@@ -61,8 +66,8 @@ export default defineNuxtConfig({
     "~/assets/css/main.css",
     "swiper/css",
     "swiper/css/pagination",
-    "swiper/css/autoplay"
-    ],
+    "swiper/css/autoplay",
+  ],
   compatibilityDate: "2025-07-15",
   vite: {
     plugins: [tailwindcss()],

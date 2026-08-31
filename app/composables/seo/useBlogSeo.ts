@@ -30,8 +30,8 @@ export const useBlogSeo = (blog: Ref<Blog | null>, slug: Ref<string>) => {
 
   const breadcrumbItems = computed(() => [
     { label: "خانه", to: "/" },
-    { label: "مجله سفر بلیط", to: "/blogs" },
-    { label: blog.value?.title ?? "مقاله", to: `/blogs/${slug.value}` },
+    { label: "مجله سفر بلیط", to: "/blog" },
+    { label: blog.value?.title ?? "مقاله", to: `/blog/${slug.value}` },
   ])
 
   const articleSchema = computed(() => {
@@ -60,7 +60,7 @@ export const useBlogSeo = (blog: Ref<Blog | null>, slug: Ref<string>) => {
       ogDescription: seoDescription,
       ogImage: seoImage,
       ogType: "article",
-      ogUrl: computed(() => `https://safarbelit.ir/blogs/${slug.value}`),
+      ogUrl: computed(() => `https://safarbelit.ir/blog/${slug.value}`),
       twitterCard: "summary_large_image",
       twitterTitle: seoTitle,
       twitterDescription: seoDescription,
@@ -72,7 +72,7 @@ export const useBlogSeo = (blog: Ref<Blog | null>, slug: Ref<string>) => {
       link: [
         {
           rel: "canonical",
-          href: computed(() => `https://safarbelit.ir/blogs/${slug.value}`),
+          href: computed(() => `https://safarbelit.ir/blog/${slug.value}`),
         },
       ],
       script: [

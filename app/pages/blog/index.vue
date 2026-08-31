@@ -84,13 +84,13 @@ const sliderBreakpoints = {
       </template>
     </UBreadcrumb>
 
-    <SectionsBlogHero
+    <BlogHero
       v-model:search-query="searchQuery"
       v-model:selected-category="selectedCategory"
       @search="runSearch"
     />
 
-    <SectionsBlogIranology />
+    <BlogIranology />
 
     <section
       class="blogs-latest w-full py-6 overflow-hidden"
@@ -119,9 +119,9 @@ const sliderBreakpoints = {
       </SwiperBaseSlider>
     </section>
 
-    <SectionsBlogCities />
+    <BlogCities />
 
-    <!-- <div
+    <div
       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8 justify-start mt-5"
     >
       <BlogCardSkeleton v-if="pending" v-for="n in 6" :key="n" />
@@ -144,6 +144,6 @@ const sliderBreakpoints = {
         v-bind="mapBlogCard(blog)"
       />
     </div>
-  -->
+ 
   </div> 
 </template>

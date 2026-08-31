@@ -223,7 +223,7 @@ const submit = async () => {
     const payload = buildPayload();
 
     if (isEditing.value) {
-      await $fetch(`/api/dashboard/blogs/${props.blog!.id}`, {
+      await $fetch(`/api/dashboard/blog/${props.blog!.id}`, {
         method: "PUT",
         body: payload,
       });

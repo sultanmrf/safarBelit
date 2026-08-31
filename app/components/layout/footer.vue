@@ -1,6 +1,6 @@
 <template>
   <footer
-    class="section-footer bg-[#f9f9f9] rounded-t-3xl border-gray-200 pt-10 pb-4 mt-10"
+    class="section-footer bg-[#f9f9f9] rounded-t-3xl border-gray-200 pt-10 pb-4"
     dir="rtl"
   >
     <div class="container mx-auto max-w-[1400px] px-4">
