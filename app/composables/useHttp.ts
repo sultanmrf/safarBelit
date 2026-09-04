@@ -1,14 +1,10 @@
 import { useLoading } from "~/composables/useLoading";
 
-export function useApi() {
+export function useHttp() {
   const config = useRuntimeConfig();
   const { start, stop } = useLoading();
   const error = ref<any>(null);
-
-  // -------------------------
-  // $fetch
-  // -------------------------
-
+  
   const request = async <T>(
     url: string,
     options: any = {},
@@ -63,32 +59,11 @@ export function useApi() {
       ...options,
     });
 
-
-  // -------------------------
-  // useFetch
-  // -------------------------
-
-  const useGet = <T>(
-    url: string,
-    options: any = {},
-  ) => {
-    return useFetch<T>(url, {
-      baseURL: config.public.apiBase,
-      ...options,
-    });
-  };
-
-
   return {
     error,
-
-    // $fetch
     get,
     post,
     put,
     del,
-
-    // useFetch
-    useGet,
   };
 }

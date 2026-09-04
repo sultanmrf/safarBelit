@@ -12,13 +12,17 @@ export const useHotelRooms = () => {
   const fetchRoomsBySlug = async (slug: string) => {
     error.value = null;
 
-    try {
-      const data = await loader.run(() => repo.getBySlug(slug));
-      rooms.value = data ?? [];
-    } catch (err: any) {
+    const { data, error: fetchError } = await repo.getBySlug(slug);
+
+    if (fetchError.value) {
       rooms.value = [];
-      error.value = err?.message ?? "خطا در دریافت اتاق‌ها";
+      error.value = fetchError.value.message ?? "خطا در دریافت اتاق‌ها";
+
+      return;
     }
+
+    rooms.value = data.value ?? [];
+    
   };
 
   return {

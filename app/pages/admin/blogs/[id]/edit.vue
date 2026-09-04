@@ -26,7 +26,7 @@ const route = useRoute();
 const id = Number(route.params.id);
 
 const { data: blogs, pending: loading } = await useFetch<Blog[]>(
-  "/api/dashboard/blogs",
+  "/api/dashboard/blog",
 );
 
 const blog = computed(() => blogs.value?.find((b) => b.id === id) ?? null);

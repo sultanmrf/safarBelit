@@ -126,8 +126,7 @@ const retry = () => loadBlog()
 
 
           <section class="blog-intro">
-            <p class="text-lg leading-8 mb-8 font-medium">
-              {{ selectedBlog.excerpt }}
+            <p class="text-lg leading-8 mb-8 font-medium" v-html="selectedBlog.excerpt">
             </p>
           </section>
 
@@ -137,21 +136,8 @@ const retry = () => loadBlog()
           <BlogContent :content="selectedBlog.content" />
 
           <section class="blog-auther w-full flex flex-col gap-6 text-slate-800">
-            <div class="space-y-3">
-              <h3 class="text-xl font-bold text-gray-900">
-                سخن پایانی
-              </h3>
-              <p class="text-base leading-relaxed text-gray-700 text-justify font-normal">
-                کیش فقط یک مقصد نیست، تجربه‌ای است که باید با تمام حواس لمسش کنید. اگر به دیدن جاهای دیدنی کیش می‌روید،
-                بگذارید
-                زمانتان برایتان آهسته‌تر بگذرد. صبح‌ها با صدای موج و هوای مرطوب دریا شروع کنید، عصرها زیر نور گرم آفتاب
-                در
-                ساحل
-                قدم بزنید و شب‌ها را با آرامش اسکله و نسیم خلیج، به‌یادماندنی‌تر کنید.
-              </p>
-            </div>
 
-            <div class="flex items-center justify-between py-2 border-b border-gray-100">
+            <div class="flex items-center justify-between py-4 border-b border-gray-100">
               <!-- دکمه اشتراک گذاری -->
               <button type="button"
                 class="inline-flex items-center gap-2 px-3.5 py-1.5 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 active:scale-95 transition-all">

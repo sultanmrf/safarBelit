@@ -1,8 +1,8 @@
 export const useHomeRepository = () => {
-  const api = useApi();
+  const {get} = useHttp();
 
   return {
-    getCities: () => api.get("/cities"),
+    getCities: () => get("/cities"),
     // getPopularTours: () => api.get("/tours/popular"),
     // getPopularHotels: () => api.get("/hotels/popular"),
     // getVillaCategories: () => api.get("/villa/categories"),

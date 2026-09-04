@@ -1,13 +1,20 @@
-import type { Blog, BlogFilters } from "~~/types/blog"
+import type { Blog, BlogFilters } from "~~/types/blog";
 
 export const useBlogRepository = () => {
-  const api = useApi()
+  const getAll = (filters: BlogFilters = {}) => {
+    return useAPIFetch<Blog[]>(`/blog`, {
+      params: filters,
+      key: `blog`,
+      showLoading: false,
+    });
+  };
 
-  const getAll = (filters: BlogFilters = {}) =>
-    api.get<Blog[]>("/blog", { params: filters, showLoading: false })
+  const getBySlug = (slug: string) => {
+    return useAPIFetch<Blog[]>(`/blog/${slug}`, {
+      key: `blog-${slug}`,
+      showLoading: false,
+    });
+  };
 
-  const getBySlug = (slug: string) =>
-    api.get<Blog>(`/blog/${slug}`, { showLoading: false })
-
-  return { getAll, getBySlug }
-}
+  return { getAll, getBySlug };
+};

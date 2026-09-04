@@ -13,7 +13,7 @@ export interface SearchResponse {
 }
 
 export function useGlobalSearch() {
-  const { get } = useApi();
+  const { get } = useHttp();
 
   const query = ref("");
   const results = ref<SearchResponse | null>(null);

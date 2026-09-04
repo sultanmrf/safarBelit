@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Blog } from "~~/types/blog";
-import { getBlogCategoryLabel, getBlogLink } from "~/utils/blog";
+import { getBlogCategoryLabel, getBlogLink, stripHtml } from "~/utils/blog";
 import { useBlogsSeo } from "~/composables/seo/useBlogsSeo";
 import BlogCardSkeleton from "~/components/skeleton/BlogCardSkeleton.vue";
 
@@ -13,20 +13,18 @@ const selectedCategory = ref<string | undefined>(undefined);
 const { blogs, pending, error, fetchBlogs } = useBlogs();
 
 const runSearch = async () => {
-  await fetchBlogs({
-    search: searchQuery.value.trim() || undefined,
-    category: selectedCategory.value,
-  });
+  await fetchBlogs();
 };
 
-onMounted(runSearch);
+await runSearch();
+
 watch(selectedCategory, runSearch);
 
 const mapBlogCard = (blog: Blog) => ({
   title: blog.title,
   src: blog.thumbnail,
   link: getBlogLink(blog.slug),
-  description: blog.excerpt,
+  description: stripHtml(blog.excerpt),
   categoryLabel: getBlogCategoryLabel(blog.category),
 });
 

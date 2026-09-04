@@ -204,8 +204,8 @@ const route = useRoute();
 const slug = computed(() => route.params.slug as string);
 const router = useRouter();
 
-const { selectedHotel, pending, error, fetchHotelBySlug, clearSelectedHotel } =
-  useHotels();
+const { selectedHotel, pending, error, fetchHotelBySlug, clearSelectedHotel } = useHotels();
+
 const { rooms, fetchRoomsBySlug } = useHotelRooms();
 
 await fetchHotelBySlug(slug.value);

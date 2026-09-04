@@ -74,23 +74,28 @@ export const useHotelSeo = (hotel: Ref<any>, slug: Ref<string>) => {
     };
   });
 
-  const mapPersianCityToEnglish = (persianCity: string): string | undefined => {
-    const cityMap: Record<string, string> = {
-     'mashhad': 'مشهد',
-     'tehran':  'تهران',
-      'kish': 'کیش',
-      'shiraz': 'شیراز',
-       'isfehan':'اصفهان'
-    };
+const mapEnglishCityToPersian = (
+  city?: string | null
+): string | undefined => {
+  const cityMap: Record<string, string> = {
+    mashhad: "مشهد",
+    tehran: "تهران",
+    kish: "کیش",
+    shiraz: "شیراز",
+    isfehan: "اصفهان",
+  };
 
-    const normalizedCity = persianCity.trim();
+  if (!city) return undefined;
 
-    return cityMap[normalizedCity];
+  return cityMap[city.trim().toLowerCase()];
 };
 
-   const breadcrumbItems = [
+  const breadcrumbItems = [
     { label: "رزرو هتل", to: "/" },
-    { label: `هتل های ${mapPersianCityToEnglish(hotel.value?.city)}`, to: `/hotels/${hotel.value?.city}` },
+    {
+      label: `هتل های ${mapEnglishCityToPersian(hotel.value?.city)}`,
+      to: `/hotels/${hotel.value?.city}`,
+    },
     { label: `${hotel.value?.title}`, to: `/hotels/${hotel.value?.slug}` },
   ];
 
@@ -167,6 +172,6 @@ export const useHotelSeo = (hotel: Ref<any>, slug: Ref<string>) => {
     seoTitle,
     seoDescription,
     seoImage,
-    breadcrumbItems
+    breadcrumbItems,
   };
 };

@@ -2,7 +2,7 @@ import { useForm, useField } from "vee-validate";
 import { tourSearchSchema } from "@/validation/tour-search.schema";
 
 export function useTourSearchForm() {
-  const { post, error } = useApi();
+  const { post, error } = useHttp();
 
   const { handleSubmit } = useForm({
     validationSchema: tourSearchSchema,

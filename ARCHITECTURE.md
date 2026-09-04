@@ -10,7 +10,7 @@
 The project uses a layered architecture with a **one-directional dependency flow**. No page calls `$fetch` directly, and no layer references the layer above it:
 
 ```
-pages/                →  composables/          →  repositories/       →  useApi()  ($fetch wrapper)
+pages/                →  composables/          →  repositories/       →  useHttp()  ($fetch wrapper)
 (presentation)           (orchestration)          (data access)             ↓
                                                                        server/api/*  (Nitro Routes)
                                                                                ↓
@@ -41,7 +41,7 @@ Implemented **mirrored on both client and server sides**:
 
 ```ts
 export const useHotelRepository = () => {
-  const api = useApi();
+  const api = useHttp();
   const getAll = () => api.get<Hotel[]>("/hotels", { showLoading: false });
   const getBySlug = (slug: string) => api.get<Hotel>(`/hotels/${slug}`, ...);
   const filter = (query: HotelFilters = {}) => api.get<Hotel[]>("/hotels", { params: query, ... });

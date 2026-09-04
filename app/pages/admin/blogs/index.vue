@@ -258,7 +258,7 @@ const formatDate = (date: string) => {
 const fetchBlogs = async () => {
   loading.value = true;
   try {
-    const data = await $fetch<Blog[]>("/api/dashboard/blogs");
+    const data = await $fetch<Blog[]>("/api/dashboard/blog");
     blogs.value = data;
   } catch (error) {
     toast.add({
@@ -281,7 +281,7 @@ const deleteBlog = async (id: number) => {
 
   deletingId.value = id;
   try {
-    await $fetch(`/api/dashboard/blogs/${id}`, {
+    await $fetch(`/api/dashboard/blog/${id}`, {
       method: "DELETE",
     });
 

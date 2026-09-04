@@ -13,33 +13,49 @@ export const useHotels = () => {
   const fetchHotels = async (filters: HotelFilters = {}) => {
     store.error = null;
 
-    try {
-      const data = await loader.run(() =>
-        Object.keys(filters).length ? repo.filter(filters) : repo.getAll(),
-      );
+    if (Object.keys(filters).length) {
+      try {
+        const data = await loader.run(() => repo.filter(filters));
 
-      if (data) {
-        store.setHotels(data);
+        store.setHotels(data ?? []);
+      } catch (err: any) {
+        store.setHotels([]);
+        store.error = err?.message ?? "خطا در دریافت لیست هتل‌ها";
       }
-    } catch (err: any) {
-      store.setHotels([]);
-      store.error = err?.message ?? "خطا در دریافت لیست هتل‌ها";
+
+      return;
     }
+
+    const { data, error: fetchError } = await repo.getAll();
+
+    if (fetchError.value) {
+      store.setHotels([]);
+      store.error =
+        fetchError.value.message ?? "خطا در دریافت لیست هتل‌ها";
+
+      return;
+    }
+
+    store.setHotels(data.value ?? []);
   };
 
   const fetchHotelBySlug = async (slug: string) => {
     store.error = null;
 
-    try {
-      const data = await loader.run(() => repo.getBySlug(slug));
+    const {
+      data,
+      error: fetchError,
+    } = await repo.getBySlug(slug);
 
-      if (data) {
-        store.setSelected(data);
-      }
-    } catch (err: any) {
+    if (fetchError.value) {
       store.setSelected(null);
-      store.error = err?.message ?? "خطا در دریافت اطلاعات هتل";
+      store.error =
+        fetchError.value.message ?? "خطا در دریافت اطلاعات هتل";
+
+      return;
     }
+
+    store.setSelected(data.value ?? null);
   };
 
   const clearSelectedHotel = () => {

@@ -1,13 +1,25 @@
 import type { Comment } from "~~/types/hotel";
 
 export const useCommentRepository = () => {
-  const { useGet } = useApi();
+  const getAll = () => {
+    return useAPIFetch<Comment[]>("/comments", {
+      key: "comments",
+      showLoading: false,
+    });
+  };
 
-  const getAll = () => useGet<Comment[]>("/comments", { showLoading: false });
+  const getByHotel = (slug: string) => {
+    return useAPIFetch<Comment[]>(`/hotels/${slug}/comments`, {
+      key: `hotels-${slug}-comments`,
+      showLoading: false,
+    });
+  };
 
-  const getByHotel = (slug: string) => useGet<Comment[]>(`/hotels/${slug}/comments`, { showLoading: false });
-
-  const getByBlog = (slug: string) => useGet<Comment[]>(`/blogs/${slug}/comments`, { showLoading: false });
-
-  return { getAll, getByHotel, getByBlog};
+  const getByBlog = (slug: string) => {
+    return useAPIFetch<Comment[]>(`/blogs/${slug}/comments`, {
+      key: `blogs-${slug}-comments`,
+      showLoading: false,
+    });
+  };
+  return { getAll, getByHotel, getByBlog };
 };

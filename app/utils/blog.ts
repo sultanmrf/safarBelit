@@ -20,3 +20,8 @@ export const splitBlogContent = (content: string) => {
     .map((p) => p.trim())
     .filter(Boolean)
 }
+
+export const stripHtml = (html: string): string => {
+  if (!html) return ""
+  return html.replace(/<[^>]*>/g, "").trim()
+}

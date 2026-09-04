@@ -228,7 +228,7 @@ const submit = async () => {
         body: payload,
       });
     } else {
-      await $fetch("/api/dashboard/blogs", {
+      await $fetch("/api/dashboard/blog", {
         method: "POST",
         body: payload,
       });

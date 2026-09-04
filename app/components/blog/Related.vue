@@ -9,7 +9,7 @@
         :title="item.title"
         :src="item.thumbnail"
         :link="getBlogLink(item.slug)"
-        :description="item.excerpt"
+        :description="stripHtml(item.excerpt)"
         :category-label="getBlogCategoryLabel(item.category)"
       />
     </div>
@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import type { Blog } from "~~/types/blog"
-import { getBlogCategoryLabel, getBlogLink } from "~/utils/blog"
+import { getBlogCategoryLabel, getBlogLink, stripHtml } from "~/utils/blog"
 
 defineProps<{
   items: Blog[]

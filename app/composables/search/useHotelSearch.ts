@@ -2,7 +2,7 @@ import { useForm, useField } from "vee-validate";
 import { hotelSearchSchema } from "@/validation/hotel-search.schema";
 
 export function useHotelSearchForm() {
-  const { post, error } = useApi();
+  const { post, error } = useHttp();
 
   const { handleSubmit } = useForm({
     validationSchema: hotelSearchSchema,

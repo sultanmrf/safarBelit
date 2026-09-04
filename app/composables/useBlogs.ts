@@ -1,48 +1,50 @@
-import { storeToRefs } from "pinia"
-import { useBlogsStore } from "~~/stores/blogs"
-import { useBlogRepository } from "~~/repositories/blog.repository"
-import type { BlogFilters } from "~~/types/blog"
+import { storeToRefs } from "pinia";
+import { useBlogsStore } from "~~/stores/blogs";
+import { useBlogRepository } from "~~/repositories/blog.repository";
+import type { BlogFilters } from "~~/types/blog";
 
 export const useBlogs = () => {
-  const store = useBlogsStore()
-  const repo = useBlogRepository()
-  const loader = useDelayedLoader(100)
+  const store = useBlogsStore();
+  const repo = useBlogRepository();
+  const loader = useDelayedLoader(100);
 
-  const { blogs, selected, error } = storeToRefs(store)
+  const { blogs, selected, error } = storeToRefs(store);
 
   const fetchBlogs = async (filters: BlogFilters = {}) => {
-    store.error = null
+    store.error = null;
 
-    try {
-      const data = await loader.run(() => repo.getAll(filters))
+    const { data, error: fetchError } = await repo.getAll(filters);
+    debugger;
 
-      if (data) {
-        store.setBlogs(data)
-      }
-    } catch (err: any) {
-      store.setBlogs([])
-      store.error = err?.message ?? "خطا در دریافت لیست مقالات"
+    if (fetchError.value) {
+      store.setBlogs([]);
+      store.error = fetchError.value.message ?? "خطا در دریافت لیست مقالات";
+
+      return;
     }
-  }
+
+    store.setBlogs(data.value ?? []);
+    
+  };
 
   const fetchBlogBySlug = async (slug: string) => {
-    store.error = null
+    store.error = null;
 
-    try {
-      const data = await loader.run(() => repo.getBySlug(slug))
+    const { data, error: fetchError } = await repo.getBySlug(slug);
 
-      if (data) {
-        store.setSelected(data)
-      }
-    } catch (err: any) {
-      store.setSelected(null)
-      store.error = err?.message ?? "خطا در دریافت اطلاعات مقاله"
+    if (fetchError.value) {
+      store.setSelected(null);
+      store.error = fetchError.value.message ?? "خطا در دریافت اطلاعات مقاله";
+
+      return;
     }
-  }
+
+    store.setSelected(data.value ?? []);
+  };
 
   const clearSelectedBlog = () => {
-    store.setSelected(null)
-  }
+    store.setSelected(null);
+  };
 
   return {
     blogs,
@@ -52,5 +54,5 @@ export const useBlogs = () => {
     fetchBlogs,
     fetchBlogBySlug,
     clearSelectedBlog,
-  }
-}
+  };
+};

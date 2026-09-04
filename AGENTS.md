@@ -38,7 +38,7 @@ plugins/           datepicker.client.ts, fancybox.client.ts
 ```
 
 **Mandatory data flow:**
-`page → composable → repository → useApi() → server/api → server/utils.repository → data/*.json`
+`page → composable → repository → useHttp() → server/api → server/utils.repository → data/*.json`
 
 ---
 

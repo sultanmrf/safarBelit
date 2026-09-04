@@ -42,7 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import { getBlogCategoryLabel, getBlogLink } from "~/utils/blog"
+import { getBlogCategoryLabel, getBlogLink, stripHtml } from "~/utils/blog"
 import BlogCardSkeleton from "~/components/skeleton/BlogCardSkeleton.vue"
 
 const { blogs, pending } = useBlogs()
@@ -52,7 +52,7 @@ const blogItems = computed(() =>
     title: blog.title,
     src: blog.thumbnail,
     link: getBlogLink(blog.slug),
-    description: blog.excerpt,
+    description: stripHtml(blog.excerpt),
     categoryLabel: getBlogCategoryLabel(blog.category),
   })),
 )

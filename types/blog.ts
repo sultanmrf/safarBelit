@@ -5,7 +5,7 @@ export interface Blog {
   excerpt: string;
   content: string;
   author: string;
-  category?: BlogCategory;
+  category?: string;
   thumbnail: string;
   readingTime: string;
   tags: string[];
