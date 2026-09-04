@@ -1,4 +1,3 @@
-import { storeToRefs } from "pinia";
 import { useHotelsStore } from "~~/stores/hotels";
 import { useHotelRepository } from "~~/repositories/hotel.repository";
 import type { HotelFilters } from "~~/types/filter";
@@ -10,23 +9,14 @@ export const useHotels = () => {
 
   const { hotels, selected, error } = storeToRefs(store);
 
-  const fetchHotels = async (filters: HotelFilters = {}) => {
+
+  const fetchInitialHotels = async () => {
     store.error = null;
 
-    if (Object.keys(filters).length) {
-      try {
-        const data = await loader.run(() => repo.filter(filters));
-
-        store.setHotels(data ?? []);
-      } catch (err: any) {
-        store.setHotels([]);
-        store.error = err?.message ?? "خطا در دریافت لیست هتل‌ها";
-      }
-
-      return;
-    }
-
-    const { data, error: fetchError } = await repo.getAll();
+    const {
+      data,
+      error: fetchError,
+    } = await repo.getAll();
 
     if (fetchError.value) {
       store.setHotels([]);
@@ -39,6 +29,23 @@ export const useHotels = () => {
     store.setHotels(data.value ?? []);
   };
 
+  const filterHotels = async (filters: HotelFilters) => {
+    store.error = null;
+
+    try {
+      const data = await loader.run(() =>
+        repo.filter(filters)
+      );
+
+      store.setHotels(data ?? []);
+    } catch (err: any) {
+      store.setHotels([]);
+
+      store.error =
+        err?.message ?? "خطا در دریافت لیست هتل‌ها";
+    }
+  };
+
   const fetchHotelBySlug = async (slug: string) => {
     store.error = null;
 
@@ -49,6 +56,7 @@ export const useHotels = () => {
 
     if (fetchError.value) {
       store.setSelected(null);
+
       store.error =
         fetchError.value.message ?? "خطا در دریافت اطلاعات هتل";
 
@@ -65,9 +73,13 @@ export const useHotels = () => {
   return {
     hotels,
     selectedHotel: selected,
+
     pending: loader.pending,
     error,
-    fetchHotels,
+
+    fetchInitialHotels,
+    filterHotels,
+
     fetchHotelBySlug,
     clearSelectedHotel,
   };

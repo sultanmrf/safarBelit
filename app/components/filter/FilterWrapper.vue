@@ -9,8 +9,9 @@ const activeFilterType = ref<
   "stars" | "sort" | "price" | "filters" | "search" | null
 >(null);
 
-const { filters, applyFilters, priceRange } = useFilters();
-const { fetchHotels } = useHotels();
+const { filters, priceRange } = useFilters();
+const { filterHotels } = useHotels();
+
 
 const openModal = (type: "filters" | "stars" | "sort" | "price" | "search") => {
   activeFilterType.value = type;
@@ -23,7 +24,6 @@ const isVisible = computed({
   set: (val) => (val ? overlay.open("FilterPanel") : overlay.close()),
 });
 
-// Map UI filters -> API filters
 const toHotelFilters = (): HotelFilters => ({
   search: filters.search || undefined,
   starRating: filters.starRating?.length ? filters.starRating : undefined,
@@ -34,8 +34,7 @@ const toHotelFilters = (): HotelFilters => ({
 });
 
 const onApply = async () => {
-  await applyFilters();
-  await fetchHotels(toHotelFilters());
+  await filterHotels(toHotelFilters());
   isVisible.value = false;
 };
 </script>

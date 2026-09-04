@@ -66,9 +66,9 @@ export const useFilters = () => {
     return payload;
   });
 
-  const applyFilters = async (citySlug?: string) => {
-    return await repo.filter(toHotelFilters.value, citySlug);
-  };
+  // const applyFilters = async (citySlug?: string) => {
+  //   return await repo.filter(toHotelFilters.value, citySlug);
+  // };
 
   const resetFilters = () => {
     filters.search = "";
@@ -83,7 +83,7 @@ export const useFilters = () => {
     filters,
     priceRange,
     toHotelFilters,
-    applyFilters,
+    // applyFilters,
     resetFilters,
     DEFAULTS,
   };

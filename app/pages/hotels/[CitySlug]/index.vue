@@ -18,9 +18,16 @@ const citySlug = computed(() => route.params.CitySlug as string);
 const { setupSeo, breadcrumbItems } = useCitySeo(citySlug);
 setupSeo();
 
-const { filters, applyFilters, resetFilters, priceRange, DEFAULTS } =
+const { filters, resetFilters, priceRange, DEFAULTS } =
   useFilters();
-const { hotels, pending, error, fetchHotels } = useHotels();
+
+const {
+  hotels,
+  pending,
+  error,
+  fetchInitialHotels,
+  filterHotels,
+} = useHotels();
 
 const filterItems = [
   { label: "جستجوی نام هتل", slot: "search" },
@@ -39,13 +46,11 @@ const toHotelFilters = (): HotelFilters => ({
   price_max: filters.price_max ?? undefined,
 });
 
-await fetchHotels(toHotelFilters());
+await fetchInitialHotels();
 
 const runSearch = async () => {
-  await applyFilters();
-  await fetchHotels(toHotelFilters());
+  await filterHotels(toHotelFilters());
 };
-
 
 const hotelTypeLabels: Record<string, string> = {
   apartment: "هتل آپارتمان",
@@ -114,6 +119,7 @@ const selectedFilterChips = computed(() => {
 
   return chips;
 });
+
 const handleResetFilters = async () => {
   resetFilters();
   await runSearch();
@@ -156,9 +162,9 @@ let banners = [
       delay: 2500,
       disableOnInteraction: false,
     }" :timer="false" :breakpoints="{
-        0: { slidesPerView: 1, spaceBetween: 12 },
-        768: { slidesPerView: 1, spaceBetween: 12 },
-      }" class="mb-8">
+      0: { slidesPerView: 1, spaceBetween: 12 },
+      768: { slidesPerView: 1, spaceBetween: 12 },
+    }" class="mb-8">
       <template #default="{ item }">
         <ULink :to="item.link">
           <video width="400" height="200" autoplay loop class="w-full object-cover rounded-3xl h-auto md:h-90">
@@ -247,8 +253,8 @@ let banners = [
           خطا در دریافت اطلاعات هتل‌ها
         </div>
 
-        <HotelCardLg v-else v-for="hotel in hotels" :key="(hotel as any).slug ?? (hotel as any).id"
-          v-bind="mapHotelCard(hotel)" :priority="index === 0"/>
+        <HotelCardLg v-else v-for="(hotel, index) in hotels" :key="(hotel as any).slug ?? (hotel as any).id"
+          v-bind="mapHotelCard(hotel)" :priority="index === 0" />
       </div>
     </div>
 

@@ -53,10 +53,10 @@
 
 <script setup lang="ts">
 
-const { hotels, fetchHotels } = useHotels();
+const { hotels, fetchInitialHotels } = useHotels();
 
 onMounted(async () => {
-  await fetchHotels();
+  await fetchInitialHotels();
 });
 
 </script>

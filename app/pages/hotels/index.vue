@@ -22,9 +22,16 @@ const content = {
 const { setupSeo, breadcrumbItems } = useHotelsSeo();
 setupSeo();
 
-const { filters, applyFilters, resetFilters, priceRange, DEFAULTS } =
+const { filters, resetFilters, priceRange, DEFAULTS } =
   useFilters();
-const { hotels, pending, error, fetchHotels } = useHotels();
+
+const {
+  hotels,
+  pending,
+  error,
+  fetchInitialHotels,
+  filterHotels,
+} = useHotels();
 
 const filterItems = [
   { label: "جستجوی نام هتل", slot: "search" },
@@ -43,13 +50,12 @@ const toHotelFilters = (): HotelFilters => ({
   price_max: filters.price_max ?? undefined,
 });
 
-await fetchHotels(toHotelFilters());
+
+await fetchInitialHotels();
 
 const runSearch = async () => {
-  await applyFilters();
-  await fetchHotels(toHotelFilters());
+  await filterHotels(toHotelFilters());
 };
-
 
 const hotelTypeLabels: Record<string, string> = {
   apartment: "هتل آپارتمان",
