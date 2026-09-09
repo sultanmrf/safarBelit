@@ -26,7 +26,7 @@
     @touchstart="startTouchDrag"
   >
     <div
-      class="h-full overflow-y-auto max-w-7xl mx-auto px-4 overflow-x-hidden pt-15 pb-[120px] lg:pb-0"
+      class="h-full max-w-7xl mx-auto px-4 overflow-hidden pt-15 pb-[120px] lg:pb-0"
       ref="contentRef"
     >
       <SectionsBanner />

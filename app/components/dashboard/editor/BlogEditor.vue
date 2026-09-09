@@ -8,6 +8,7 @@ import TextAlign from '@tiptap/extension-text-align'
 import Color from '@tiptap/extension-color'
 import Highlight from '@tiptap/extension-highlight'
 import Underline from '@tiptap/extension-underline'
+import { TextStyle, FontSize } from '@tiptap/extension-text-style'
 
 
 const model = defineModel<string>({
@@ -39,6 +40,9 @@ const editor = useEditor({
       types: ['heading', 'paragraph'],
     }),
 
+    // TextStyle (base mark for Color & FontSize)
+    TextStyle,
+
     // Text Color
     Color,
 
@@ -46,6 +50,9 @@ const editor = useEditor({
     Highlight.configure({
       multicolor: true,
     }),
+
+    // Font Size
+    FontSize,
   ],
 
   content: model.value,

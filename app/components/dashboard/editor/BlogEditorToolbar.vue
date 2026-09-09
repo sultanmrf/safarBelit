@@ -7,6 +7,27 @@ const props = defineProps<{
 
 const editor = computed(() => props.editor)
 
+const FONT_SIZE_OPTIONS = Array.from({ length: 27 }, (_, i) => i + 10)
+
+const fontSizeItems = FONT_SIZE_OPTIONS.map(size => ({
+  label: `${size}`,
+  value: `${size}px`,
+}))
+
+const currentFontSize = computed(
+  () => editor.value?.getAttributes('textStyle').fontSize as string | undefined
+)
+
+const setFontSize = (value: string) => {
+  run(editor => {
+    if (value) {
+      editor.chain().focus().setFontSize(value).run()
+    } else {
+      editor.chain().focus().unsetFontSize().run()
+    }
+  })
+}
+
 const run = (callback: (editor: Editor) => void) => {
   if (!editor.value) return
 
@@ -105,6 +126,22 @@ const setHighlight = (
     v-if="editor"
     class="flex flex-wrap items-center gap-1 border-b border-gray-200 p-2"
   >
+    <!-- ========================= -->
+    <!-- Font Size -->
+    <!-- ========================= -->
+
+    <USelect
+      :model-value="currentFontSize ?? ''"
+      :items="fontSizeItems"
+      placeholder="سایز فونت"
+      class="w-24"
+      size="sm"
+      @update:model-value="setFontSize"
+    />
+
+    <!-- Divider -->
+    <div class="mx-1 h-6 w-px bg-gray-200" />
+
     <!-- ========================= -->
     <!-- Text -->
     <!-- ========================= -->

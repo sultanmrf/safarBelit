@@ -75,10 +75,19 @@ export const useDragPanel = (initialTop = 282) => {
   const stopDrag = () => {
     isDragging.value = false;
 
+
     if (panelTranslateY.value < -100) {
       panelTranslateY.value = -initialTop;
     } else {
       panelTranslateY.value = 0;
+    }
+
+    if(panelTranslateY.value === -167){
+      contentRef.value?.classList.remove('overflow-hidden');
+      contentRef.value?.classList.add('overflow-auto');
+    }else{
+       contentRef.value?.classList.add('overflow-hidden');
+      contentRef.value?.classList.remove('overflow-auto');
     }
 
     window.removeEventListener("mousemove", onMouseMove);

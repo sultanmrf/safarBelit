@@ -78,8 +78,9 @@ function scrollToSection(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
 
+  const headerHeight: number = document.querySelector("header div")?.offsetHeight ?? 0;
   const navHeight = navbarEl.value?.offsetHeight ?? 56;
-  const top = el.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+  const top = el.getBoundingClientRect().top + window.scrollY - navHeight - (headerHeight + 10);
 
   window.scrollTo({ top, behavior: "smooth" });
   activeSection.value = id;
