@@ -55,8 +55,7 @@
 
 const { hotels, fetchInitialHotels } = useHotels();
 
-onMounted(async () => {
-  await fetchInitialHotels();
-});
+await fetchInitialHotels();
+
 
 </script>
