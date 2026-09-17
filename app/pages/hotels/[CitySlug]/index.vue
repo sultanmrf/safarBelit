@@ -146,6 +146,31 @@ let banners = [
     link: "/hotels",
   },
 ];
+
+const storyItems = [
+  { src: "/images/cities/tehran.jpg", label: "تهران", link: "https://example.com/tehran", video: "/videos/tehran.mp4" },
+  { src: "/images/cities/shomal.jpg", label: "شمال", link: "https://example.com/shomal", video: "/videos/shomal.mp4" },
+  { src: "/images/cities/shiraz.jpg", label: "شیراز", link: "https://example.com/shiraz", video: "/videos/shiraz.mp4" },
+  { src: "/images/cities/mashhad.jpg", label: "مشهد", link: "https://example.com/mashhad", video: "/videos/mashhad.mp4" },
+  { src: "/images/cities/kish.jpg", label: "کیش", link: "https://example.com/kish", video: "/videos/kish.mp4" },
+  { src: "/images/cities/geshm.jpg", label: "قشم", link: "https://example.com/geshm", video: "/videos/geshm.mp4" },
+];
+
+
+let linkStorySelected = ref();
+
+const STORY_VIDEO = "/videos/gang.mp4";
+const isStoryOpen = ref(false);
+const activeStory = ref<string | null>(null);
+const openStory = (label: string) => {
+  activeStory.value = label;
+   linkStorySelected.value = storyItems.find((itme) => itme?.label === label ? itme.link : "")?.link;
+  isStoryOpen.value = true;
+};
+const closeStory = () => {
+  isStoryOpen.value = false;
+  activeStory.value = null;
+};
 </script>
 
 <template>
@@ -173,7 +198,51 @@ let banners = [
         </ULink>
       </template>
     </SwiperBaseSlider>
+
+    <div class="mb-6">
+      <div class="flex gap-4 overflow-x-auto scrollbar-hide pb-1 justify-start lg:justify-center">
+        <div v-for="item in storyItems" :key="item.label" class="flex flex-col items-center shrink-0 cursor-pointer"
+          @click="openStory(item.label)">
+          <div class="p-[2px] rounded-full" :style="{
+            background:
+              'conic-gradient(from 0deg, var(--primary-color), var(--mokamel-color), var(--secondary-color), var(--primary-color))',
+          }">
+            <div class="p-[1px] rounded-full bg-white">
+              <img :src="item.src" :alt="item.label"
+                class="w-[62px] h-[62px] md:w-[72px] md:h-[72px] rounded-full object-cover" />
+            </div>
+          </div>
+          <span class="mt-1.5 text-xs md:text-sm text-dark-main font-medium">{{ item.label }}</span>
+        </div>
+      </div>
+    </div>
+
     <FilterWrapper />
+
+    <UModal v-model:open="isStoryOpen" :ui="{
+      overlay: 'bg-black/70 backdrop-blur-sm',
+      content: 'rounded-2xl overflow-hidden w-full sm:max-w-lg',
+    }">
+      <template #content>
+        <div class="relative w-full bg-black" dir="rtl">
+          <div class="flex items-center justify-between p-4">
+            <span class="font-bold text-white">استوری {{ activeStory }}</span>
+            <UButton variant="ghost" color="secondary" class="hover:bg-transparent">
+
+              <IconsXmark size="sm" icon-color="text-white" @click="closeStory" />
+
+            </UButton>
+          </div>
+          <video autoplay playsinline class="w-full max-h-[70vh]">
+            <source :src="STORY_VIDEO" type="video/mp4" />
+          </video>
+
+          <a :href="linkStorySelected"
+            class="bg-white/40 rounded-2xl backdrop-blur-sm absolute bottom-0 left-0 p-3 m-3 text-white">مشاهده و رزرو
+            هتل</a>
+        </div>
+      </template>
+    </UModal>
 
     <div class="grid grid-cols-12 gap-4 mb-6">
       <aside
