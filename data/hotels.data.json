@@ -1160,5 +1160,536 @@
         }
       ]
     }
+  },
+  {
+    "id": 9,
+    "slug": "khoshgheymathotel",
+    "createdAt": "2026-09-19T13:52:11.588Z",
+    "title": "هتل آپارتمان خوش قیمت",
+    "description": "هتل آپارتمان خوش قیمت مشهد؛ اقامتی اقتصادی نزدیک حرم\n\nهتل آپارتمان خوش قیمت مشهد یکی از گزینه‌های مناسب برای مسافرانی است که در سفر به مشهد به دنبال اقامتی اقتصادی، دسترسی آسان به حرم امام رضا (ع) و امکانات کاربردی هستند. این مجموعه در خیابان امام رضا ۸ قرار گرفته و فاصله کوتاهی با حرم مطهر دارد؛ به همین دلیل می‌تواند انتخابی مناسب برای زائرانی باشد که نزدیکی به حرم را در اولویت قرار می‌دهند.\n\nاین هتل آپارتمان در ۵ طبقه دارای ۱۰ واحد اقامتی است و واحدهای آن شامل اتاق‌های یک‌خوابه پنج‌تخته و سوئیت می‌شود. فضای مناسب واحدها، در کنار امکاناتی مانند تلویزیون LCD، سیستم گرمایشی شوفاژ و تجهیزات مورد نیاز اقامت، شرایط مناسبی را برای اقامت خانواده‌ها و گروه‌های چندنفره فراهم کرده است.\n\nیکی از ویژگی‌های کاربردی هتل آپارتمان خوش قیمت، وجود آشپزخانه در واحدهای اقامتی است. آشپزخانه‌ها به تجهیزاتی مانند اجاق گاز، هود، یخچال و سینک مجهز هستند و این امکان را در اختیار مهمانان قرار می‌دهند تا در صورت تمایل غذای مورد نیاز خود را در محل اقامت آماده کنند. این ویژگی به‌خصوص برای خانواده‌هایی که اقامت چندروزه دارند، می‌تواند کاربردی باشد.\n\nهتل آپارتمان نزدیک حرم با خدمات غذایی\n\nرستوران مجموعه نیز با ارائه غذای ایرانی و امکان استفاده از خدمات غذایی، گزینه دیگری برای راحتی مهمانان محسوب می‌شود. بنابراین اگر هنگام انتخاب هتل ارزان مشهد با غذا به دنبال اقامتگاهی هستید که هم به حرم نزدیک باشد و هم امکان استفاده از خدمات غذایی داشته باشد، هتل آپارتمان خوش قیمت می‌تواند یکی از گزینه‌های قابل بررسی باشد.\n\nموقعیت مکانی این مجموعه، دسترسی مناسبی به حرم مطهر امام رضا (ع)، بازار رضا و مراکز خرید اطراف خیابان امام رضا ایجاد کرده است. زائران می‌توانند در مدت کوتاهی به بخش‌های مهم اطراف حرم دسترسی داشته باشند و برای خرید سوغات نیز از بازار رضا و مراکز تجاری اطراف استفاده کنند.\n\nرزرو هتل آپارتمان خوش قیمت مشهد\n\nاگر قصد رزرو هتل آپارتمان در مشهد را دارید و برایتان قیمت مناسب، نزدیکی به حرم و امکانات ضروری اهمیت دارد، هتل آپارتمان خوش قیمت می‌تواند انتخابی اقتصادی برای سفرهای زیارتی و خانوادگی باشد. ترکیب موقعیت مناسب، واحدهای اقامتی چندنفره، آشپزخانه داخل واحدها و امکان استفاده از خدمات غذایی، این مجموعه را برای مسافرانی که به دنبال اقامتی مقرون‌به‌صرفه در محدوده حرم هستند، به گزینه‌ای کاربردی تبدیل کرده است.\n",
+    "thumbnail": "/uploads/hotels/9e817a09-1e21-43eb-998b-29a0111ff8d2.webp",
+    "types": "hotel-apartment",
+    "gallery": [
+      "/uploads/hotels/2ee44b78-1a51-40bd-bc1c-ad11d8721637.webp",
+      "/uploads/hotels/e19a4d6c-0b8c-4e33-b372-bf43bffe88f4.webp",
+      "/uploads/hotels/24757b35-4899-48e8-87cb-7a5e23fc1c2e.webp",
+      "/uploads/hotels/6097861b-d79e-4d04-a258-bdc02a3594e5.webp",
+      "/uploads/hotels/73f742fc-34c5-49e5-a61f-f59b8e2aa4f4.webp",
+      "/uploads/hotels/c6bf5cc1-912e-49a3-99cb-0b6e04cde0cd.webp",
+      "/uploads/hotels/c6c34c1f-fcef-4720-a773-e47cb7679259.webp",
+      "/uploads/hotels/0cca5399-0fec-4cce-82c1-c4edd37a9dd4.webp"
+    ],
+    "price": 920000,
+    "discountPrice": 648000,
+    "discountPercentage": 30,
+    "rating": 3,
+    "reviewCount": 5,
+    "city": "mashhad",
+    "stars": 0,
+    "foodMenuType": "بدون غذا",
+    "roomCount": 12,
+    "floorCount": 4,
+    "amenities": [
+      {
+        "id": 1789826474315,
+        "title": "لابی",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1789826478617,
+        "title": "رستوران",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1789826484001,
+        "title": "آسانسور",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1789826490123,
+        "title": "تلویزیون",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789826502533,
+        "title": "یخچال",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789826508601,
+        "title": "اسپیلت",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789826517569,
+        "title": "اجاق گاز",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789826525867,
+        "title": "سینک ظرفشویی",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789826541845,
+        "title": "آینه",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789826549209,
+        "title": "حمام و سرویس بهداشتی",
+        "icon": "",
+        "type": "room"
+      }
+    ],
+    "checkInTime": "14:00",
+    "checkOutTime": "12:00",
+    "video": "",
+    "videoPoster": "",
+    "isAvailable": true,
+    "location": {
+      "address": "مشهد، خیابان امام رضا، امام رضا 10",
+      "latitude": 36.279199,
+      "longitude": 59.609997,
+      "mapLink": "",
+      "distances": [
+        {
+          "landmark": "حرم امام رضا",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 9,
+          "timeUnit": "دقیقه",
+          "transportType": "walking"
+        },
+        {
+          "landmark": "ترمینال",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 11,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        },
+        {
+          "landmark": "فرودگاه",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 16,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        },
+        {
+          "landmark": "راه آهن",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 14,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        },
+        {
+          "landmark": "بازار رضا",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 8,
+          "timeUnit": "دقیقه",
+          "transportType": "walking"
+        }
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "slug": "2setarelooxhotel",
+    "createdAt": "2026-09-20T15:04:24.692Z",
+    "title": "هتل 2ستاره لوکس",
+    "description": "",
+    "thumbnail": "/uploads/hotels/6f3b7998-12eb-4f28-9031-c37802dd997e.webp",
+    "types": "hotel",
+    "gallery": [
+      "/uploads/hotels/a5a4532a-73df-4393-afa9-2e9ac8582891.webp",
+      "/uploads/hotels/bc86771b-22e6-40c8-8d17-955fb1ab6d32.webp",
+      "/uploads/hotels/5937074f-0cfd-4308-a518-6442ee3cb555.webp",
+      "/uploads/hotels/53ba94e2-45cb-41b9-8238-47c3d6713e97.webp",
+      "/uploads/hotels/fb8b52a0-2b33-4177-bfbe-47c3ffd55e58.webp",
+      "/uploads/hotels/e38c13ff-321e-4c2c-a05c-9ee122d9c3e0.webp",
+      "/uploads/hotels/e95fea1d-431c-440d-adbc-55fccf9bb699.webp",
+      "/uploads/hotels/a9711d8e-bbc2-4154-93f8-ec157e309cf4.webp",
+      "/uploads/hotels/ecdccdaf-fb60-436d-834b-bf585575763f.webp",
+      "/uploads/hotels/9ff4fe50-c8c8-430d-baa4-2831af395478.webp",
+      "/uploads/hotels/888e3439-4674-458e-806e-fd8bc4dadb24.webp",
+      "/uploads/hotels/bb399ad7-3c4a-415f-918b-7cb474d9a159.webp",
+      "/uploads/hotels/c2f92700-c774-4c57-95c3-b95cde8f9dcd.webp",
+      "/uploads/hotels/5e4234de-3850-4b8e-8584-e09c17ccc00e.webp",
+      "/uploads/hotels/bf46a594-b86d-4abf-8ac2-d30b8bb3b397.webp",
+      "/uploads/hotels/9d8828b3-68d9-4087-89e8-b3735038a58d.webp",
+      "/uploads/hotels/03f62964-f1e2-4abe-9fd0-a88a5f6bf099.webp",
+      "/uploads/hotels/4114138c-ee0c-434b-b269-11ec72042659.webp",
+      "/uploads/hotels/ba335df1-5ada-4bbf-8e35-4f4147dfc829.webp",
+      "/uploads/hotels/b5216f63-9e28-41df-b1e3-ab5821143387.webp",
+      "/uploads/hotels/aae524c1-4d7c-4bae-86ee-8a6187e6e44c.webp",
+      "/uploads/hotels/0e973df5-f573-4d41-b648-9c3bba3dd594.webp",
+      "/uploads/hotels/b4099b20-a326-4c61-9659-366b0a6abc4d.webp",
+      "/uploads/hotels/5fdfa5c3-386e-44ae-b804-f715fa8ffec7.webp",
+      "/uploads/hotels/6119d8a8-6b2a-4f63-97ee-af045627f454.webp",
+      "/uploads/hotels/b8f94c23-cb37-46d7-98f5-5a9057bdc32b.webp",
+      "/uploads/hotels/d5f4e5f0-7a7a-47f4-82c6-1f66a4430f4f.webp",
+      "/uploads/hotels/ecf272dd-fb22-4970-84e6-0dcedf63b213.webp",
+      "/uploads/hotels/76ca1372-e7b1-4e38-abe8-d1bebaee1b99.webp",
+      "/uploads/hotels/a93a3cc9-a394-47c8-a980-d7afefb00ad8.webp",
+      "/uploads/hotels/502290d2-5971-4d92-9850-eefdf929067a.webp",
+      "/uploads/hotels/e350d041-56f2-49f2-b125-985ee081b29b.webp",
+      "/uploads/hotels/a315d402-61c5-4197-a16b-51f91b34c9c6.webp",
+      "/uploads/hotels/a8ff7b5e-ddb9-4606-8f29-69830c02d168.webp",
+      "/uploads/hotels/cad7273d-618e-44b4-896d-396da736e26f.webp",
+      "/uploads/hotels/ed16da31-921f-498f-89a4-ca91cf0ba6d6.webp"
+    ],
+    "price": 1720000,
+    "discountPrice": 1350000,
+    "discountPercentage": 22,
+    "rating": 5,
+    "reviewCount": 5,
+    "city": "mashhad",
+    "stars": 2,
+    "foodMenuType": "انتخابی",
+    "roomCount": 20,
+    "floorCount": 4,
+    "amenities": [
+      {
+        "id": 1789917057483,
+        "title": "لابی",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1789917066855,
+        "title": "کافی شاپ",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1789917096005,
+        "title": "آسانسور",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1789917101185,
+        "title": "خودپرداز",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1789917111235,
+        "title": "واکس زن برقی",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1789917135019,
+        "title": "تلویزیون",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789917141963,
+        "title": "یخچال",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789917148673,
+        "title": "اسپیلت",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789917157141,
+        "title": "میز آرایش",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789917179981,
+        "title": "کمد",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789917185175,
+        "title": "سشوار",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789917190579,
+        "title": "فلاسک و سرویس چای",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1789917206063,
+        "title": "حمام و سرویس بهداشتی",
+        "icon": "",
+        "type": "room"
+      }
+    ],
+    "checkInTime": "14:00",
+    "checkOutTime": "12:00",
+    "video": "",
+    "videoPoster": "",
+    "isAvailable": true,
+    "location": {
+      "address": "مشهد، خیابان امام رضا، امام رضا 10",
+      "latitude": 36.278075,
+      "longitude": 59.611934,
+      "mapLink": "",
+      "distances": [
+        {
+          "landmark": "حرم امام رضا",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 10,
+          "timeUnit": "دقیقه",
+          "transportType": "walking"
+        },
+        {
+          "landmark": "ترمینال",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 11,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        },
+        {
+          "landmark": "فرودگاه",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 15,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        },
+        {
+          "landmark": "راه آهن",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 21,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        },
+        {
+          "landmark": "بازار رضا",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 9,
+          "timeUnit": "دقیقه",
+          "transportType": "walking"
+        }
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "slug": "2setareselfhotel",
+    "createdAt": "2026-09-24T06:05:07.562Z",
+    "title": "هتل 2ستاره سلف",
+    "description": "",
+    "thumbnail": "/uploads/hotels/5da6a4e6-1ed5-4614-9739-0218332794f1.webp",
+    "types": "hotel",
+    "gallery": [
+      "/uploads/hotels/5a7c249e-4739-4400-b891-21b7c30d4591.webp",
+      "/uploads/hotels/ecc38837-f2ef-4d13-802c-7e195e72d60d.webp",
+      "/uploads/hotels/ad6d9124-f703-44f3-8095-63f9a2608490.webp",
+      "/uploads/hotels/d0c2c415-a891-4734-a3aa-30d4527e29c9.webp",
+      "/uploads/hotels/57c2e8ac-2b6b-4704-ab6e-19b3fc6a8c93.webp",
+      "/uploads/hotels/59c3308a-5ad3-47de-8dae-9fa5d9b0c35e.webp",
+      "/uploads/hotels/73c60213-1b9c-4a3f-a648-5514dbb69492.webp",
+      "/uploads/hotels/e7dafa0f-ce37-47ea-ad13-6d15636d668e.webp",
+      "/uploads/hotels/b5b2f456-0c63-4b06-bf63-24ce851e6412.webp",
+      "/uploads/hotels/1ac9407a-a9a2-4593-a8e9-c24f7b7d4f7c.webp",
+      "/uploads/hotels/8e94dc31-5791-43b3-9e74-c716d33c79e0.webp",
+      "/uploads/hotels/92bb4159-6f80-4908-8298-8bb3d8bc4d05.webp",
+      "/uploads/hotels/9dfc0a99-2599-4e78-902b-7645d23ff8af.webp"
+    ],
+    "price": 1920000,
+    "discountPrice": 1699000,
+    "discountPercentage": 12,
+    "rating": 5,
+    "reviewCount": 5,
+    "city": "mashhad",
+    "stars": 2,
+    "foodMenuType": "سلف سرویس",
+    "roomCount": 16,
+    "floorCount": 4,
+    "amenities": [
+      {
+        "id": 1790229917294,
+        "title": "لابی",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1790229920924,
+        "title": "رستوران",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1790229928612,
+        "title": "کافی شاپ",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1790229935686,
+        "title": "بالابر برقی مخصوص ویلچر",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1790229967174,
+        "title": "آسانسور",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1790230082440,
+        "title": "نمازخانه",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1790230090482,
+        "title": "سرویس بهداشتی عمومی",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1790230097906,
+        "title": "آب جوش 24 ساعته",
+        "icon": "",
+        "type": "hotel"
+      },
+      {
+        "id": 1790230108562,
+        "title": "تلویزیون",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1790230116408,
+        "title": "یخچال",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1790230122214,
+        "title": "مینی بار",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1790230129418,
+        "title": "اسپیلت",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1790230139636,
+        "title": "میز آرایش",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1790230166908,
+        "title": "کمد",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1790230211535,
+        "title": "چای ساز و سرویس چای",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1790230222638,
+        "title": "سرویس بهداشتی فرنگی",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1790230264337,
+        "title": "سرویس بهداشتی ایرانی",
+        "icon": "",
+        "type": "room"
+      },
+      {
+        "id": 1790230272779,
+        "title": "حمام",
+        "icon": "",
+        "type": "room"
+      }
+    ],
+    "checkInTime": "14:00",
+    "checkOutTime": "12:00",
+    "video": "",
+    "videoPoster": "",
+    "isAvailable": true,
+    "location": {
+      "address": "مشهد، خیابان امام رضا، امام رضا 5",
+      "latitude": 36.284469,
+      "longitude": 59.607733,
+      "mapLink": "",
+      "distances": [
+        {
+          "landmark": "حرم مطهر",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 5,
+          "timeUnit": "دقیقه",
+          "transportType": "walking"
+        },
+        {
+          "landmark": "ترمینال",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 15,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        },
+        {
+          "landmark": "فرودگاه",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 20,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        },
+        {
+          "landmark": "راه آهن",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 17,
+          "timeUnit": "دقیقه",
+          "transportType": "car"
+        },
+        {
+          "landmark": "بازار رضا",
+          "distance": 0,
+          "distanceUnit": "متر",
+          "time": 6,
+          "timeUnit": "دقیقه",
+          "transportType": "walking"
+        }
+      ]
+    }
   }
 ]
