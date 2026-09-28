@@ -18,16 +18,10 @@ const citySlug = computed(() => route.params.CitySlug as string);
 const { setupSeo, breadcrumbItems } = useCitySeo(citySlug);
 setupSeo();
 
-const { filters, resetFilters, priceRange, DEFAULTS } =
-  useFilters();
+const { filters, resetFilters, priceRange, DEFAULTS } = useFilters();
 
-const {
-  hotels,
-  pending,
-  error,
-  fetchInitialHotels,
-  filterHotels,
-} = useHotels();
+const { hotels, pending, error, fetchInitialHotels, filterHotels } =
+  useHotels();
 
 const filterItems = [
   { label: "جستجوی نام هتل", slot: "search" },
@@ -148,14 +142,43 @@ let banners = [
 ];
 
 const storyItems = [
-  { src: "/images/cities/tehran.jpg", label: "تهران", link: "https://example.com/tehran", video: "/videos/tehran.mp4" },
-  { src: "/images/cities/shomal.jpg", label: "شمال", link: "https://example.com/shomal", video: "/videos/shomal.mp4" },
-  { src: "/images/cities/shiraz.jpg", label: "شیراز", link: "https://example.com/shiraz", video: "/videos/shiraz.mp4" },
-  { src: "/images/cities/mashhad.jpg", label: "مشهد", link: "https://example.com/mashhad", video: "/videos/mashhad.mp4" },
-  { src: "/images/cities/kish.jpg", label: "کیش", link: "https://example.com/kish", video: "/videos/kish.mp4" },
-  { src: "/images/cities/geshm.jpg", label: "قشم", link: "https://example.com/geshm", video: "/videos/geshm.mp4" },
+  {
+    src: "/images/cities/tehran.jpg",
+    label: "تهران",
+    link: "https://example.com/tehran",
+    video: "/videos/tehran.mp4",
+  },
+  {
+    src: "/images/cities/shomal.jpg",
+    label: "شمال",
+    link: "https://example.com/shomal",
+    video: "/videos/shomal.mp4",
+  },
+  {
+    src: "/images/cities/shiraz.jpg",
+    label: "شیراز",
+    link: "https://example.com/shiraz",
+    video: "/videos/shiraz.mp4",
+  },
+  {
+    src: "/images/cities/mashhad.jpg",
+    label: "مشهد",
+    link: "https://example.com/mashhad",
+    video: "/videos/mashhad.mp4",
+  },
+  {
+    src: "/images/cities/kish.jpg",
+    label: "کیش",
+    link: "https://example.com/kish",
+    video: "/videos/kish.mp4",
+  },
+  {
+    src: "/images/cities/geshm.jpg",
+    label: "قشم",
+    link: "https://example.com/geshm",
+    video: "/videos/geshm.mp4",
+  },
 ];
-
 
 let linkStorySelected = ref();
 
@@ -164,7 +187,9 @@ const isStoryOpen = ref(false);
 const activeStory = ref<string | null>(null);
 const openStory = (label: string) => {
   activeStory.value = label;
-   linkStorySelected.value = storyItems.find((itme) => itme?.label === label ? itme.link : "")?.link;
+  linkStorySelected.value = storyItems.find((itme) =>
+    itme?.label === label ? itme.link : "",
+  )?.link;
   isStoryOpen.value = true;
 };
 const closeStory = () => {
@@ -183,23 +208,36 @@ const closeStory = () => {
       </template>
     </UBreadcrumb>
 
-    <SwiperBaseSlider :items="banners" :pagination="{ clickable: true }" :autoplay="{
-      delay: 2500,
-      disableOnInteraction: false,
-    }" :timer="false" :breakpoints="{
-      0: { slidesPerView: 1, spaceBetween: 12 },
-      768: { slidesPerView: 1, spaceBetween: 12 },
-    }" class="mb-8">
+    <SwiperBaseSlider
+      :items="banners"
+      :pagination="{ clickable: true }"
+      :autoplay="{
+        delay: 2500,
+        disableOnInteraction: false,
+      }"
+      :timer="false"
+      :breakpoints="{
+        0: { slidesPerView: 1, spaceBetween: 12 },
+        768: { slidesPerView: 1, spaceBetween: 12 },
+      }"
+      class="mb-8"
+    >
       <template #default="{ item }">
         <ULink :to="item.link">
-          <video width="400" height="200" autoplay loop class="w-full object-cover rounded-3xl h-auto md:h-90">
+          <video
+            width="400"
+            height="200"
+            autoplay
+            loop
+            class="w-full object-cover rounded-3xl h-auto md:h-90"
+          >
             <source :src="item.src" type="video/webm" />
           </video>
         </ULink>
       </template>
     </SwiperBaseSlider>
 
-    <div class="mb-6">
+    <!-- <div class="mb-6">
       <div class="flex gap-4 overflow-x-auto scrollbar-hide pb-1 justify-start lg:justify-center">
         <div v-for="item in storyItems" :key="item.label" class="flex flex-col items-center shrink-0 cursor-pointer"
           @click="openStory(item.label)">
@@ -215,51 +253,80 @@ const closeStory = () => {
           <span class="mt-1.5 text-xs md:text-sm text-dark-main font-medium">{{ item.label }}</span>
         </div>
       </div>
-    </div>
+    </div> -->
 
     <FilterWrapper />
 
-    <UModal v-model:open="isStoryOpen" :ui="{
-      overlay: 'bg-black/70 backdrop-blur-sm',
-      content: 'rounded-2xl overflow-hidden w-full sm:max-w-lg',
-    }">
+    <UModal
+      v-model:open="isStoryOpen"
+      :ui="{
+        overlay: 'bg-black/70 backdrop-blur-sm',
+        content: 'rounded-2xl overflow-hidden w-full sm:max-w-lg',
+      }"
+    >
       <template #content>
         <div class="relative w-full bg-black" dir="rtl">
           <div class="flex items-center justify-between p-4">
             <span class="font-bold text-white">استوری {{ activeStory }}</span>
-            <UButton variant="ghost" color="secondary" class="hover:bg-transparent">
-
-              <IconsXmark size="sm" icon-color="text-white" @click="closeStory" />
-
+            <UButton
+              variant="ghost"
+              color="secondary"
+              class="hover:bg-transparent"
+            >
+              <IconsXmark
+                size="sm"
+                icon-color="text-white"
+                @click="closeStory"
+              />
             </UButton>
           </div>
           <video autoplay playsinline class="w-full max-h-[70vh]">
             <source :src="STORY_VIDEO" type="video/mp4" />
           </video>
 
-          <a :href="linkStorySelected"
-            class="bg-white/40 rounded-2xl backdrop-blur-sm absolute bottom-0 left-0 p-3 m-3 text-white">مشاهده و رزرو
-            هتل</a>
+          <a
+            :href="linkStorySelected"
+            class="bg-white/40 rounded-2xl backdrop-blur-sm absolute bottom-0 left-0 p-3 m-3 text-white"
+            >مشاهده و رزرو هتل</a
+          >
         </div>
       </template>
     </UModal>
 
     <div class="grid grid-cols-12 gap-4 mb-6">
       <aside
-        class="section-sidebar-filter p-2 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-18">
-        <div class="section-sidebar-filter_header flex flex-col border-b border-gray-1 py-2">
-          <div class="section-sidebar-filter-header_title flex justify-between items-center">
+        class="section-sidebar-filter p-2 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-18"
+      >
+        <div
+          class="section-sidebar-filter_header flex flex-col border-b border-gray-1 py-2"
+        >
+          <div
+            class="section-sidebar-filter-header_title flex justify-between items-center"
+          >
             <p>فیلتر های هتل</p>
 
-            <UButton v-if="selectedFilterChips.length" variant="ghost" color="error" @click="handleResetFilters">
+            <UButton
+              v-if="selectedFilterChips.length"
+              variant="ghost"
+              color="error"
+              @click="handleResetFilters"
+            >
               لغو فیلتر ها
             </UButton>
           </div>
 
-          <div v-if="selectedFilterChips.length"
-            class="section-sidebar-filter-header__result__filter w-full gap-2 flex flex-wrap mt-3">
-            <UButton v-for="chip in selectedFilterChips" :key="chip.label" variant="ghost" color="info"
-              class="border border-gray-200 rounded-2xl" @click="chip.onRemove()">
+          <div
+            v-if="selectedFilterChips.length"
+            class="section-sidebar-filter-header__result__filter w-full gap-2 flex flex-wrap mt-3"
+          >
+            <UButton
+              v-for="chip in selectedFilterChips"
+              :key="chip.label"
+              variant="ghost"
+              color="info"
+              class="border border-gray-200 rounded-2xl"
+              @click="chip.onRemove()"
+            >
               <span>{{ chip.label }}</span>
               <IconsXmark size="xs" />
             </UButton>
@@ -269,27 +336,45 @@ const closeStory = () => {
         <div class="section-sidebar-filter__body">
           <div class="flex h-full flex-col bg-white">
             <div class="min-h-0 flex-1 overflow-y-auto">
-              <UAccordion type="multiple" :items="filterItems" :unmount-on-hide="false" :default-value="openItems" :ui="{
-                trigger: 'text-base',
-                body: 'text-base text-muted',
-              }" class="w-full">
+              <UAccordion
+                type="multiple"
+                :items="filterItems"
+                :unmount-on-hide="false"
+                :default-value="openItems"
+                :ui="{
+                  trigger: 'text-base',
+                  body: 'text-base text-muted',
+                }"
+                class="w-full"
+              >
                 <template #trailing="{ open }">
-                  <IconsArrowDown :class="[
-                    open ? 'rotate-180' : 'rotate-0',
-                    'transition-transform duration-200 ms-auto',
-                  ]" size="md" icon-color="text-gray-2" />
+                  <IconsArrowDown
+                    :class="[
+                      open ? 'rotate-180' : 'rotate-0',
+                      'transition-transform duration-200 ms-auto',
+                    ]"
+                    size="md"
+                    icon-color="text-gray-2"
+                  />
                 </template>
 
                 <template #search>
                   <div class="pb-4">
-                    <FilterContentSearch v-model="filters.search" filter-type="filters"
-                      @update:model-value="runSearch" />
+                    <FilterContentSearch
+                      v-model="filters.search"
+                      filter-type="filters"
+                      @update:model-value="runSearch"
+                    />
                   </div>
                 </template>
 
                 <template #stars>
                   <div class="pb-4">
-                    <FilterContentStarRating v-model="filters.starRating" filter-type="filters" @apply="runSearch" />
+                    <FilterContentStarRating
+                      v-model="filters.starRating"
+                      filter-type="filters"
+                      @apply="runSearch"
+                    />
                   </div>
                 </template>
 
@@ -305,8 +390,11 @@ const closeStory = () => {
 
                 <template #price>
                   <div class="pb-4">
-                    <FilterContentPriceRange v-model="priceRange" filter-type="filters"
-                      @update:model-value="runSearch" />
+                    <FilterContentPriceRange
+                      v-model="priceRange"
+                      filter-type="filters"
+                      @update:model-value="runSearch"
+                    />
                   </div>
                 </template>
               </UAccordion>
@@ -315,15 +403,22 @@ const closeStory = () => {
         </div>
       </aside>
 
-      <div class="col-span-12 lg:col-span-9 grid gap-4 mb-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-start">
+      <div
+        class="col-span-12 lg:col-span-9 grid gap-4 mb-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-start"
+      >
         <HotelCardSkeleton v-if="pending" v-for="n in 9" :key="n" />
 
         <div v-else-if="error" class="text-red-500">
           خطا در دریافت اطلاعات هتل‌ها
         </div>
 
-        <HotelCardLg v-else v-for="(hotel, index) in hotels" :key="(hotel as any).slug ?? (hotel as any).id"
-          v-bind="mapHotelCard(hotel)" :priority="index === 0" />
+        <HotelCardLg
+          v-else
+          v-for="(hotel, index) in hotels"
+          :key="(hotel as any).slug ?? (hotel as any).id"
+          v-bind="mapHotelCard(hotel)"
+          :priority="index === 0"
+        />
       </div>
     </div>
 
@@ -331,6 +426,9 @@ const closeStory = () => {
 
     <SectionsBannerFooter />
 
-    <SectionsDescriptionContent :title="content.title" :description="content.descrition" />
+    <SectionsDescriptionContent
+      :title="content.title"
+      :description="content.descrition"
+    />
   </div>
 </template>
