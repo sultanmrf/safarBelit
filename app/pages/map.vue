@@ -94,75 +94,150 @@ onMounted(async () => {
       rendererFactory: L.canvas.tile,
       interactive: false,
       maxZoom: 14,
-
       vectorTileLayerStyles: {
+        // =========================
+        // ROADS
+        // =========================
+        transportation: (properties) => {
+          const className = properties?.class;
+
+          switch (className) {
+            case "trunk":
+              return {
+                color: "#777777",
+                weight: 3,
+                opacity: 1,
+              };
+
+            case "primary":
+              return {
+                color: "#888888",
+                weight: 2.5,
+                opacity: 1,
+              };
+
+            case "secondary":
+              return {
+                color: "#999999",
+                weight: 2,
+                opacity: 1,
+              };
+
+            case "tertiary":
+              return {
+                color: "#aaaaaa",
+                weight: 1.6,
+                opacity: 1,
+              };
+
+            case "minor":
+            case "service":
+              return {
+                color: "#bbbbbb",
+                weight: 1,
+                opacity: 1,
+              };
+
+            default:
+              return {
+                color: "#999999",
+                weight: 1,
+                opacity: 1,
+              };
+          }
+        },
+
+        // =========================
+        // WATER
+        // =========================
         water: {
           fill: true,
-          fillColor: "#a9d8f5",
-          fillOpacity: 0.8,
-          color: "#7dbde5",
+          fillColor: "#d9edf7",
+          fillOpacity: 0.9,
+          color: "#9ccfe8",
           weight: 1,
+          opacity: 1,
         },
 
+        // =========================
+        // WATERWAYS
+        // =========================
         waterway: {
-          color: "#7dbde5",
-          weight: 1.5,
-          opacity: 0.8,
-        },
-
-        park: {
-          fill: true,
-          fillColor: "#c8e6c9",
-          fillOpacity: 0.7,
-          color: "#a5d6a7",
-          weight: 0.5,
-        },
-
-        landuse: {
-          fill: true,
-          fillColor: "#eeeeee",
-          fillOpacity: 0.5,
-          color: "#dddddd",
-          weight: 0.5,
-        },
-
-        landcover: {
-          fill: true,
-          fillColor: "#e8f0e3",
-          fillOpacity: 0.4,
-          color: "#d5dfd0",
-          weight: 0.5,
-        },
-
-        building: {
-          fill: true,
-          fillColor: "#dddddd",
-          fillOpacity: 0.7,
-          color: "#bbbbbb",
-          weight: 0.4,
-        },
-
-        transportation: {
-          color: "#999999",
+          color: "#9ccfe8",
           weight: 1.5,
           opacity: 0.9,
         },
 
-        transportation_name: {
-          color: "#666666",
-          weight: 1,
-        },
-
-        boundary: {
-          color: "#888888",
-          weight: 1,
-          opacity: 0.6,
-          fill: false,
-        },
-
+        // =========================
+        // AIRPORT / AEROWAY
+        // =========================
         aeroway: {
           color: "#999999",
           weight: 1,
+          opacity: 0.8,
+        },
+
+        // =========================
+        // HIDE OTHER LAYERS
+        // =========================
+        place: {
+          opacity: 0,
+          fillOpacity: 0,
+        },
+
+        poi: {
+          opacity: 0,
+          fillOpacity: 0,
+        },
+
+        housenumber: {
+          opacity: 0,
+          fillOpacity: 0,
+        },
+
+        transportation_name: {
+          opacity: 0,
+          fillOpacity: 0,
+        },
+
+        water_name: {
+          opacity: 0,
+          fillOpacity: 0,
+        },
+
+        aerodrome_label: {
+          opacity: 0,
+          fillOpacity: 0,
+        },
+
+        mountain_peak: {
+          opacity: 0,
+          fillOpacity: 0,
+        },
+
+        building: {
+          opacity: 0,
+          fillOpacity: 0,
+        },
+
+        boundary: {
+          opacity: 0,
+          fillOpacity: 0,
+        },
+
+        park: {
+          opacity: 0,
+          fillOpacity: 0,
+        },
+
+        landuse: {
+          opacity: 0,
+          fillOpacity: 0,
+        },
+
+        landcover: {
+          opacity: 0,
+          fillOpacity: 0,
         },
       },
     });
