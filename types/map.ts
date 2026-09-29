@@ -4,4 +4,4 @@ export interface MapHotelMarker {
   lng: number;
 }
 
-export type VectorTileStatus = "disabled" | "loading" | "loaded" | "error";
+export type VectorTileStatus = "disabled" | "loading" | "loaded" | "empty" | "error";

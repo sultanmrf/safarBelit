@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import type { Map as LeafletMap, GridLayer, LatLngTuple } from "leaflet";
+import type {
+  Map as MaplibreMap,
+  LngLatLike,
+  StyleSpecification,
+  ExpressionSpecification,
+} from "maplibre-gl";
 
-import type { MapHotelMarker, VectorTileStatus } from "~/types/map";
+import type { MapHotelMarker, VectorTileStatus } from "~~/types/map";
 
-import "leaflet/dist/leaflet.css";
-
-import markerIcon from "leaflet/dist/images/marker-icon.png";
-import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
-import markerShadow from "leaflet/dist/images/marker-shadow.png";
+import "maplibre-gl/dist/maplibre-gl.css";
 
 useSeoMeta({
   title: "تست نقشه وکتوری",
@@ -24,10 +25,12 @@ useSeoMeta({
  * /maps/iran/*  ->  http://127.0.0.1:3001/iran/*
  */
 const VECTOR_TILE_URL = "/maps/iran/{z}/{x}/{y}";
+const VECTOR_SOURCE_ID = "iran";
+// تایل‌های OpenMapTiles معمولاً تا زوم 16 تولید می‌شوند؛ زوم‌های بالاتر overzoom می‌شوند
+const VECTOR_SOURCE_MAX_ZOOM = 16;
 
-const FALLBACK_RASTER_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-
-const MASHHAD_CENTER: LatLngTuple = [36.297, 59.606];
+// MapLibre ترتیب [lng, lat] دارد
+const MASHHAD_CENTER: LngLatLike = [59.606, 36.297];
 
 const DEFAULT_ZOOM = 13;
 
@@ -53,6 +56,7 @@ const statusLabels: Record<VectorTileStatus, string> = {
   disabled: "غیرفعال (آدرس تنظیم نشده)",
   loading: "در حال بارگذاری...",
   loaded: "بارگذاری شد",
+  empty: "داده‌ای دریافت نشد (تایل خالی یا 404)",
   error: "خطا در بارگذاری",
 };
 
@@ -69,238 +73,204 @@ const vectorStatus = ref<VectorTileStatus>(
   VECTOR_TILE_URL ? "loading" : "disabled",
 );
 
-let map: LeafletMap | null = null;
+let map: MaplibreMap | null = null;
+
+const roadColor: ExpressionSpecification = [
+  "match",
+  ["get", "class"],
+  "trunk",
+  "#777777",
+  "primary",
+  "#888888",
+  "secondary",
+  "#999999",
+  "tertiary",
+  "#aaaaaa",
+  ["minor", "service"],
+  "#bbbbbb",
+  "#999999",
+];
+
+const roadWidth: ExpressionSpecification = [
+  "match",
+  ["get", "class"],
+  "trunk",
+  3,
+  "primary",
+  2.5,
+  "secondary",
+  2,
+  "tertiary",
+  1.6,
+  1,
+];
+
+const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
+  version: 8,
+  sources: {
+    [VECTOR_SOURCE_ID]: {
+      type: "vector",
+      tiles: [tileUrl],
+      minzoom: 0,
+      maxzoom: VECTOR_SOURCE_MAX_ZOOM,
+      attribution: "&copy; OpenStreetMap",
+    },
+  },
+  layers: [
+    {
+      id: "background",
+      type: "background",
+      paint: { "background-color": "#ffffff" },
+    },
+    {
+      id: "water",
+      type: "fill",
+      source: VECTOR_SOURCE_ID,
+      "source-layer": "water",
+      paint: {
+        "fill-color": "#d9edf7",
+        "fill-opacity": 0.9,
+        "fill-outline-color": "#9ccfe8",
+      },
+    },
+    {
+      id: "waterway",
+      type: "line",
+      source: VECTOR_SOURCE_ID,
+      "source-layer": "waterway",
+      paint: {
+        "line-color": "#9ccfe8",
+        "line-width": 1.5,
+        "line-opacity": 0.9,
+      },
+    },
+    {
+      id: "aeroway",
+      type: "line",
+      source: VECTOR_SOURCE_ID,
+      "source-layer": "aeroway",
+      paint: {
+        "line-color": "#999999",
+        "line-width": 1,
+        "line-opacity": 0.8,
+      },
+    },
+    {
+      id: "transportation",
+      type: "line",
+      source: VECTOR_SOURCE_ID,
+      "source-layer": "transportation",
+      layout: {
+        "line-join": "round",
+        "line-cap": "round",
+      },
+      paint: {
+        "line-color": roadColor,
+        "line-width": roadWidth,
+        "line-opacity": 1,
+      },
+    },
+  ],
+});
+
+const buildRasterStyle = (): StyleSpecification => ({
+  version: 8,
+  sources: {
+    osm: {
+      type: "raster",
+      tileSize: 256,
+      maxzoom: 19,
+      attribution: "&copy; OpenStreetMap",
+    },
+  },
+  layers: [{ id: "osm", type: "raster", source: "osm" }],
+});
 
 onMounted(async () => {
-  const L = (await import("leaflet")).default;
-
-  // leaflet.vectorgrid به L سراسری وابسته است
-  (window as unknown as { L: typeof L }).L = L;
-
-  await import("leaflet.vectorgrid");
+  const { Map, Marker, Popup, NavigationControl } = await import("maplibre-gl");
 
   if (!mapEl.value) return;
 
-  map = L.map(mapEl.value, {
+  // Web Worker مپ‌لیبر آدرس نسبی را resolve نمی‌کند
+  const style = buildVectorStyle(`${window.location.origin}${VECTOR_TILE_URL}`);
+
+  map = new Map({
+    container: mapEl.value,
+    style,
     center: MASHHAD_CENTER,
     zoom: DEFAULT_ZOOM,
     minZoom: 5,
-    maxZoom: 14,
-    zoomControl: true,
+    maxZoom: 19,
   });
+
+  map.addControl(new NavigationControl({ showCompass: false }), "top-left");
 
   if (VECTOR_TILE_URL) {
-    const vectorLayer: GridLayer = L.vectorGrid.protobuf(VECTOR_TILE_URL, {
-      rendererFactory: L.canvas.tile,
-      interactive: false,
-      maxZoom: 14,
-      vectorTileLayerStyles: {
-        // =========================
-        // ROADS
-        // =========================
-        transportation: (properties) => {
-          const className = properties?.class;
-
-          switch (className) {
-            case "trunk":
-              return {
-                color: "#777777",
-                weight: 3,
-                opacity: 1,
-              };
-
-            case "primary":
-              return {
-                color: "#888888",
-                weight: 2.5,
-                opacity: 1,
-              };
-
-            case "secondary":
-              return {
-                color: "#999999",
-                weight: 2,
-                opacity: 1,
-              };
-
-            case "tertiary":
-              return {
-                color: "#aaaaaa",
-                weight: 1.6,
-                opacity: 1,
-              };
-
-            case "minor":
-            case "service":
-              return {
-                color: "#bbbbbb",
-                weight: 1,
-                opacity: 1,
-              };
-
-            default:
-              return {
-                color: "#999999",
-                weight: 1,
-                opacity: 1,
-              };
-          }
-        },
-
-        // =========================
-        // WATER
-        // =========================
-        water: {
-          fill: true,
-          fillColor: "#d9edf7",
-          fillOpacity: 0.9,
-          color: "#9ccfe8",
-          weight: 1,
-          opacity: 1,
-        },
-
-        // =========================
-        // WATERWAYS
-        // =========================
-        waterway: {
-          color: "#9ccfe8",
-          weight: 1.5,
-          opacity: 0.9,
-        },
-
-        // =========================
-        // AIRPORT / AEROWAY
-        // =========================
-        aeroway: {
-          color: "#999999",
-          weight: 1,
-          opacity: 0.8,
-        },
-
-        // =========================
-        // HIDE OTHER LAYERS
-        // =========================
-        place: {
-          opacity: 0,
-          fillOpacity: 0,
-        },
-
-        poi: {
-          opacity: 0,
-          fillOpacity: 0,
-        },
-
-        housenumber: {
-          opacity: 0,
-          fillOpacity: 0,
-        },
-
-        transportation_name: {
-          opacity: 0,
-          fillOpacity: 0,
-        },
-
-        water_name: {
-          opacity: 0,
-          fillOpacity: 0,
-        },
-
-        aerodrome_label: {
-          opacity: 0,
-          fillOpacity: 0,
-        },
-
-        mountain_peak: {
-          opacity: 0,
-          fillOpacity: 0,
-        },
-
-        building: {
-          opacity: 0,
-          fillOpacity: 0,
-        },
-
-        boundary: {
-          opacity: 0,
-          fillOpacity: 0,
-        },
-
-        park: {
-          opacity: 0,
-          fillOpacity: 0,
-        },
-
-        landuse: {
-          opacity: 0,
-          fillOpacity: 0,
-        },
-
-        landcover: {
-          opacity: 0,
-          fillOpacity: 0,
-        },
-      },
+    map.on("sourcedataloading", (e) => {
+      if (e.sourceId === VECTOR_SOURCE_ID) vectorStatus.value = "loading";
     });
 
-    vectorLayer.on("loading", () => (vectorStatus.value = "loading"));
+    // مپ‌لیبر تایل 404 را بدون خطا نادیده می‌گیرد؛ وجود داده بعد از idle بررسی می‌شود
+    map.on("idle", () => {
+      if (vectorStatus.value === "error") return;
 
-    vectorLayer.on("load", () => (vectorStatus.value = "loaded"));
+      const hasFeatures =
+        map!.querySourceFeatures(VECTOR_SOURCE_ID, {
+          sourceLayer: "transportation",
+        }).length > 0;
 
-    vectorLayer.on("tileerror", () => (vectorStatus.value = "error"));
+      vectorStatus.value = hasFeatures ? "loaded" : "empty";
+    });
 
-    vectorLayer.addTo(map);
-  } else {
-    L.tileLayer(FALLBACK_RASTER_URL, {
-      maxZoom: 14,
-      attribution: "&copy; OpenStreetMap",
-    }).addTo(map);
+    map.on("error", (e) => {
+      if ((e as { sourceId?: string }).sourceId === VECTOR_SOURCE_ID) {
+        vectorStatus.value = "error";
+      }
+    });
   }
 
-  const icon = L.icon({
-    iconUrl: markerIcon,
-    iconRetinaUrl: markerIcon2x,
-    shadowUrl: markerShadow,
-
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41],
-  });
+  const markerColor = getComputedStyle(document.documentElement)
+    .getPropertyValue("--primary-color")
+    .trim();
 
   hotels.forEach((hotel) => {
-    L.marker([hotel.lat, hotel.lng], { icon })
-      .bindPopup(
-        `
-        <div dir="rtl" class="font-bold">
-          ${hotel.name}
-        </div>
+    const popup = new Popup({ offset: 25 }).setHTML(
+      `
+      <div dir="rtl" class="font-bold">
+        ${hotel.name}
+      </div>
 
-        <div dir="rtl">
-          مشهد مقدس
-        </div>
-        `,
-      )
+      <div dir="rtl">
+        مشهد مقدس
+      </div>
+      `,
+    );
+
+    new Marker({ color: markerColor || undefined })
+      .setLngLat([hotel.lng, hotel.lat])
+      .setPopup(popup)
       .addTo(map!);
   });
 
-  map.on("zoomend", () => (currentZoom.value = map!.getZoom()));
+  map.on("zoomend", () => {
+    currentZoom.value = Number(map!.getZoom().toFixed(1));
+  });
 
   map.on("click", (e) => {
     clickedLatLng.value = {
-      lat: e.latlng.lat.toFixed(6),
-      lng: e.latlng.lng.toFixed(6),
+      lat: e.lngLat.lat.toFixed(6),
+      lng: e.lngLat.lng.toFixed(6),
     };
   });
 });
 
 onBeforeUnmount(() => {
-  map?.off();
   map?.remove();
   map = null;
 });
 
 const flyToMashhad = () => {
-  map?.flyTo(MASHHAD_CENTER, DEFAULT_ZOOM);
+  map?.flyTo({ center: MASHHAD_CENTER, zoom: DEFAULT_ZOOM });
 };
 </script>
 
@@ -327,7 +297,9 @@ const flyToMashhad = () => {
             ? 'error'
             : vectorStatus === 'loaded'
               ? 'success'
-              : 'neutral'
+              : vectorStatus === 'empty'
+                ? 'warning'
+                : 'neutral'
         "
         variant="soft"
       >
