@@ -23,7 +23,7 @@ useSeoMeta({
  * Nginx:
  * /maps/iran/*  ->  http://127.0.0.1:3001/iran/*
  */
-const VECTOR_TILE_URL = "/maps/iran/{z}/{x}/{y}.pbf";
+const VECTOR_TILE_URL = "/maps/iran/{z}/{x}/{y}";
 
 const FALLBACK_RASTER_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
