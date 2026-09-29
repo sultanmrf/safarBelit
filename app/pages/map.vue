@@ -85,19 +85,86 @@ onMounted(async () => {
     center: MASHHAD_CENTER,
     zoom: DEFAULT_ZOOM,
     minZoom: 5,
-    maxZoom: 19,
+    maxZoom: 14,
     zoomControl: true,
   });
 
   if (VECTOR_TILE_URL) {
     const vectorLayer: GridLayer = L.vectorGrid.protobuf(VECTOR_TILE_URL, {
       rendererFactory: L.canvas.tile,
-
       interactive: false,
+      maxZoom: 14,
 
-      maxZoom: 19,
+      vectorTileLayerStyles: {
+        water: {
+          fill: true,
+          fillColor: "#a9d8f5",
+          fillOpacity: 0.8,
+          color: "#7dbde5",
+          weight: 1,
+        },
 
-      vectorTileLayerStyles: {},
+        waterway: {
+          color: "#7dbde5",
+          weight: 1.5,
+          opacity: 0.8,
+        },
+
+        park: {
+          fill: true,
+          fillColor: "#c8e6c9",
+          fillOpacity: 0.7,
+          color: "#a5d6a7",
+          weight: 0.5,
+        },
+
+        landuse: {
+          fill: true,
+          fillColor: "#eeeeee",
+          fillOpacity: 0.5,
+          color: "#dddddd",
+          weight: 0.5,
+        },
+
+        landcover: {
+          fill: true,
+          fillColor: "#e8f0e3",
+          fillOpacity: 0.4,
+          color: "#d5dfd0",
+          weight: 0.5,
+        },
+
+        building: {
+          fill: true,
+          fillColor: "#dddddd",
+          fillOpacity: 0.7,
+          color: "#bbbbbb",
+          weight: 0.4,
+        },
+
+        transportation: {
+          color: "#999999",
+          weight: 1.5,
+          opacity: 0.9,
+        },
+
+        transportation_name: {
+          color: "#666666",
+          weight: 1,
+        },
+
+        boundary: {
+          color: "#888888",
+          weight: 1,
+          opacity: 0.6,
+          fill: false,
+        },
+
+        aeroway: {
+          color: "#999999",
+          weight: 1,
+        },
+      },
     });
 
     vectorLayer.on("loading", () => (vectorStatus.value = "loading"));
@@ -109,7 +176,7 @@ onMounted(async () => {
     vectorLayer.addTo(map);
   } else {
     L.tileLayer(FALLBACK_RASTER_URL, {
-      maxZoom: 19,
+      maxZoom: 14,
       attribution: "&copy; OpenStreetMap",
     }).addTo(map);
   }
