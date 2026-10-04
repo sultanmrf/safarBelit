@@ -1,15 +1,9 @@
 <script setup lang="ts">
-
 import type {
-
-  Map as MaplibreMap,
-
-  LngLatLike,
-
-  StyleSpecification,
-
-  ExpressionSpecification,
-
+  Map as MaplibreMap,
+  LngLatLike,
+  StyleSpecification,
+  ExpressionSpecification,
 } from "maplibre-gl";
 
 import type { MapHotelMarker, VectorTileStatus } from "~~/types/map";
@@ -17,11 +11,9 @@ import type { MapHotelMarker, VectorTileStatus } from "~~/types/map";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 useSeoMeta({
+  title: "تست نقشه وکتوری",
 
-  title: "تست نقشه وکتوری",
-
-  robots: "noindex, nofollow",
-
+  robots: "noindex, nofollow",
 });
 
 const VECTOR_TILE_URL = "/maps/iran/{z}/{x}/{y}";
@@ -43,51 +35,41 @@ const MASHHAD_CENTER: LngLatLike = [59.606, 36.297];
 const DEFAULT_ZOOM = 13;
 
 const hotels: MapHotelMarker[] = [
+  {
+    name: "هتل درویشی",
 
-  {
+    lat: 36.2865,
 
-    name: "هتل درویشی",
+    lng: 59.6082,
+  },
 
-    lat: 36.2865,
+  {
+    name: "هتل قصر طلایی",
 
-    lng: 59.6082,
+    lat: 36.2869,
 
-  },
+    lng: 59.6005,
+  },
 
-  {
+  {
+    name: "هتل فضیلت",
 
-    name: "هتل قصر طلایی",
+    lat: 36.2878,
 
-    lat: 36.2869,
-
-    lng: 59.6005,
-
-  },
-
-  {
-
-    name: "هتل فضیلت",
-
-    lat: 36.2878,
-
-    lng: 59.6142,
-
-  },
-
+    lng: 59.6142,
+  },
 ];
 
 const statusLabels: Record<VectorTileStatus, string> = {
+  disabled: "غیرفعال (آدرس تنظیم نشده)",
 
-  disabled: "غیرفعال (آدرس تنظیم نشده)",
+  loading: "در حال بارگذاری...",
 
-  loading: "در حال بارگذاری...",
+  loaded: "بارگذاری شد",
 
-  loaded: "بارگذاری شد",
+  empty: "داده‌ای دریافت نشد (تایل خالی یا 404)",
 
-  empty: "داده‌ای دریافت نشد (تایل خالی یا 404)",
-
-  error: "خطا در بارگذاری",
-
+  error: "خطا در بارگذاری",
 };
 
 const mapEl = ref<HTMLDivElement | null>(null);
@@ -95,17 +77,13 @@ const mapEl = ref<HTMLDivElement | null>(null);
 const currentZoom = ref(DEFAULT_ZOOM);
 
 const clickedLatLng = ref<{
+  lat: string;
 
-  lat: string;
-
-  lng: string;
-
+  lng: string;
 } | null>(null);
 
 const vectorStatus = ref<VectorTileStatus>(
-
-  VECTOR_TILE_URL ? "loading" : "disabled",
-
+  VECTOR_TILE_URL ? "loading" : "disabled",
 );
 
 let map: MaplibreMap | null = null;
@@ -117,37 +95,35 @@ let map: MaplibreMap | null = null;
  */
 
 const roadColor: ExpressionSpecification = [
+  "match",
 
-  "match",
+  ["get", "class"],
 
-  ["get", "class"],
+  "trunk",
 
-  "trunk",
+  "#ffffff",
 
-  "#ffffff",
+  "primary",
 
-  "primary",
+  "#ffffff",
 
-  "#ffffff",
+  "secondary",
 
-  "secondary",
+  "#ffffff",
 
-  "#ffffff",
+  "tertiary",
 
-  "tertiary",
+  "#ffffff",
 
-  "#ffffff",
+  "minor",
 
-  "minor",
+  "#ffffff",
 
-  "#ffffff",
+  "service",
 
-  "service",
+  "#f8f8f8",
 
-  "#f8f8f8",
-
-  "#ffffff",
-
+  "#ffffff",
 ];
 
 /**
@@ -157,115 +133,94 @@ const roadColor: ExpressionSpecification = [
  */
 
 const roadWidth: ExpressionSpecification = [
+  "match",
 
-  "match",
+  ["get", "class"],
 
-  ["get", "class"],
+  "trunk",
 
-  "trunk",
+  3,
 
-  3,
+  "primary",
 
-  "primary",
+  2.5,
 
-  2.5,
+  "secondary",
 
-  "secondary",
+  2,
 
-  2,
+  "tertiary",
 
-  "tertiary",
+  1.6,
 
-  1.6,
-
-  1,
-
+  1,
 ];
 
 const POI_ICON_DEFINITIONS = {
+  "bus-stop": {
+    path: "/map-icons/poi/bus-stop.svg",
 
-  "bus-stop": {
+    className: "bus",
 
-    path: "/map-icons/poi/bus-stop.svg",
+    subclass: "bus_stop",
+  },
 
-    className: "bus",
+  "bus-station": {
+    path: "/map-icons/poi/bus-station.svg",
 
-    subclass: "bus_stop",
+    className: "bus",
 
-  },
+    subclass: "bus_station",
+  },
 
-  "bus-station": {
+  hospital: {
+    path: "/map-icons/poi/hospital.svg",
 
-    path: "/map-icons/poi/bus-station.svg",
+    className: "hospital",
 
-    className: "bus",
+    subclass: "hospital",
+  },
 
-    subclass: "bus_station",
+  clinic: {
+    path: "/map-icons/poi/clinic.svg",
 
-  },
+    className: "hospital",
 
-  hospital: {
+    subclass: "clinic",
+  },
 
-    path: "/map-icons/poi/hospital.svg",
+  "nursing-home": {
+    path: "/map-icons/poi/nursing-home.svg",
 
-    className: "hospital",
+    className: "hospital",
 
-    subclass: "hospital",
+    subclass: "nursing_home",
+  },
 
-  },
+  "railway-station": {
+    path: "/map-icons/poi/railway-station.svg",
 
-  clinic: {
+    className: "railway",
 
-    path: "/map-icons/poi/clinic.svg",
+    subclass: "station",
+  },
 
-    className: "hospital",
+  attraction: {
+    path: "/map-icons/poi/attraction.svg",
 
-    subclass: "clinic",
+    className: "attraction",
 
-  },
+    subclass: "attraction",
+  },
 
-  "nursing-home": {
+  viewpoint: {
+    path: "/map-icons/poi/viewpoint.svg",
 
-    path: "/map-icons/poi/nursing-home.svg",
+    className: "attraction",
 
-    className: "hospital",
-
-    subclass: "nursing_home",
-
-  },
-
-  "railway-station": {
-
-    path: "/map-icons/poi/railway-station.svg",
-
-    className: "railway",
-
-    subclass: "station",
-
-  },
-
-  attraction: {
-
-    path: "/map-icons/poi/attraction.svg",
-
-    className: "attraction",
-
-    subclass: "attraction",
-
-  },
-
-  viewpoint: {
-
-    path: "/map-icons/poi/viewpoint.svg",
-
-    className: "attraction",
-
-    subclass: "viewpoint",
-
-  },
-
+    subclass: "viewpoint",
+  },
 } as const;
-
 
 /**
  * Load POI SVG icons into MapLibre.
@@ -274,9 +229,7 @@ const POI_ICON_DEFINITIONS = {
  * needs a map instance before addImage() can be used.
  */
 async function loadPoiIcons(map: MaplibreMap): Promise<void> {
-  for (const [iconId, definition] of Object.entries(
-    POI_ICON_DEFINITIONS,
-  )) {
+  for (const [iconId, definition] of Object.entries(POI_ICON_DEFINITIONS)) {
     if (map.hasImage(iconId)) {
       continue;
     }
@@ -288,54 +241,49 @@ async function loadPoiIcons(map: MaplibreMap): Promise<void> {
         pixelRatio: 2,
       });
     } catch (error) {
-      console.error(
-        `POI icon could not be loaded: ${definition.path}`,
-        error,
-      );
+      console.error(`POI icon could not be loaded: ${definition.path}`, error);
     }
   }
 }
 
 const poiIconImage: ExpressionSpecification = [
+  "match",
 
-  "match",
+  ["concat", ["get", "class"], ":", ["get", "subclass"]],
 
-  ["concat", ["get", "class"], ":", ["get", "subclass"]],
+  "bus:bus_stop",
 
-  "bus:bus_stop",
+  "bus-stop",
 
-  "bus-stop",
+  "bus:bus_station",
 
-  "bus:bus_station",
+  "bus-station",
 
-  "bus-station",
+  "hospital:hospital",
 
-  "hospital:hospital",
+  "hospital",
 
-  "hospital",
+  "hospital:clinic",
 
-  "hospital:clinic",
+  "clinic",
 
-  "clinic",
+  "hospital:nursing_home",
 
-  "hospital:nursing_home",
+  "nursing-home",
 
-  "nursing-home",
+  "railway:station",
 
-  "railway:station",
+  "railway-station",
 
-  "railway-station",
+  "attraction:attraction",
 
-  "attraction:attraction",
+  "attraction",
 
-  "attraction",
+  "attraction:viewpoint",
 
-  "attraction:viewpoint",
+  "viewpoint",
 
-  "viewpoint",
-
-  "",
-
+  "",
 ];
 
 /**
@@ -344,1394 +292,1171 @@ const poiIconImage: ExpressionSpecification = [
 
  */
 
+const poiLayer: any = {
+  id: "poi",
+  type: "symbol",
+  source: VECTOR_SOURCE_ID,
+  "source-layer": "poi",
+
+  minzoom: 13,
+
+  layout: {
+    "icon-image": poiIconImage,
+
+    "icon-size": [
+      "interpolate",
+      ["linear"],
+      ["zoom"],
+      13,
+      0.55,
+      14,
+      0.65,
+      15,
+      0.75,
+      16,
+      0.85,
+    ],
+
+    "icon-anchor": "center",
+    "icon-allow-overlap": false,
+    "icon-ignore-placement": false,
+    "icon-padding": 4,
+
+    "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"], ""],
+
+    "text-size": [
+      "interpolate",
+      ["linear"],
+      ["zoom"],
+      13,
+      8,
+      14,
+      9,
+      15,
+      10,
+      16,
+      11,
+    ],
+
+    "text-anchor": "top",
+    "text-offset": [0, 1.1],
+    "text-padding": 4,
+    "text-max-width": 10,
+
+    "text-allow-overlap": false,
+    "text-ignore-placement": false,
+
+    "symbol-spacing": 180,
+  },
+
+  paint: {
+    "text-color": "#374151",
+    "text-halo-color": "#ffffff",
+    "text-halo-width": 1.5,
+    "text-halo-blur": 0.2,
+
+    "icon-opacity": [
+      "interpolate",
+      ["linear"],
+      ["zoom"],
+      13,
+      0.85,
+      14,
+      0.95,
+      15,
+      1,
+    ],
+  },
+};
+
 const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
+  version: 8,
 
-  version: 8,
+  sources: {
+    [VECTOR_SOURCE_ID]: {
+      type: "vector",
 
-  sources: {
+      tiles: [tileUrl],
 
-    [VECTOR_SOURCE_ID]: {
+      minzoom: 0,
 
-      type: "vector",
+      maxzoom: VECTOR_SOURCE_MAX_ZOOM,
 
-      tiles: [tileUrl],
+      attribution: "&copy; OpenStreetMap",
+    },
+  },
 
-      minzoom: 0,
+  layers: [
+    {
+      id: "background",
 
-      maxzoom: VECTOR_SOURCE_MAX_ZOOM,
+      type: "background",
 
-      attribution: "&copy; OpenStreetMap",
+      paint: {
+        "background-color": "#ffffff",
+      },
+    },
 
-    },
+    {
+      id: "landcover",
 
-  },
+      type: "fill",
 
-  layers: [
+      source: VECTOR_SOURCE_ID,
 
-    {
+      "source-layer": "landcover",
 
-      id: "background",
+      minzoom: 7,
 
-      type: "background",
+      paint: {
+        "fill-color": [
+          "match",
 
-      paint: {
+          ["get", "class"],
 
-        "background-color": "#ffffff",
+          "wood",
 
-      },
+          "#d9ead3",
 
-    },
+          "grass",
 
-    {
+          "#e3f0dc",
 
-      id: "landcover",
+          "wetland",
 
-      type: "fill",
+          "#dceee8",
 
-      source: VECTOR_SOURCE_ID,
+          "sand",
 
-      "source-layer": "landcover",
+          "#f1e7c8",
 
-      minzoom: 7,
+          "farmland",
 
-      paint: {
+          "#e8efd5",
 
-        "fill-color": [
+          "ice",
 
-          "match",
+          "#eaf5f8",
 
-          ["get", "class"],
+          "#e3f0dc",
+        ],
 
-          "wood",
+        "fill-opacity": [
+          "interpolate",
 
-          "#d9ead3",
+          ["linear"],
 
-          "grass",
+          ["zoom"],
 
-          "#e3f0dc",
+          7,
 
-          "wetland",
+          0.25,
 
-          "#dceee8",
+          10,
 
-          "sand",
+          0.35,
 
-          "#f1e7c8",
+          13,
 
-          "farmland",
+          0.45,
 
-          "#e8efd5",
+          16,
 
-          "ice",
+          0.55,
+        ],
+      },
+    },
 
-          "#eaf5f8",
+    {
+      id: "landuse",
 
-          "#e3f0dc",
+      type: "fill",
 
-        ],
+      source: VECTOR_SOURCE_ID,
 
-        "fill-opacity": [
+      "source-layer": "landuse",
 
-          "interpolate",
+      minzoom: 9,
 
-          ["linear"],
+      paint: {
+        "fill-color": [
+          "match",
 
-          ["zoom"],
+          ["get", "class"],
 
-          7,
+          "residential",
 
-          0.25,
+          "#f5f2eb",
 
-          10,
+          "commercial",
 
-          0.35,
+          "#f3eee5",
 
-          13,
+          "industrial",
 
-          0.45,
+          "#ebe7e0",
 
-          16,
+          "school",
 
-          0.55,
+          "#eee9d8",
 
-        ],
+          "hospital",
 
-      },
+          "#f0e4e4",
 
-    },
+          "park",
 
-    {
+          "#e4f0df",
 
-      id: "landuse",
+          "#f5f2eb",
+        ],
 
-      type: "fill",
+        "fill-opacity": 0.55,
+      },
+    },
 
-      source: VECTOR_SOURCE_ID,
+    {
+      id: "park",
 
-      "source-layer": "landuse",
+      type: "fill",
 
-      minzoom: 9,
+      source: VECTOR_SOURCE_ID,
 
-      paint: {
+      "source-layer": "park",
 
-        "fill-color": [
+      minzoom: 9,
 
-          "match",
+      paint: {
+        "fill-color": "#dcebd7",
 
-          ["get", "class"],
+        "fill-opacity": [
+          "interpolate",
 
-          "residential",
+          ["linear"],
 
-          "#f5f2eb",
+          ["zoom"],
 
-          "commercial",
+          9,
 
-          "#f3eee5",
+          0.35,
 
-          "industrial",
+          12,
 
-          "#ebe7e0",
+          0.5,
 
-          "school",
+          16,
 
-          "#eee9d8",
-
-          "hospital",
-
-          "#f0e4e4",
-
-          "park",
-
-          "#e4f0df",
-
-          "#f5f2eb",
-
-        ],
-
-        "fill-opacity": 0.55,
-
-      },
-
-    },
-
-    {
-
-      id: "park",
-
-      type: "fill",
-
-      source: VECTOR_SOURCE_ID,
-
-      "source-layer": "park",
-
-      minzoom: 9,
-
-      paint: {
-
-        "fill-color": "#dcebd7",
-
-        "fill-opacity": [
-
-          "interpolate",
-
-          ["linear"],
-
-          ["zoom"],
-
-          9,
-
-          0.35,
-
-          12,
-
-          0.5,
-
-          16,
-
-          0.7,
-
-        ],
-
-      },
-
-    },
-
-    /**
+          0.7,
+        ],
+      },
+    } /**
 
      * Water
 
-     */
+     */,
 
-    {
+    {
+      id: "water",
 
-      id: "water",
+      type: "fill",
 
-      type: "fill",
+      source: VECTOR_SOURCE_ID,
 
-      source: VECTOR_SOURCE_ID,
+      "source-layer": "water",
 
-      "source-layer": "water",
+      paint: {
+        "fill-color": "#d9edf7",
 
-      paint: {
+        "fill-opacity": 0.9,
 
-        "fill-color": "#d9edf7",
-
-        "fill-opacity": 0.9,
-
-        "fill-outline-color": "#9ccfe8",
-
-      },
-
-    },
-
-    /**
+        "fill-outline-color": "#9ccfe8",
+      },
+    } /**
 
      * Waterway
 
-     */
+     */,
 
-    {
+    {
+      id: "waterway",
 
-      id: "waterway",
+      type: "line",
 
-      type: "line",
+      source: VECTOR_SOURCE_ID,
 
-      source: VECTOR_SOURCE_ID,
+      "source-layer": "waterway",
 
-      "source-layer": "waterway",
+      paint: {
+        "line-color": "#9ccfe8",
 
-      paint: {
+        "line-width": 1.5,
 
-        "line-color": "#9ccfe8",
-
-        "line-width": 1.5,
-
-        "line-opacity": 0.9,
-
-      },
-
-    },
-
-    /**
+        "line-opacity": 0.9,
+      },
+    } /**
 
      * building
 
-     */
+     */,
 
-    {
+    {
+      id: "building",
 
-      id: "building",
+      type: "fill",
 
-      type: "fill",
+      source: VECTOR_SOURCE_ID,
 
-      source: VECTOR_SOURCE_ID,
+      "source-layer": "building",
 
-      "source-layer": "building",
+      minzoom: 13,
 
-      minzoom: 13,
+      paint: {
+        "fill-color": [
+          "interpolate",
 
-      paint: {
+          ["linear"],
 
-        "fill-color": [
+          ["zoom"],
 
-          "interpolate",
+          13,
 
-          ["linear"],
+          "#f3f3f1",
 
-          ["zoom"],
+          15,
 
-          13,
+          "#ebebe8",
 
-          "#f3f3f1",
+          16,
 
-          15,
+          "#e5e5e1",
+        ],
 
-          "#ebebe8",
+        "fill-opacity": [
+          "interpolate",
 
-          16,
+          ["linear"],
 
-          "#e5e5e1",
+          ["zoom"],
 
-        ],
+          13,
 
-        "fill-opacity": [
+          0.25,
 
-          "interpolate",
+          15,
 
-          ["linear"],
+          0.45,
 
-          ["zoom"],
+          16,
 
-          13,
+          0.6,
+        ],
 
-          0.25,
+        "fill-outline-color": [
+          "interpolate",
 
-          15,
+          ["linear"],
 
-          0.45,
+          ["zoom"],
 
-          16,
+          13,
 
-          0.6,
+          "#e5e5e2",
 
-        ],
+          15,
 
-        "fill-outline-color": [
+          "#d7d7d3",
 
-          "interpolate",
+          16,
 
-          ["linear"],
-
-          ["zoom"],
-
-          13,
-
-          "#e5e5e2",
-
-          15,
-
-          "#d7d7d3",
-
-          16,
-
-          "#ccccca",
-
-        ],
-
-      },
-
-    },
-
-    /**
+          "#ccccca",
+        ],
+      },
+    } /**
 
      * Aeroway
 
-     */
+     */,
 
-    {
+    {
+      id: "aeroway",
 
-      id: "aeroway",
+      type: "line",
 
-      type: "line",
+      source: VECTOR_SOURCE_ID,
 
-      source: VECTOR_SOURCE_ID,
+      "source-layer": "aeroway",
 
-      "source-layer": "aeroway",
+      paint: {
+        "line-color": "#999999",
 
-      paint: {
+        "line-width": 1,
 
-        "line-color": "#999999",
-
-        "line-width": 1,
-
-        "line-opacity": 0.8,
-
-      },
-
-    },
-
-    /**
+        "line-opacity": 0.8,
+      },
+    } /**
 
      * boundary
 
-     */
+     */,
 
-    {
+    {
+      id: "boundary",
 
-      id: "boundary",
+      type: "line",
 
-      type: "line",
+      source: VECTOR_SOURCE_ID,
 
-      source: VECTOR_SOURCE_ID,
+      "source-layer": "boundary",
 
-      "source-layer": "boundary",
+      minzoom: 5,
 
-      minzoom: 5,
+      paint: {
+        "line-color": "#9ca3af",
 
-      paint: {
+        "line-width": [
+          "interpolate",
 
-        "line-color": "#9ca3af",
+          ["linear"],
 
-        "line-width": [
+          ["zoom"],
 
-          "interpolate",
+          5,
 
-          ["linear"],
+          1,
 
-          ["zoom"],
+          8,
 
-          5,
+          1.2,
 
-          1,
+          11,
 
-          8,
+          1.5,
 
-          1.2,
+          14,
 
-          11,
+          2,
 
-          1.5,
+          16,
 
-          14,
+          2.5,
+        ],
 
-          2,
+        "line-opacity": 0.7,
 
-          16,
+        "line-dasharray": [3, 2],
+      },
+    },
 
-          2.5,
+    {
+      id: "transportation-casing",
 
-        ],
+      type: "line",
 
-        "line-opacity": 0.7,
+      source: VECTOR_SOURCE_ID,
 
-        "line-dasharray": [3, 2],
+      "source-layer": "transportation",
 
-      },
+      minzoom: 5,
 
-    },
+      layout: {
+        "line-join": "round",
 
-    {
+        "line-cap": "round",
+      },
 
-      id: "transportation-casing",
+      paint: {
+        "line-color": "#d6d6d6",
 
-      type: "line",
+        "line-width": [
+          "interpolate",
 
-      source: VECTOR_SOURCE_ID,
+          ["linear"],
 
-      "source-layer": "transportation",
+          ["zoom"],
 
-      minzoom: 5,
+          5,
 
-      layout: {
+          [
+            "match",
 
-        "line-join": "round",
+            ["get", "class"],
 
-        "line-cap": "round",
+            "trunk",
 
-      },
+            3.5,
 
-      paint: {
+            "primary",
 
-        "line-color": "#d6d6d6",
+            3,
 
-        "line-width": [
+            "secondary",
 
-          "interpolate",
+            2.5,
 
-          ["linear"],
+            "tertiary",
 
-          ["zoom"],
+            2,
 
-          5,
+            1,
+          ],
 
-          [
+          10,
 
-            "match",
+          [
+            "match",
 
-            ["get", "class"],
+            ["get", "class"],
 
-            "trunk",
+            "trunk",
 
-            3.5,
+            5.5,
 
-            "primary",
+            "primary",
 
-            3,
+            4.5,
 
-            "secondary",
+            "secondary",
 
-            2.5,
+            3.5,
 
-            "tertiary",
+            "tertiary",
 
-            2,
+            2.8,
 
-            1,
+            "minor",
 
-          ],
+            2,
 
-          10,
+            "service",
 
-          [
+            1.5,
 
-            "match",
+            1.5,
+          ],
 
-            ["get", "class"],
+          14,
 
-            "trunk",
+          [
+            "match",
 
-            5.5,
+            ["get", "class"],
 
-            "primary",
+            "trunk",
 
-            4.5,
+            8,
 
-            "secondary",
+            "primary",
 
-            3.5,
+            6.5,
 
-            "tertiary",
+            "secondary",
 
-            2.8,
+            5,
 
-            "minor",
+            "tertiary",
 
-            2,
+            3.5,
 
-            "service",
+            "minor",
 
-            1.5,
+            2.5,
 
-            1.5,
+            "service",
 
-          ],
+            2,
 
-          14,
+            2,
+          ],
 
-          [
+          16,
 
-            "match",
+          [
+            "match",
 
-            ["get", "class"],
+            ["get", "class"],
 
-            "trunk",
+            "trunk",
 
-            8,
+            10,
 
-            "primary",
+            "primary",
 
-            6.5,
+            8,
 
-            "secondary",
+            "secondary",
 
-            5,
+            6,
 
-            "tertiary",
+            "tertiary",
 
-            3.5,
+            4,
 
-            "minor",
+            "minor",
 
-            2.5,
+            3,
 
-            "service",
+            "service",
 
-            2,
+            2.2,
 
-            2,
+            2,
+          ],
+        ],
 
-          ],
-
-          16,
-
-          [
-
-            "match",
-
-            ["get", "class"],
-
-            "trunk",
-
-            10,
-
-            "primary",
-
-            8,
-
-            "secondary",
-
-            6,
-
-            "tertiary",
-
-            4,
-
-            "minor",
-
-            3,
-
-            "service",
-
-            2.2,
-
-            2,
-
-          ],
-
-        ],
-
-        "line-opacity": 0.8,
-
-      },
-
-    },
-
-    /**
+        "line-opacity": 0.8,
+      },
+    } /**
 
      * Transportation / Roads
 
-     */
+     */,
 
-    {
+    {
+      id: "transportation",
 
-      id: "transportation",
+      type: "line",
 
-      type: "line",
+      source: VECTOR_SOURCE_ID,
 
-      source: VECTOR_SOURCE_ID,
+      "source-layer": "transportation",
 
-      "source-layer": "transportation",
+      minzoom: 5,
 
-      minzoom: 5,
+      layout: {
+        "line-join": "round",
 
-      layout: {
+        "line-cap": "round",
+      },
 
-        "line-join": "round",
+      paint: {
+        "line-color": [
+          "match",
 
-        "line-cap": "round",
+          ["get", "class"],
 
-      },
+          "trunk",
 
-      paint: {
+          "#d1d5db",
 
-        "line-color": [
+          "primary",
 
-          "match",
+          "#d1d5db",
 
-          ["get", "class"],
+          "secondary",
 
-          "trunk",
+          "#d1d5db",
 
-          "#d1d5db",
+          "tertiary",
 
-          "primary",
+          "#d1d5db",
 
-          "#d1d5db",
+          "minor",
 
-          "secondary",
+          "#e5e7eb",
 
-          "#d1d5db",
+          "service",
 
-          "tertiary",
+          "#f3f4f6",
 
-          "#d1d5db",
+          "#d1d5db",
+        ],
 
-          "minor",
+        "line-width": [
+          "interpolate",
 
-          "#e5e7eb",
+          ["linear"],
 
-          "service",
+          ["zoom"], // -------------------------
+          // Zoom 5
+          // -------------------------
 
-          "#f3f4f6",
+          5,
 
-          "#d1d5db",
+          [
+            "match",
 
-        ],
+            ["get", "class"],
 
-        "line-width": [
+            "trunk",
 
-          "interpolate",
+            2.5,
 
-          ["linear"],
+            "primary",
 
-          ["zoom"],
+            2,
 
-          // -------------------------
+            "secondary",
 
-          // Zoom 5
+            1.5,
 
-          // -------------------------
+            "tertiary",
 
-          5,
+            1,
 
-          [
+            0.5,
+          ], // -------------------------
+          // Zoom 10
+          // -------------------------
 
-            "match",
+          10,
 
-            ["get", "class"],
+          [
+            "match",
 
-            "trunk",
+            ["get", "class"],
 
-            2.5,
+            "trunk",
 
-            "primary",
+            4,
 
-            2,
+            "primary",
 
-            "secondary",
+            3,
 
-            1.5,
+            "secondary",
 
-            "tertiary",
+            2.5,
 
-            1,
+            "tertiary",
 
-            0.5,
+            1.8,
 
-          ],
+            "minor",
 
-          // -------------------------
+            1.2,
 
-          // Zoom 10
+            "service",
 
-          // -------------------------
+            0.8,
 
-          10,
+            1,
+          ], // -------------------------
+          // Zoom 14
+          // -------------------------
 
-          [
+          14,
 
-            "match",
+          [
+            "match",
 
-            ["get", "class"],
+            ["get", "class"],
 
-            "trunk",
+            "trunk",
 
-            4,
+            6,
 
-            "primary",
+            "primary",
 
-            3,
+            4.5,
 
-            "secondary",
+            "secondary",
 
-            2.5,
+            3.5,
 
-            "tertiary",
+            "tertiary",
 
-            1.8,
+            2.5,
 
-            "minor",
+            "minor",
 
-            1.2,
+            1.7,
 
-            "service",
+            "service",
 
-            0.8,
+            1.2,
 
-            1,
+            1,
+          ], // -------------------------
+          // Zoom 16
+          // -------------------------
 
-          ],
+          16,
 
-          // -------------------------
+          [
+            "match",
 
-          // Zoom 14
+            ["get", "class"],
 
-          // -------------------------
+            "trunk",
 
-          14,
+            8,
 
-          [
+            "primary",
 
-            "match",
+            6,
 
-            ["get", "class"],
+            "secondary",
 
-            "trunk",
+            4.5,
 
-            6,
+            "tertiary",
 
-            "primary",
+            3,
 
-            4.5,
+            "minor",
 
-            "secondary",
+            2,
 
-            3.5,
+            "service",
 
-            "tertiary",
+            1.4,
 
-            2.5,
+            1,
+          ],
+        ],
 
-            "minor",
+        "line-opacity": [
+          "interpolate",
 
-            1.7,
+          ["linear"],
 
-            "service",
+          ["zoom"],
 
-            1.2,
+          5,
 
-            1,
+          0.75,
 
-          ],
+          10,
 
-          // -------------------------
+          0.9,
 
-          // Zoom 16
+          14,
 
-          // -------------------------
-
-          16,
-
-          [
-
-            "match",
-
-            ["get", "class"],
-
-            "trunk",
-
-            8,
-
-            "primary",
-
-            6,
-
-            "secondary",
-
-            4.5,
-
-            "tertiary",
-
-            3,
-
-            "minor",
-
-            2,
-
-            "service",
-
-            1.4,
-
-            1,
-
-          ],
-
-        ],
-
-        "line-opacity": [
-
-          "interpolate",
-
-          ["linear"],
-
-          ["zoom"],
-
-          5,
-
-          0.75,
-
-          10,
-
-          0.9,
-
-          14,
-
-          1,
-
-        ],
-
-      },
-
-    },
-
-    /**
+          1,
+        ],
+      },
+    } /**
 
      * transportation-name
 
-     */
+     */,
 
-    {
+    {
+      id: "transportation-name",
 
-      id: "transportation-name",
+      type: "symbol",
 
-      type: "symbol",
+      source: VECTOR_SOURCE_ID,
 
-      source: VECTOR_SOURCE_ID,
+      "source-layer": "transportation_name",
 
-      "source-layer": "transportation_name",
+      minzoom: 10,
 
-      minzoom: 10,
+      layout: {
+        "text-field": ["get", "name:latin"],
 
-      layout: {
+        "symbol-placement": "line",
 
-        "text-field": ["get", "name:latin"],
+        "text-size": [
+          "interpolate",
 
-        "symbol-placement": "line",
+          ["linear"],
 
-        "text-size": [
+          ["zoom"],
 
-          "interpolate",
+          10,
 
-          ["linear"],
+          9,
 
-          ["zoom"],
+          12,
 
-          10,
+          10,
 
-          9,
+          14,
 
-          12,
+          11,
 
-          10,
+          16,
 
-          14,
+          13,
+        ],
 
-          11,
+        "text-padding": 3,
 
-          16,
+        "text-max-angle": 30,
 
-          13,
+        "text-allow-overlap": false,
 
-        ],
+        "text-ignore-placement": false,
 
-        "text-padding": 3,
+        "symbol-spacing": 250,
+      },
 
-        "text-max-angle": 30,
+      paint: {
+        "text-color": "#4b5563",
 
-        "text-allow-overlap": false,
+        "text-halo-color": "#ffffff",
 
-        "text-ignore-placement": false,
+        "text-halo-width": 1.5,
 
-        "symbol-spacing": 250,
+        "text-halo-blur": 0.2,
+      },
+    },
 
-      },
+    {
+      id: "water-name",
 
-      paint: {
+      type: "symbol",
 
-        "text-color": "#4b5563",
+      source: VECTOR_SOURCE_ID,
 
-        "text-halo-color": "#ffffff",
+      "source-layer": "water_name",
 
-        "text-halo-width": 1.5,
+      minzoom: 10,
 
-        "text-halo-blur": 0.2,
+      layout: {
+        "text-field": ["get", "name:latin"],
 
-      },
+        "text-size": [
+          "interpolate",
 
-    },
+          ["linear"],
 
-    {
+          ["zoom"],
 
-      id: "water-name",
+          10,
 
-      type: "symbol",
+          10,
 
-      source: VECTOR_SOURCE_ID,
+          12,
 
-      "source-layer": "water_name",
+          11,
 
-      minzoom: 10,
+          14,
 
-      layout: {
+          12,
 
-        "text-field": ["get", "name:latin"],
+          16,
 
-        "text-size": [
+          14,
+        ],
 
-          "interpolate",
+        "text-anchor": "center",
 
-          ["linear"],
+        "text-allow-overlap": false,
 
-          ["zoom"],
+        "text-ignore-placement": false,
 
-          10,
+        "text-padding": 4,
+      },
 
-          10,
+      paint: {
+        "text-color": "#3b82a8",
 
-          12,
+        "text-halo-color": "#ffffff",
 
-          11,
+        "text-halo-width": 1.5,
 
-          14,
+        "text-halo-blur": 0.2,
+      },
+    },
 
-          12,
+    {
+      id: "mountain-peak",
 
-          16,
+      type: "symbol",
 
-          14,
+      source: VECTOR_SOURCE_ID,
 
-        ],
+      "source-layer": "mountain_peak",
 
-        "text-anchor": "center",
+      minzoom: 10,
 
-        "text-allow-overlap": false,
+      layout: {
+        "text-field": ["get", "name:latin"],
 
-        "text-ignore-placement": false,
+        "text-size": [
+          "interpolate",
 
-        "text-padding": 4,
+          ["linear"],
 
-      },
+          ["zoom"],
 
-      paint: {
+          10,
 
-        "text-color": "#3b82a8",
+          9,
 
-        "text-halo-color": "#ffffff",
+          12,
 
-        "text-halo-width": 1.5,
+          10,
 
-        "text-halo-blur": 0.2,
+          14,
 
-      },
+          12,
 
-    },
+          16,
 
-    {
+          14,
+        ],
 
-      id: "mountain-peak",
+        "text-anchor": "top",
 
-      type: "symbol",
+        "text-offset": [0, 0.6],
 
-      source: VECTOR_SOURCE_ID,
+        "text-allow-overlap": false,
 
-      "source-layer": "mountain_peak",
+        "text-ignore-placement": false,
 
-      minzoom: 10,
+        "text-padding": 4,
+      },
 
-      layout: {
+      paint: {
+        "text-color": "#57534e",
 
-        "text-field": ["get", "name:latin"],
+        "text-halo-color": "#ffffff",
 
-        "text-size": [
+        "text-halo-width": 1.5,
 
-          "interpolate",
+        "text-halo-blur": 0.2,
+      },
+    },
 
-          ["linear"],
+    {
+      id: "place",
 
-          ["zoom"],
+      type: "symbol",
 
-          10,
+      source: VECTOR_SOURCE_ID,
 
-          9,
+      "source-layer": "place",
 
-          12,
+      layout: {
+        "text-field": ["get", "name:latin"],
 
-          10,
+        "text-size": [
+          "interpolate",
 
-          14,
+          ["linear"],
 
-          12,
+          ["zoom"],
 
-          16,
+          8,
 
-          14,
+          10,
 
-        ],
+          10,
 
-        "text-anchor": "top",
+          11,
 
-        "text-offset": [0, 0.6],
+          12,
 
-        "text-allow-overlap": false,
+          12,
 
-        "text-ignore-placement": false,
+          14,
 
-        "text-padding": 4,
+          14,
 
-      },
+          16,
 
-      paint: {
+          16,
+        ],
 
-        "text-color": "#57534e",
+        "text-font": ["Open Sans Regular"],
 
-        "text-halo-color": "#ffffff",
+        "text-anchor": "center",
 
-        "text-halo-width": 1.5,
+        "text-allow-overlap": false,
 
-        "text-halo-blur": 0.2,
+        "text-ignore-placement": false,
 
-      },
+        "text-padding": 4,
+      },
 
-    },
+      paint: {
+        "text-color": [
+          "match",
 
-    {
+          ["get", "class"],
 
-      id: "place",
+          "neighbourhood",
 
-      type: "symbol",
+          "#6b7280",
 
-      source: VECTOR_SOURCE_ID,
+          "locality",
 
-      "source-layer": "place",
+          "#6b7280",
 
-      layout: {
+          "suburb",
 
-        "text-field": ["get", "name:latin"],
+          "#374151",
 
-        "text-size": [
+          "#1f2937",
+        ],
 
-          "interpolate",
+        "text-halo-color": "#ffffff",
 
-          ["linear"],
+        "text-halo-width": 2,
 
-          ["zoom"],
+        "text-halo-blur": 0.3,
+      },
+    },
 
-          8,
+    {
+      id: "aerodrome-label",
 
-          10,
+      type: "symbol",
 
-          10,
+      source: VECTOR_SOURCE_ID,
 
-          11,
+      "source-layer": "aerodrome_label",
 
-          12,
+      minzoom: 9,
 
-          12,
+      layout: {
+        "text-field": [
+          "coalesce",
 
-          14,
+          ["get", "name:latin"],
 
-          14,
+          ["get", "name"],
 
-          16,
+          ["get", "iata"],
+        ],
 
-          16,
+        "text-size": [
+          "interpolate",
 
-        ],
+          ["linear"],
 
-        "text-font": ["Open Sans Regular"],
+          ["zoom"],
 
-        "text-anchor": "center",
+          9,
 
-        "text-allow-overlap": false,
+          10,
 
-        "text-ignore-placement": false,
+          11,
 
-        "text-padding": 4,
+          11,
 
-      },
+          13,
 
-      paint: {
+          13,
 
-        "text-color": [
+          16,
 
-          "match",
+          15,
+        ],
 
-          ["get", "class"],
+        "text-anchor": "center",
 
-          "neighbourhood",
+        "text-allow-overlap": false,
 
-          "#6b7280",
+        "text-ignore-placement": false,
 
-          "locality",
+        "text-padding": 5,
+      },
 
-          "#6b7280",
+      paint: {
+        "text-color": "#374151",
 
-          "suburb",
+        "text-halo-color": "#ffffff",
 
-          "#374151",
+        "text-halo-width": 2,
 
-          "#1f2937",
-
-        ],
-
-        "text-halo-color": "#ffffff",
-
-        "text-halo-width": 2,
-
-        "text-halo-blur": 0.3,
-
-      },
-
-    },
-
-    {
-
-      id: "poi",
-
-      type: "symbol",
-
-      source: VECTOR_SOURCE_ID,
-
-      "source-layer": "poi",
-
-      minzoom: 13,
-
-      layout: {
-
-        "icon-image": poiIconImage,
-
-        "icon-size": [
-
-          "interpolate",
-
-          ["linear"],
-
-          ["zoom"],
-
-          13,
-
-          0.55,
-
-          14,
-
-          0.65,
-
-          15,
-
-          0.75,
-
-          16,
-
-          0.85,
-
-        ],
-
-        "icon-anchor": "center",
-
-        "icon-allow-overlap": false,
-
-        "icon-ignore-placement": false,
-
-        "icon-padding": 4,
-
-        "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"], ""],
-
-        "text-size": [
-
-          "interpolate",
-
-          ["linear"],
-
-          ["zoom"],
-
-          13,
-
-          8,
-
-          14,
-
-          9,
-
-          15,
-
-          10,
-
-          16,
-
-          11,
-
-        ],
-
-        "text-anchor": "top",
-
-        "text-offset": [0, 1.1],
-
-        "text-padding": 4,
-
-        "text-max-width": 10,
-
-        "text-allow-overlap": false,
-
-        "text-ignore-placement": false,
-
-        "symbol-spacing": 180,
-
-      },
-
-      paint: {
-
-        "text-color": "#374151",
-
-        "text-halo-color": "#ffffff",
-
-        "text-halo-width": 1.5,
-
-        "text-halo-blur": 0.2,
-
-        "icon-opacity": [
-
-          "interpolate",
-
-          ["linear"],
-
-          ["zoom"],
-
-          13,
-
-          0.85,
-
-          14,
-
-          0.95,
-
-          15,
-
-          1,
-
-        ],
-
-      },
-
-    },
-
-    {
-
-      id: "aerodrome-label",
-
-      type: "symbol",
-
-      source: VECTOR_SOURCE_ID,
-
-      "source-layer": "aerodrome_label",
-
-      minzoom: 9,
-
-      layout: {
-
-        "text-field": [
-
-          "coalesce",
-
-          ["get", "name:latin"],
-
-          ["get", "name"],
-
-          ["get", "iata"],
-
-        ],
-
-        "text-size": [
-
-          "interpolate",
-
-          ["linear"],
-
-          ["zoom"],
-
-          9,
-
-          10,
-
-          11,
-
-          11,
-
-          13,
-
-          13,
-
-          16,
-
-          15,
-
-        ],
-
-        "text-anchor": "center",
-
-        "text-allow-overlap": false,
-
-        "text-ignore-placement": false,
-
-        "text-padding": 5,
-
-      },
-
-      paint: {
-
-        "text-color": "#374151",
-
-        "text-halo-color": "#ffffff",
-
-        "text-halo-width": 2,
-
-        "text-halo-blur": 0.3,
-
-      },
-
-    },
-
-  ],
-
+        "text-halo-blur": 0.3,
+      },
+    },
+  ],
 });
 
 /**
@@ -1741,14 +1466,9 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
  */
 
 onMounted(async () => {
-
-  if (!mapEl.value) {
-
-    return;
-
-  }
-
-  /**
+  if (!mapEl.value) {
+    return;
+  } /**
 
    * MapLibre را فقط در Client لود می‌کنیم.
 
@@ -1756,13 +1476,10 @@ onMounted(async () => {
 
    */
 
-  const { Map, Marker, Popup, NavigationControl, setWorkerUrl } =
+  const { Map, Marker, Popup, NavigationControl, setWorkerUrl } =
+    await import("maplibre-gl");
 
-    await import("maplibre-gl");
-
-  setWorkerUrl("/maplibre-gl-worker.mjs");
-
-  /**
+  setWorkerUrl("/maplibre-gl-worker.mjs"); /**
 
    * Vector tile URL
 
@@ -1780,99 +1497,79 @@ onMounted(async () => {
 
    */
 
-  const tileUrl = `${window.location.origin}${VECTOR_TILE_URL}`;
+  const tileUrl = `${window.location.origin}${VECTOR_TILE_URL}`;
 
-  const style = buildVectorStyle(tileUrl);
-
-  /**
+  const style = buildVectorStyle(tileUrl); /**
 
    * Create Map
 
    */
+  map = new Map({
+    container: mapEl.value,
+    style,
+    center: MASHHAD_CENTER,
+    zoom: DEFAULT_ZOOM,
+    minZoom: 5,
+    maxZoom: 16,
+    attributionControl: true,
+  });
 
-  map = new Map({
+  // منتظر می‌مانیم Style و MapLibre کاملاً آماده شوند
+  await new Promise<void>((resolve) => {
+    map!.once("load", () => resolve());
+  });
 
-    container: mapEl.value,
+  // حالا SVG ها را داخل MapLibre ثبت می‌کنیم
+  await loadPoiIcons(map);
 
-    style,
+  // بعد از ثبت SVG ها، لایه POI را به نقشه اضافه می‌کنیم
+  if (!map.getLayer("poi")) {
+    map.addLayer(poiLayer, "aerodrome-label");
+  }
 
-    center: MASHHAD_CENTER,
-
-    zoom: DEFAULT_ZOOM,
-
-    minZoom: 5,
-
-    maxZoom: 16,
-
-    attributionControl: true,
-
-  });
-
-  /**
+  /**
 
    * Navigation
 
    */
 
-  map.addControl(
+  map.addControl(
+    new NavigationControl({
+      showCompass: false,
+    }),
 
-    new NavigationControl({
-
-      showCompass: false,
-
-    }),
-
-    "top-left",
-
-  );
-
-  /**
+    "top-left",
+  ); /**
 
    * Vector Tile loading
 
    */
 
-  map.on("sourcedataloading", event => {
+  map.on("sourcedataloading", (event) => {
+    if (event.sourceId !== VECTOR_SOURCE_ID) {
+      return;
+    }
 
-    if (event.sourceId !== VECTOR_SOURCE_ID) {
-
-      return;
-
-    }
-
-    vectorStatus.value = "loading";
-
-  });
-
-  /**
+    vectorStatus.value = "loading";
+  }); /**
 
    * MapLibre error
 
    */
 
-  map.on("error", event => {
+  map.on("error", (event) => {
+    console.error("MapLibre error:", event);
 
-    console.error("MapLibre error:", event);
+    const sourceId = (
+      event as {
+        sourceId?: string;
+      }
+    ).sourceId;
 
-    const sourceId = (
-
-      event as {
-
-        sourceId?: string;
-
-      }
-
-    ).sourceId;
-
-    if (sourceId === VECTOR_SOURCE_ID) {
-
-      vectorStatus.value = "error";
-
-    }
-
-  });
-
-  /**
+    if (sourceId === VECTOR_SOURCE_ID) {
+      vectorStatus.value = "error";
+    }
+  }); /**
 
    * بعد از آماده شدن نقشه،
 
@@ -1880,61 +1577,47 @@ onMounted(async () => {
 
    */
 
-  map.on("idle", () => {
+  map.on("idle", () => {
+    if (!map) return;
 
-    if (!map) return;
+    const poiFeatures = map.querySourceFeatures(VECTOR_SOURCE_ID, {
+      sourceLayer: "poi",
+    });
 
-    const poiFeatures = map.querySourceFeatures(VECTOR_SOURCE_ID, {
+    const poiDetails = [
+      ...new Set(
+        poiFeatures
 
-      sourceLayer: "poi",
+          .map((feature) => {
+            const properties = feature.properties;
 
-    });
+            return `${properties?.class} → ${properties?.subclass ?? "-"}`;
+          })
 
-    const poiDetails = [
+          .filter(Boolean),
+      ),
+    ];
 
-      ...new Set(
-
-        poiFeatures
-
-          .map(feature => {
-
-            const properties = feature.properties;
-
-            return `${properties?.class} → ${properties?.subclass ?? "-"}`;
-
-          })
-
-          .filter(Boolean),
-
-      ),
-
-    ];
-
-    console.log("POI CLASS / SUBCLASS:", poiDetails);
-
-  });
-
-  /**
+    console.log("POI CLASS / SUBCLASS:", poiDetails);
+  }); /**
 
    * Marker color
 
    */
 
-  const markerColor = getComputedStyle(document.documentElement)
+  const markerColor = getComputedStyle(document.documentElement)
+    .getPropertyValue("--primary-color")
 
-    .getPropertyValue("--primary-color")
-
-    .trim();
-
-  /**
+    .trim(); /**
 
    * Hotel markers
 
    */
-hotels.forEach((hotel) => {
-  const popup = new Popup({
-    offset: 25,
-  }).setHTML(`
+
+  hotels.forEach((hotel) => {
+    const popup = new Popup({
+      offset: 25,
+    }).setHTML(`
     <div
       dir="rtl"
       class="font-bold"
@@ -1948,75 +1631,59 @@ hotels.forEach((hotel) => {
     </div>
   `);
 
-  new Marker({
-    color: markerColor || undefined,
-  })
-    .setLngLat([hotel.lng, hotel.lat])
-    .setPopup(popup)
-    .addTo(map!);
-});
+    new Marker({
+      color: markerColor || undefined,
+    })
+      .setLngLat([hotel.lng, hotel.lat])
+      .setPopup(popup)
+      .addTo(map!);
+  });
 
-یعنی:
-  /**
+  /**
 
    * Zoom
 
    */
 
-  map.on("zoomend", () => {
+  یعنی: map.on("zoomend", () => {
+    if (!map) {
+      return;
+    }
 
-    if (!map) {
-
-      return;
-
-    }
-
-    currentZoom.value = Number(map.getZoom().toFixed(1));
-
-  });
-
-  /**
+    currentZoom.value = Number(map.getZoom().toFixed(1));
+  }); /**
 
    * Click
 
    */
 
-  map.on("click", event => {
+  map.on("click", (event) => {
+    clickedLatLng.value = {
+      lat: event.lngLat.lat.toFixed(6),
 
-    clickedLatLng.value = {
+      lng: event.lngLat.lng.toFixed(6),
+    };
 
-      lat: event.lngLat.lat.toFixed(6),
+    const features = map!.queryRenderedFeatures(event.point);
 
-      lng: event.lngLat.lng.toFixed(6),
+    console.log("MAP FEATURES:", features);
 
-    };
+    features.forEach((feature) => {
+      console.log(
+        "LAYER:",
 
-    const features = map!.queryRenderedFeatures(event.point);
+        feature.layer?.id,
 
-    console.log("MAP FEATURES:", features);
+        "SOURCE:",
 
-    features.forEach(feature => {
+        feature.sourceLayer,
 
-      console.log(
+        "PROPERTIES:",
 
-        "LAYER:",
-
-        feature.layer?.id,
-
-        "SOURCE:",
-
-        feature.sourceLayer,
-
-        "PROPERTIES:",
-
-        feature.properties,
-
-      );
-
-    });
-
-  });
-
+        feature.properties,
+      );
+    });
+  });
 });
 
 /**
@@ -2026,11 +1693,9 @@ hotels.forEach((hotel) => {
  */
 
 onBeforeUnmount(() => {
+  map?.remove();
 
-  map?.remove();
-
-  map = null;
-
+  map = null;
 });
 
 /**
@@ -2040,15 +1705,11 @@ onBeforeUnmount(() => {
  */
 
 const flyToMashhad = () => {
+  map?.flyTo({
+    center: MASHHAD_CENTER,
 
-  map?.flyTo({
-
-    center: MASHHAD_CENTER,
-
-    zoom: DEFAULT_ZOOM,
-
-  });
-
+    zoom: DEFAULT_ZOOM,
+  });
 };
 </script>
 
