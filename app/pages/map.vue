@@ -157,68 +157,94 @@ const roadWidth: ExpressionSpecification = [
 ];
 
 const POI_ICON_DEFINITIONS = {
-  "bus-stop": {
-    path: "/map-icons/poi/bus-stop.svg",
-
-    className: "bus",
-
-    subclass: "bus_stop",
-  },
-
-  "bus-station": {
-    path: "/map-icons/poi/bus-station.svg",
-
-    className: "bus",
-
-    subclass: "bus_station",
-  },
-
   hospital: {
     path: "/map-icons/poi/hospital.svg",
-
     className: "hospital",
-
-    subclass: "hospital",
+    subclasses: ["hospital", "clinic"],
   },
 
-  clinic: {
-    path: "/map-icons/poi/clinic.svg",
-
-    className: "hospital",
-
-    subclass: "clinic",
+  pharmacy: {
+    path: "/map-icons/poi/pharmacy.svg",
+    className: "pharmacy",
+    subclasses: ["pharmacy"],
   },
 
-  "nursing-home": {
-    path: "/map-icons/poi/nursing-home.svg",
-
-    className: "hospital",
-
-    subclass: "nursing_home",
+  bus: {
+    path: "/map-icons/poi/bus.svg",
+    className: "bus",
+    subclasses: ["bus_stop", "bus_station"],
   },
 
-  "railway-station": {
-    path: "/map-icons/poi/railway-station.svg",
-
+  railway: {
+    path: "/map-icons/poi/railway.svg",
     className: "railway",
+    subclasses: ["station"],
+  },
 
-    subclass: "station",
+  hotel: {
+    path: "/map-icons/poi/hotel.svg",
+    className: "hotel",
+    subclasses: ["hotel", "hostel", "motel", "guest_house"],
+  },
+
+  restaurant: {
+    path: "/map-icons/poi/restaurant.svg",
+    className: "restaurant",
+    subclasses: ["restaurant", "cafe", "fast_food"],
+  },
+
+  shopping: {
+    path: "/map-icons/poi/shopping.svg",
+    className: "shopping",
+    subclasses: ["mall", "supermarket"],
+  },
+
+  school: {
+    path: "/map-icons/poi/school.svg",
+    className: "school",
+    subclasses: ["school", "college", "university"],
+  },
+
+  bank: {
+    path: "/map-icons/poi/bank.svg",
+    className: "bank",
+    subclasses: ["bank"],
+  },
+
+  fuel: {
+    path: "/map-icons/poi/fuel.svg",
+    className: "fuel",
+    subclasses: ["fuel"],
+  },
+
+  police: {
+    path: "/map-icons/poi/police.svg",
+    className: "police",
+    subclasses: ["police"],
+  },
+
+  "fire-station": {
+    path: "/map-icons/poi/fire-station.svg",
+    className: "fire-station",
+    subclasses: ["fire_station"],
+  },
+
+  worship: {
+    path: "/map-icons/poi/worship.svg",
+    className: "worship",
+    subclasses: ["place_of_worship"],
+  },
+
+  park: {
+    path: "/map-icons/poi/park.svg",
+    className: "park",
+    subclasses: ["park", "garden"],
   },
 
   attraction: {
     path: "/map-icons/poi/attraction.svg",
-
     className: "attraction",
-
-    subclass: "attraction",
-  },
-
-  viewpoint: {
-    path: "/map-icons/poi/viewpoint.svg",
-
-    className: "attraction",
-
-    subclass: "viewpoint",
+    subclasses: ["attraction", "viewpoint"],
   },
 } as const;
 
@@ -235,11 +261,41 @@ async function loadPoiIcons(map: MaplibreMap): Promise<void> {
     }
 
     try {
-      const image = await map.loadImage(definition.path);
+      const response = await fetch(definition.path);
 
-      map.addImage(iconId, image.data, {
-        pixelRatio: 2,
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${definition.path}`);
+      }
+
+      const svgText = await response.text();
+
+      const svgBlob = new Blob([svgText], {
+        type: "image/svg+xml",
       });
+
+      const svgUrl = URL.createObjectURL(svgBlob);
+
+      try {
+        const image = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const img = new Image();
+
+          img.onload = () => resolve(img);
+
+          img.onerror = () => {
+            reject(
+              new Error(`SVG image could not be decoded: ${definition.path}`),
+            );
+          };
+
+          img.src = svgUrl;
+        });
+
+        map.addImage(iconId, image, {
+          pixelRatio: 2,
+        });
+      } finally {
+        URL.revokeObjectURL(svgUrl);
+      }
     } catch (error) {
       console.error(`POI icon could not be loaded: ${definition.path}`, error);
     }
@@ -248,40 +304,94 @@ async function loadPoiIcons(map: MaplibreMap): Promise<void> {
 
 const poiIconImage: ExpressionSpecification = [
   "match",
-
   ["concat", ["get", "class"], ":", ["get", "subclass"]],
 
-  "bus:bus_stop",
-
-  "bus-stop",
-
-  "bus:bus_station",
-
-  "bus-station",
-
   "hospital:hospital",
-
   "hospital",
 
   "hospital:clinic",
+  "hospital",
 
-  "clinic",
+  "amenity:pharmacy",
+  "pharmacy",
 
-  "hospital:nursing_home",
+  "bus:bus_stop",
+  "bus",
 
-  "nursing-home",
+  "bus:bus_station",
+  "bus",
 
   "railway:station",
+  "railway",
 
-  "railway-station",
+  "lodging:hotel",
+  "hotel",
+
+  "lodging:hostel",
+  "hotel",
+
+  "lodging:motel",
+  "hotel",
+
+  "lodging:guest_house",
+  "hotel",
+
+  "amenity:restaurant",
+  "restaurant",
+
+  "cafe:cafe",
+  "restaurant",
+
+  "fast_food:fast_food",
+  "restaurant",
+
+  "shop:mall",
+  "shopping",
+
+  "grocery:supermarket",
+  "shopping",
+
+  "school:school",
+  "school",
+
+  "college:college",
+  "school",
+
+  "college:university",
+  "school",
+
+  "amenity:bank",
+  "bank",
+
+  "amenity:fuel",
+  "fuel",
+
+  "amenity:police",
+  "police",
+
+  "amenity:fire_station",
+  "fire-station",
+
+  "amenity:place_of_worship",
+  "worship",
+
+  "park:park",
+  "park",
+
+  "leisure:garden",
+  "park",
 
   "attraction:attraction",
-
   "attraction",
 
   "attraction:viewpoint",
+  "attraction",
 
-  "viewpoint",
+  "tourism:museum",
+  "attraction",
+
+  "historic:monument",
+  "attraction",
 
   "",
 ];
@@ -299,6 +409,52 @@ const poiLayer: any = {
   "source-layer": "poi",
 
   minzoom: 13,
+  filter: [
+    "match",
+    ["concat", ["get", "class"], ":", ["get", "subclass"]],
+    [
+      "hospital:hospital",
+      "hospital:clinic",
+      "amenity:pharmacy",
+
+      "bus:bus_stop",
+      "bus:bus_station",
+
+      "railway:station",
+
+      "lodging:hotel",
+      "lodging:hostel",
+      "lodging:motel",
+      "lodging:guest_house",
+
+      "amenity:restaurant",
+      "cafe:cafe",
+      "fast_food:fast_food",
+
+      "shop:mall",
+      "grocery:supermarket",
+
+      "school:school",
+      "college:college",
+      "college:university",
+
+      "amenity:bank",
+      "amenity:fuel",
+      "amenity:police",
+      "amenity:fire_station",
+      "amenity:place_of_worship",
+
+      "park:park",
+      "leisure:garden",
+
+      "attraction:attraction",
+      "attraction:viewpoint",
+      "tourism:museum",
+      "historic:monument",
+    ],
+    true,
+    false,
+  ],
 
   layout: {
     "icon-image": poiIconImage,
@@ -394,6 +550,76 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
 
       paint: {
         "background-color": "#ffffff",
+      },
+    },
+    {
+      id: "landcover-grass",
+      type: "fill",
+      source: VECTOR_SOURCE_ID,
+      "source-layer": "landcover",
+      minzoom: 8,
+
+      filter: ["match", ["get", "class"], ["grass"], true, false],
+
+      paint: {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          8,
+          "#eef4e9",
+          12,
+          "#e5efdf",
+          16,
+          "#dce9d5",
+        ],
+
+        "fill-opacity": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          8,
+          0.65,
+          12,
+          0.72,
+          16,
+          0.78,
+        ],
+      },
+    },
+    {
+      id: "landcover-wood",
+      type: "fill",
+      source: VECTOR_SOURCE_ID,
+      "source-layer": "landcover",
+      minzoom: 8,
+
+      filter: ["match", ["get", "class"], ["wood"], true, false],
+
+      paint: {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          8,
+          "#dfead9",
+          12,
+          "#d3e4cb",
+          16,
+          "#c8ddbf",
+        ],
+
+        "fill-opacity": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          8,
+          0.75,
+          12,
+          0.82,
+          16,
+          0.88,
+        ],
       },
     },
 
@@ -1514,12 +1740,37 @@ onMounted(async () => {
     attributionControl: true,
   });
 
-  // منتظر می‌مانیم Style و MapLibre کاملاً آماده شوند
   await new Promise<void>((resolve) => {
     map!.once("load", () => resolve());
   });
+  const landcoverFeatures = map.querySourceFeatures(VECTOR_SOURCE_ID, {
+    sourceLayer: "landcover",
+  });
 
-  // حالا SVG ها را داخل MapLibre ثبت می‌کنیم
+  console.log("LANDCOVER FEATURES:", landcoverFeatures.length);
+
+  console.log("LANDCOVER CLASSES:", [
+    ...new Set(
+      landcoverFeatures
+        .map((feature) => feature.properties?.class)
+        .filter(Boolean),
+    ),
+  ]);
+
+  const landuseFeatures = map.querySourceFeatures(VECTOR_SOURCE_ID, {
+    sourceLayer: "landuse",
+  });
+
+  console.log("LANDUSE FEATURES:", landuseFeatures.length);
+
+  console.log("LANDUSE CLASSES:", [
+    ...new Set(
+      landuseFeatures
+        .map((feature) => feature.properties?.class)
+        .filter(Boolean),
+    ),
+  ]);
+
   await loadPoiIcons(map);
 
   // بعد از ثبت SVG ها، لایه POI را به نقشه اضافه می‌کنیم
@@ -1528,10 +1779,8 @@ onMounted(async () => {
   }
 
   /**
-
-   * Navigation
-
-   */
+   * Navigation
+   */
 
   map.addControl(
     new NavigationControl({
