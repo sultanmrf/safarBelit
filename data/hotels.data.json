@@ -209,8 +209,8 @@
       "/uploads/hotels/81eeb881-aee5-4e2a-b921-a456a53a33c5.webp",
       "/uploads/hotels/2dda67d9-c7b1-4e0f-97e8-2cdde1b4bc74.webp"
     ],
-    "price": 1620000,
-    "discountPrice": 1399000,
+    "price": 1720000,
+    "discountPrice": 1448000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -329,7 +329,7 @@
       "mapLink": "",
       "distances": []
     },
-    "discountPercentage": 14,
+    "discountPercentage": 16,
     "video": "",
     "videoPoster": "",
     "citySlug": "",
@@ -380,7 +380,7 @@
       "/uploads/hotels/94e29d88-99da-4538-82bf-8ef69c3afc72.webp"
     ],
     "price": 1620000,
-    "discountPrice": 1399000,
+    "discountPrice": 1348000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -528,7 +528,7 @@
         }
       ]
     },
-    "discountPercentage": 14,
+    "discountPercentage": 17,
     "video": "",
     "videoPoster": "",
     "citySlug": "",
@@ -559,8 +559,8 @@
       "/uploads/hotels/dc375fd1-69ba-4a53-a234-5be05897af3c.webp",
       "/uploads/hotels/5b4a17d7-bf9e-4858-96d0-66529df112f7.webp"
     ],
-    "price": 920000,
-    "discountPrice": 699000,
+    "price": 820000,
+    "discountPrice": 498000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -672,7 +672,7 @@
         }
       ]
     },
-    "discountPercentage": 24,
+    "discountPercentage": 39,
     "video": "",
     "videoPoster": "",
     "citySlug": "",
@@ -696,8 +696,8 @@
       "/uploads/hotels/2e6ee744-8847-4839-8db3-5ad3dfacb46b.webp",
       "/uploads/hotels/540c1b97-2aeb-4d28-9093-33680e0ba925.webp"
     ],
-    "price": 1659000,
-    "discountPrice": 1359000,
+    "price": 1920000,
+    "discountPrice": 1548000,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -833,7 +833,7 @@
         }
       ]
     },
-    "discountPercentage": 18,
+    "discountPercentage": 19,
     "video": "",
     "videoPoster": "",
     "citySlug": "",
@@ -860,9 +860,9 @@
       "/uploads/hotels/10067916-5ef5-4dce-881d-3f65f506a500.jpg",
       "/uploads/hotels/4af5ffb7-2326-4dfa-aa43-b85b50086216.jpg"
     ],
-    "price": 699000,
-    "discountPrice": 1499000,
-    "discountPercentage": 114,
+    "price": 1720000,
+    "discountPrice": 1348000,
+    "discountPercentage": 22,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -1022,9 +1022,9 @@
       "/uploads/hotels/c0c75444-6b77-4825-92a5-f6e9325a8e2d.webp",
       "/uploads/hotels/72f067e3-dbc4-4be8-b276-86f37d771d1a.webp"
     ],
-    "price": 920000,
-    "discountPrice": 699000,
-    "discountPercentage": 24,
+    "price": 820000,
+    "discountPrice": 498000,
+    "discountPercentage": 39,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -1179,9 +1179,9 @@
       "/uploads/hotels/c6c34c1f-fcef-4720-a773-e47cb7679259.webp",
       "/uploads/hotels/0cca5399-0fec-4cce-82c1-c4edd37a9dd4.webp"
     ],
-    "price": 920000,
-    "discountPrice": 648000,
-    "discountPercentage": 30,
+    "price": 820000,
+    "discountPrice": 549000,
+    "discountPercentage": 33,
     "rating": 3,
     "reviewCount": 5,
     "city": "mashhad",
@@ -1351,9 +1351,9 @@
       "/uploads/hotels/cad7273d-618e-44b4-896d-396da736e26f.webp",
       "/uploads/hotels/ed16da31-921f-498f-89a4-ca91cf0ba6d6.webp"
     ],
-    "price": 1720000,
-    "discountPrice": 1350000,
-    "discountPercentage": 22,
+    "price": 1520000,
+    "discountPrice": 1198000,
+    "discountPercentage": 21,
     "rating": 5,
     "reviewCount": 5,
     "city": "mashhad",
@@ -1519,7 +1519,7 @@
       "/uploads/hotels/9dfc0a99-2599-4e78-902b-7645d23ff8af.webp"
     ],
     "price": 1920000,
-    "discountPrice": 1699000,
+    "discountPrice": 1698000,
     "discountPercentage": 12,
     "rating": 5,
     "reviewCount": 5,

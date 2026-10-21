@@ -543,6 +543,10 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
   },
 
   layers: [
+    // =========================================================
+    // Background
+    // =========================================================
+
     {
       id: "background",
 
@@ -552,6 +556,11 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
         "background-color": "#ffffff",
       },
     },
+
+    // =========================================================
+    // Landcover - Grass
+    // =========================================================
+
     {
       id: "landcover-grass",
       type: "fill",
@@ -566,32 +575,43 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
           "interpolate",
           ["linear"],
           ["zoom"],
+
           8,
-          "#eef4e9",
+          "#c8dfae",
           12,
-          "#e5efdf",
+          "#b8d69b",
           16,
-          "#dce9d5",
+          "#a5cc87",
         ],
 
         "fill-opacity": [
           "interpolate",
           ["linear"],
           ["zoom"],
+
           8,
-          0.65,
+          0.6,
           12,
-          0.72,
+          0.68,
           16,
-          0.78,
+          0.76,
         ],
       },
     },
+
+    // =========================================================
+    // Landcover - Wood
+    // =========================================================
+
     {
       id: "landcover-wood",
+
       type: "fill",
+
       source: VECTOR_SOURCE_ID,
+
       "source-layer": "landcover",
+
       minzoom: 8,
 
       filter: ["match", ["get", "class"], ["wood"], true, false],
@@ -601,10 +621,13 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
           "interpolate",
           ["linear"],
           ["zoom"],
+
           8,
           "#dfead9",
+
           12,
           "#d3e4cb",
+
           16,
           "#c8ddbf",
         ],
@@ -613,18 +636,26 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
           "interpolate",
           ["linear"],
           ["zoom"],
+
           8,
-          0.75,
+          0.68,
+
           12,
-          0.82,
+          0.76,
+
           16,
-          0.88,
+          0.84,
         ],
       },
     },
 
+    // =========================================================
+    // Landcover - Farmland
+    // Very subtle so the map does not become too green.
+    // =========================================================
+
     {
-      id: "landcover",
+      id: "landcover-farmland",
 
       type: "fill",
 
@@ -632,66 +663,142 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
 
       "source-layer": "landcover",
 
-      minzoom: 7,
+      minzoom: 9,
+
+      filter: ["match", ["get", "class"], ["farmland"], true, false],
 
       paint: {
-        "fill-color": [
-          "match",
-
-          ["get", "class"],
-
-          "wood",
-
-          "#d9ead3",
-
-          "grass",
-
-          "#e3f0dc",
-
-          "wetland",
-
-          "#dceee8",
-
-          "sand",
-
-          "#f1e7c8",
-
-          "farmland",
-
-          "#e8efd5",
-
-          "ice",
-
-          "#eaf5f8",
-
-          "#e3f0dc",
-        ],
+        "fill-color": "#edf0df",
 
         "fill-opacity": [
           "interpolate",
-
           ["linear"],
-
           ["zoom"],
 
-          7,
+          9,
+          0.2,
 
-          0.25,
+          12,
+          0.28,
 
-          10,
+          16,
+          0.36,
+        ],
+      },
+    },
 
+    // =========================================================
+    // Landcover - Wetland
+    // =========================================================
+
+    {
+      id: "landcover-wetland",
+
+      type: "fill",
+
+      source: VECTOR_SOURCE_ID,
+
+      "source-layer": "landcover",
+
+      minzoom: 9,
+
+      filter: ["match", ["get", "class"], ["wetland"], true, false],
+
+      paint: {
+        "fill-color": "#dceee8",
+
+        "fill-opacity": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+
+          9,
           0.35,
 
           13,
-
           0.45,
 
           16,
-
           0.55,
         ],
       },
     },
+
+    // =========================================================
+    // Landcover - Sand
+    // =========================================================
+
+    {
+      id: "landcover-sand",
+
+      type: "fill",
+
+      source: VECTOR_SOURCE_ID,
+
+      "source-layer": "landcover",
+
+      minzoom: 9,
+
+      filter: ["match", ["get", "class"], ["sand"], true, false],
+
+      paint: {
+        "fill-color": "#f1e7c8",
+
+        "fill-opacity": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+
+          9,
+          0.35,
+
+          13,
+          0.45,
+
+          16,
+          0.55,
+        ],
+      },
+    },
+
+    // =========================================================
+    // Water
+    // =========================================================
+
+    {
+      id: "water",
+
+      type: "fill",
+
+      source: VECTOR_SOURCE_ID,
+
+      "source-layer": "water",
+
+      minzoom: 6,
+
+      paint: {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+
+          6,
+          "#dbeef7",
+
+          10,
+          "#d5ebf6",
+
+          16,
+          "#c9e6f3",
+        ],
+
+        "fill-opacity": 0.96,
+      },
+    },
+
+    // =========================================================
+    // Landuse
+    // =========================================================
 
     {
       id: "landuse",
@@ -710,98 +817,126 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
 
           ["get", "class"],
 
+          // Residential
           "residential",
-
           "#f5f2eb",
 
+          // Commercial
           "commercial",
-
           "#f3eee5",
 
+          // Industrial
           "industrial",
-
           "#ebe7e0",
 
+          // School
           "school",
-
           "#eee9d8",
 
-          "hospital",
+          // College / University
+          "college",
+          "#eee9d8",
 
+          "university",
+          "#eee9d8",
+
+          // Hospital
+          "hospital",
           "#f0e4e4",
 
-          "park",
+          // Railway
+          "railway",
+          "#e9e9e7",
 
+          // Military
+          "military",
+          "#e8ebe3",
+
+          // Cemetery
+          "cemetery",
+          "#e2eadf",
+
+          // Sports
+          "pitch",
+          "#dfeedd",
+
+          "playground",
           "#e4f0df",
 
+          "stadium",
+          "#dcebd9",
+
+          // Theme park
+          "theme_park",
+          "#e3efdc",
+
+          // Bus station
+          "bus_station",
+          "#e8e8e5",
+
+          // Default
           "#f5f2eb",
         ],
-
-        "fill-opacity": 0.55,
-      },
-    },
-
-    {
-      id: "park",
-
-      type: "fill",
-
-      source: VECTOR_SOURCE_ID,
-
-      "source-layer": "park",
-
-      minzoom: 9,
-
-      paint: {
-        "fill-color": "#dcebd7",
 
         "fill-opacity": [
           "interpolate",
-
           ["linear"],
-
           ["zoom"],
 
           9,
-
-          0.35,
+          0.25,
 
           12,
-
-          0.5,
+          0.38,
 
           16,
-
-          0.7,
+          0.52,
         ],
       },
-    } /**
+    },
 
-     * Water
-
-     */,
+    // =========================================================
+    // Park
+    // =========================================================
 
     {
-      id: "water",
-
+      id: "park",
       type: "fill",
-
       source: VECTOR_SOURCE_ID,
-
-      "source-layer": "water",
+      "source-layer": "park",
+      minzoom: 9,
 
       paint: {
-        "fill-color": "#d9edf7",
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
 
-        "fill-opacity": 0.9,
+          9,
+          "#b9d99b",
+          12,
+          "#a8cf88",
+          16,
+          "#92c477",
+        ],
 
-        "fill-outline-color": "#9ccfe8",
+        "fill-opacity": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+
+          9,
+          0.65,
+          12,
+          0.72,
+          16,
+          0.8,
+        ],
       },
-    } /**
-
-     * Waterway
-
-     */,
+    },
+    // =========================================================
+    // Waterway
+    // =========================================================
 
     {
       id: "waterway",
@@ -812,96 +947,126 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
 
       "source-layer": "waterway",
 
-      paint: {
-        "line-color": "#9ccfe8",
+      minzoom: 9,
 
-        "line-width": 1.5,
+      layout: {
+        "line-cap": "round",
 
-        "line-opacity": 0.9,
+        "line-join": "round",
       },
-    } /**
 
-     * building
+      paint: {
+        "line-color": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
 
-     */,
+          9,
+          "#b9ddeb",
+
+          12,
+          "#a9d5e7",
+
+          16,
+          "#92cce2",
+        ],
+
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+
+          9,
+          0.7,
+
+          11,
+          1.2,
+
+          13,
+          2,
+
+          15,
+          3,
+
+          16,
+          4,
+        ],
+
+        "line-opacity": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+
+          9,
+          0.65,
+
+          12,
+          0.8,
+
+          16,
+          0.95,
+        ],
+      },
+    },
+
+    // =========================================================
+    // Buildings
+    // =========================================================
 
     {
       id: "building",
-
       type: "fill",
-
       source: VECTOR_SOURCE_ID,
-
       "source-layer": "building",
-
       minzoom: 13,
 
       paint: {
         "fill-color": [
           "interpolate",
-
           ["linear"],
-
           ["zoom"],
 
           13,
-
-          "#f3f3f1",
-
-          15,
-
-          "#ebebe8",
-
+          "#f3f2ee",
+          14,
+          "#eeece7",
           16,
-
-          "#e5e5e1",
+          "#e7e5df",
         ],
 
         "fill-opacity": [
           "interpolate",
-
           ["linear"],
-
           ["zoom"],
 
           13,
-
-          0.25,
-
+          0.22,
+          14,
+          0.32,
           15,
-
-          0.45,
-
+          0.42,
           16,
-
-          0.6,
+          0.52,
         ],
 
         "fill-outline-color": [
           "interpolate",
-
           ["linear"],
-
           ["zoom"],
 
           13,
-
-          "#e5e5e2",
-
-          15,
-
-          "#d7d7d3",
-
+          "#e7e5df",
+          14,
+          "#dedcd6",
           16,
-
-          "#ccccca",
+          "#d2d0c9",
         ],
       },
-    } /**
+    },
 
-     * Aeroway
-
-     */,
+    // =========================================================
+    // Aeroway
+    // =========================================================
 
     {
       id: "aeroway",
@@ -912,18 +1077,39 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
 
       "source-layer": "aeroway",
 
-      paint: {
-        "line-color": "#999999",
+      minzoom: 9,
 
-        "line-width": 1,
+      layout: {
+        "line-cap": "round",
 
-        "line-opacity": 0.8,
+        "line-join": "round",
       },
-    } /**
 
-     * boundary
+      paint: {
+        "line-color": "#a3a3a3",
 
-     */,
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+
+          9,
+          0.8,
+
+          13,
+          1.2,
+
+          16,
+          1.8,
+        ],
+
+        "line-opacity": 0.75,
+      },
+    },
+
+    // =========================================================
+    // Boundary
+    // =========================================================
 
     {
       id: "boundary",
@@ -937,425 +1123,357 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
       minzoom: 5,
 
       paint: {
-        "line-color": "#9ca3af",
-
-        "line-width": [
+        "line-color": [
           "interpolate",
-
           ["linear"],
-
           ["zoom"],
 
           5,
+          "#b6b9bd",
 
-          1,
-
-          8,
-
-          1.2,
-
-          11,
-
-          1.5,
-
-          14,
-
-          2,
+          10,
+          "#a6a9ad",
 
           16,
-
-          2.5,
+          "#96999e",
         ],
 
-        "line-opacity": 0.7,
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+
+          5,
+          0.8,
+
+          8,
+          1,
+
+          11,
+          1.3,
+
+          14,
+          1.8,
+
+          16,
+          2.2,
+        ],
+
+        "line-opacity": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+
+          5,
+          0.45,
+
+          10,
+          0.6,
+
+          16,
+          0.75,
+        ],
 
         "line-dasharray": [3, 2],
       },
     },
 
+    // =========================================================
+    // Road casing
+    // =========================================================
+
     {
       id: "transportation-casing",
-
       type: "line",
-
       source: VECTOR_SOURCE_ID,
-
       "source-layer": "transportation",
 
       minzoom: 5,
 
       layout: {
-        "line-join": "round",
-
         "line-cap": "round",
-      },
-
-      paint: {
-        "line-color": "#d6d6d6",
-
-        "line-width": [
-          "interpolate",
-
-          ["linear"],
-
-          ["zoom"],
-
-          5,
-
-          [
-            "match",
-
-            ["get", "class"],
-
-            "trunk",
-
-            3.5,
-
-            "primary",
-
-            3,
-
-            "secondary",
-
-            2.5,
-
-            "tertiary",
-
-            2,
-
-            1,
-          ],
-
-          10,
-
-          [
-            "match",
-
-            ["get", "class"],
-
-            "trunk",
-
-            5.5,
-
-            "primary",
-
-            4.5,
-
-            "secondary",
-
-            3.5,
-
-            "tertiary",
-
-            2.8,
-
-            "minor",
-
-            2,
-
-            "service",
-
-            1.5,
-
-            1.5,
-          ],
-
-          14,
-
-          [
-            "match",
-
-            ["get", "class"],
-
-            "trunk",
-
-            8,
-
-            "primary",
-
-            6.5,
-
-            "secondary",
-
-            5,
-
-            "tertiary",
-
-            3.5,
-
-            "minor",
-
-            2.5,
-
-            "service",
-
-            2,
-
-            2,
-          ],
-
-          16,
-
-          [
-            "match",
-
-            ["get", "class"],
-
-            "trunk",
-
-            10,
-
-            "primary",
-
-            8,
-
-            "secondary",
-
-            6,
-
-            "tertiary",
-
-            4,
-
-            "minor",
-
-            3,
-
-            "service",
-
-            2.2,
-
-            2,
-          ],
-        ],
-
-        "line-opacity": 0.8,
-      },
-    } /**
-
-     * Transportation / Roads
-
-     */,
-
-    {
-      id: "transportation",
-
-      type: "line",
-
-      source: VECTOR_SOURCE_ID,
-
-      "source-layer": "transportation",
-
-      minzoom: 5,
-
-      layout: {
         "line-join": "round",
-
-        "line-cap": "round",
       },
 
       paint: {
         "line-color": [
           "match",
-
           ["get", "class"],
 
+          "motorway",
+          "#c4c4c0",
           "trunk",
-
-          "#d1d5db",
-
+          "#c7c7c3",
           "primary",
-
-          "#d1d5db",
-
+          "#ccccca",
           "secondary",
-
-          "#d1d5db",
-
+          "#d0d0cc",
           "tertiary",
-
-          "#d1d5db",
-
+          "#d5d5d1",
           "minor",
-
-          "#e5e7eb",
-
+          "#ddddda",
           "service",
+          "#e2e2de",
 
-          "#f3f4f6",
-
-          "#d1d5db",
+          "#d5d5d1",
         ],
 
         "line-width": [
           "interpolate",
-
           ["linear"],
-
-          ["zoom"], // -------------------------
-          // Zoom 5
-          // -------------------------
+          ["zoom"],
 
           5,
-
           [
             "match",
-
             ["get", "class"],
-
+            "motorway",
+            4.5,
             "trunk",
-
-            2.5,
-
+            4,
             "primary",
-
-            2,
-
+            3.6,
             "secondary",
-
-            1.5,
-
+            3.1,
             "tertiary",
-
-            1,
-
-            0.5,
-          ], // -------------------------
-          // Zoom 10
-          // -------------------------
+            2.6,
+            "minor",
+            1.9,
+            "service",
+            1.5,
+            1.5,
+          ],
 
           10,
-
           [
             "match",
-
             ["get", "class"],
-
+            "motorway",
+            7,
             "trunk",
-
-            4,
-
+            6,
             "primary",
-
-            3,
-
+            5.5,
             "secondary",
-
-            2.5,
-
+            4.6,
             "tertiary",
-
-            1.8,
-
+            3.7,
             "minor",
-
-            1.2,
-
+            2.4,
             "service",
-
-            0.8,
-
-            1,
-          ], // -------------------------
-          // Zoom 14
-          // -------------------------
+            1.8,
+            1.8,
+          ],
 
           14,
-
           [
             "match",
-
             ["get", "class"],
-
+            "motorway",
+            10,
             "trunk",
-
-            6,
-
+            9,
             "primary",
-
-            4.5,
-
+            7.5,
             "secondary",
-
-            3.5,
-
+            6,
             "tertiary",
-
-            2.5,
-
+            4.5,
             "minor",
-
-            1.7,
-
+            3,
             "service",
-
-            1.2,
-
-            1,
-          ], // -------------------------
-          // Zoom 16
-          // -------------------------
+            2.2,
+            2.2,
+          ],
 
           16,
-
           [
             "match",
-
             ["get", "class"],
-
+            "motorway",
+            12,
             "trunk",
-
-            8,
-
+            10.5,
             "primary",
-
-            6,
-
+            8.5,
             "secondary",
-
-            4.5,
-
+            6.8,
             "tertiary",
-
-            3,
-
+            5,
             "minor",
-
-            2,
-
+            3.5,
             "service",
-
-            1.4,
-
-            1,
+            2.5,
+            2.5,
           ],
         ],
 
         "line-opacity": [
           "interpolate",
-
           ["linear"],
+          ["zoom"],
+          5,
+          0.65,
+          10,
+          0.78,
+          14,
+          0.9,
+          16,
+          0.95,
+        ],
+      },
+    },
 
+    // =========================================================
+    // Roads
+    // =========================================================
+
+    {
+      id: "transportation",
+      type: "line",
+      source: VECTOR_SOURCE_ID,
+      "source-layer": "transportation",
+
+      minzoom: 5,
+
+      layout: {
+        "line-cap": "round",
+        "line-join": "round",
+      },
+
+      paint: {
+        "line-color": [
+          "match",
+          ["get", "class"],
+
+          "motorway",
+          "#fff7d9",
+          "trunk",
+          "#fff8df",
+          "primary",
+          "#fffdf5",
+
+          "secondary",
+          "#ffffff",
+          "tertiary",
+          "#ffffff",
+
+          "minor",
+          "#fbfbfa",
+          "service",
+          "#f5f5f3",
+
+          "#ffffff",
+        ],
+
+        "line-width": [
+          "interpolate",
+          ["linear"],
           ["zoom"],
 
           5,
-
-          0.75,
+          [
+            "match",
+            ["get", "class"],
+            "motorway",
+            3,
+            "trunk",
+            2.7,
+            "primary",
+            2.3,
+            "secondary",
+            1.8,
+            "tertiary",
+            1.3,
+            "minor",
+            0.75,
+            "service",
+            0.5,
+            0.8,
+          ],
 
           10,
-
-          0.9,
+          [
+            "match",
+            ["get", "class"],
+            "motorway",
+            5.2,
+            "trunk",
+            4.6,
+            "primary",
+            4,
+            "secondary",
+            3.1,
+            "tertiary",
+            2.2,
+            "minor",
+            1.4,
+            "service",
+            0.9,
+            1,
+          ],
 
           14,
+          [
+            "match",
+            ["get", "class"],
+            "motorway",
+            7.5,
+            "trunk",
+            6.8,
+            "primary",
+            5.8,
+            "secondary",
+            4.5,
+            "tertiary",
+            3.2,
+            "minor",
+            1.9,
+            "service",
+            1.3,
+            1.2,
+          ],
 
+          16,
+          [
+            "match",
+            ["get", "class"],
+            "motorway",
+            9,
+            "trunk",
+            8,
+            "primary",
+            6.8,
+            "secondary",
+            5.2,
+            "tertiary",
+            3.8,
+            "minor",
+            2.3,
+            "service",
+            1.6,
+            1.4,
+          ],
+        ],
+
+        "line-opacity": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+
+          5,
+          0.82,
+          10,
+          0.92,
+          14,
           1,
         ],
       },
-    } /**
+    },
 
-     * transportation-name
-
-     */,
+    // =========================================================
+    // Street Names
+    // =========================================================
 
     {
       id: "transportation-name",
@@ -1369,32 +1487,26 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
       minzoom: 10,
 
       layout: {
-        "text-field": ["get", "name:latin"],
+        "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"], ""],
 
         "symbol-placement": "line",
 
         "text-size": [
           "interpolate",
-
           ["linear"],
-
           ["zoom"],
 
           10,
-
-          9,
+          8,
 
           12,
-
-          10,
+          9,
 
           14,
-
-          11,
+          10,
 
           16,
-
-          13,
+          12,
         ],
 
         "text-padding": 3,
@@ -1405,7 +1517,20 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
 
         "text-ignore-placement": false,
 
-        "symbol-spacing": 250,
+        "symbol-spacing": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+
+          10,
+          300,
+
+          13,
+          250,
+
+          16,
+          180,
+        ],
       },
 
       paint: {
@@ -1419,6 +1544,10 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
       },
     },
 
+    // =========================================================
+    // Water Names
+    // =========================================================
+
     {
       id: "water-name",
 
@@ -1431,30 +1560,24 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
       minzoom: 10,
 
       layout: {
-        "text-field": ["get", "name:latin"],
+        "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"], ""],
 
         "text-size": [
           "interpolate",
-
           ["linear"],
-
           ["zoom"],
 
           10,
+          9,
 
+          12,
           10,
 
-          12,
-
+          14,
           11,
 
-          14,
-
-          12,
-
           16,
-
-          14,
+          13,
         ],
 
         "text-anchor": "center",
@@ -1477,6 +1600,10 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
       },
     },
 
+    // =========================================================
+    // Mountain Peaks
+    // =========================================================
+
     {
       id: "mountain-peak",
 
@@ -1489,29 +1616,23 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
       minzoom: 10,
 
       layout: {
-        "text-field": ["get", "name:latin"],
+        "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"], ""],
 
         "text-size": [
           "interpolate",
-
           ["linear"],
-
           ["zoom"],
 
           10,
-
           9,
 
           12,
-
           10,
 
           14,
-
           12,
 
           16,
-
           14,
         ],
 
@@ -1533,89 +1654,176 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
 
         "text-halo-width": 1.5,
 
-        "text-halo-blur": 0.2,
+        "text-halo-blur": 0.3,
       },
     },
 
+    // =========================================================
+    // Places / Cities / Neighborhoods
+    // =========================================================
+
     {
-      id: "place",
-
+      id: "place-city",
       type: "symbol",
-
       source: VECTOR_SOURCE_ID,
-
       "source-layer": "place",
 
+      minzoom: 5,
+
+      filter: ["match", ["get", "class"], ["city", "town"], true, false],
+
       layout: {
-        "text-field": ["get", "name:latin"],
+        "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"], ""],
 
         "text-size": [
           "interpolate",
-
           ["linear"],
-
           ["zoom"],
-
-          8,
-
+          5,
+          9,
+          7,
           10,
-
-          10,
-
+          9,
           11,
-
+          11,
           12,
-
-          12,
-
-          14,
-
-          14,
-
+          13,
+          13,
           16,
-
-          16,
+          15,
         ],
 
         "text-font": ["Open Sans Regular"],
 
         "text-anchor": "center",
+        "text-padding": 6,
 
         "text-allow-overlap": false,
-
         "text-ignore-placement": false,
-
-        "text-padding": 4,
       },
 
       paint: {
         "text-color": [
           "match",
-
           ["get", "class"],
-
-          "neighbourhood",
-
-          "#6b7280",
-
-          "locality",
-
-          "#6b7280",
-
-          "suburb",
-
+          "city",
+          "#111827",
+          "town",
           "#374151",
-
-          "#1f2937",
+          "#374151",
         ],
 
         "text-halo-color": "#ffffff",
-
         "text-halo-width": 2,
-
-        "text-halo-blur": 0.3,
+        "text-halo-blur": 0.2,
       },
     },
+
+    {
+      id: "place-suburb",
+      type: "symbol",
+      source: VECTOR_SOURCE_ID,
+      "source-layer": "place",
+
+      minzoom: 11,
+
+      filter: [
+        "match",
+        ["get", "class"],
+        ["suburb", "neighbourhood", "quarter"],
+        true,
+        false,
+      ],
+
+      layout: {
+        "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"], ""],
+
+        "text-size": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          11,
+          9,
+          13,
+          10,
+          15,
+          11,
+          16,
+          12,
+        ],
+
+        "text-font": ["Open Sans Regular"],
+
+        "text-anchor": "center",
+        "text-padding": 5,
+
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+      },
+
+      paint: {
+        "text-color": "#59616d",
+
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.7,
+        "text-halo-blur": 0.2,
+      },
+    },
+
+    {
+      id: "place-village",
+      type: "symbol",
+      source: VECTOR_SOURCE_ID,
+      "source-layer": "place",
+
+      minzoom: 9,
+
+      filter: [
+        "match",
+        ["get", "class"],
+        ["village", "hamlet", "locality"],
+        true,
+        false,
+      ],
+
+      layout: {
+        "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"], ""],
+
+        "text-size": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          9,
+          8,
+          11,
+          9,
+          13,
+          10,
+          16,
+          11,
+        ],
+
+        "text-font": ["Open Sans Regular"],
+
+        "text-anchor": "center",
+        "text-padding": 4,
+
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+      },
+
+      paint: {
+        "text-color": "#606872",
+
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.5,
+        "text-halo-blur": 0.2,
+      },
+    },
+
+    // =========================================================
+    // Airport Labels
+    // =========================================================
 
     {
       id: "aerodrome-label",
@@ -1637,29 +1845,25 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
           ["get", "name"],
 
           ["get", "iata"],
+
+          "",
         ],
 
         "text-size": [
           "interpolate",
-
           ["linear"],
-
           ["zoom"],
 
           9,
-
           10,
 
           11,
-
           11,
 
           13,
-
           13,
 
           16,
-
           15,
         ],
 
@@ -1686,21 +1890,17 @@ const buildVectorStyle = (tileUrl: string): StyleSpecification => ({
 });
 
 /**
-
- * Initialize Map
-
- */
-
+ * Initialize Map
+ */
 onMounted(async () => {
   if (!mapEl.value) {
     return;
-  } /**
+  }
 
-   * MapLibre را فقط در Client لود می‌کنیم.
-
-   * اینجا دیگر maplibregl نداریم.
-
-   */
+  /**
+   * MapLibre را فقط در Client لود می‌کنیم.
+   * اینجا دیگر maplibregl نداریم.
+   */
 
   const { Map, Marker, Popup, NavigationControl, setWorkerUrl } =
     await import("maplibre-gl");
@@ -1743,32 +1943,23 @@ onMounted(async () => {
   await new Promise<void>((resolve) => {
     map!.once("load", () => resolve());
   });
-  const landcoverFeatures = map.querySourceFeatures(VECTOR_SOURCE_ID, {
+
+  const water = map.querySourceFeatures("iran", {
+    sourceLayer: "water",
+  });
+
+  const waterway = map.querySourceFeatures("iran", {
+    sourceLayer: "waterway",
+  });
+
+  const landcover = map.querySourceFeatures("iran", {
     sourceLayer: "landcover",
   });
 
-  console.log("LANDCOVER FEATURES:", landcoverFeatures.length);
-
-  console.log("LANDCOVER CLASSES:", [
-    ...new Set(
-      landcoverFeatures
-        .map((feature) => feature.properties?.class)
-        .filter(Boolean),
-    ),
-  ]);
-
-  const landuseFeatures = map.querySourceFeatures(VECTOR_SOURCE_ID, {
-    sourceLayer: "landuse",
-  });
-
-  console.log("LANDUSE FEATURES:", landuseFeatures.length);
-
-  console.log("LANDUSE CLASSES:", [
-    ...new Set(
-      landuseFeatures
-        .map((feature) => feature.properties?.class)
-        .filter(Boolean),
-    ),
+  console.log("WATER:", water.length);
+  console.log("WATERWAY:", waterway.length);
+  console.log("LANDCOVER:", [
+    ...new Set(landcover.map((f) => f.properties?.class).filter(Boolean)),
   ]);
 
   await loadPoiIcons(map);

@@ -16,8 +16,8 @@ export interface Hotel extends BaseEntity {
   floorCount?: number;
   video?: string;
   videoPoster?: string;
-  createdAt?: Date;
-  updatedAt?: Date;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export type FoodMenuType = "انتخابی" | "سلف سرویس" | "بوفه" | "صبحانه" | "بدون غذا";
