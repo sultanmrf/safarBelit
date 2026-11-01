@@ -99,6 +99,6 @@ export default defineNuxtConfig({
   },
 
   image: {
-    provider: "none",
+    provider: "ipx",
   },
 });
