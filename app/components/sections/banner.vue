@@ -63,6 +63,7 @@ useIntersectionObserver(
   },
   { threshold: 0.15 },
 );
+
 let banners = [
   {
     image: "/images/banners/site-main-banner.webp",
