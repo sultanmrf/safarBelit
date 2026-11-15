@@ -1,30 +1,32 @@
 <template>
   <div class="flex flex-col h-full bg-white">
     <div class="flex-1">
-      <div class="grid grid-cols-3 gap-3">
+      <div class="grid grid-cols-2 gap-1">
         <button
-          v-for="item in starOptions"
-          :key="item.value"
-          @click="toggleStar(item.value)"
-          class="relative flex flex-col items-center justify-center p-4 rounded-xl border-2 transition-all duration-200 group"
-          :class="[
-            isSelected(item.value)
-              ? 'border-blue-500 bg-blue-50/50 shadow-sm'
-              : 'border-gray-100 hover:border-gray-200 bg-white',
-          ]"
+          v-for="star in starOptions"
+          :key="star"
+          type="button"
+          @click="selectStar(star)"
+          class="flex items-center gap-3 rounded-xl px-2 py-0.5 transition-colors hover:bg-gray-3"
         >
-          <div
-            v-if="isSelected(item.value)"
-            class="absolute top-2 left-2 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center"
-          >
-            <UIcon name="i-heroicons-check" class="text-white text-[10px]" />
-          </div>
-
           <span
-            class="text-sm font-bold mb-1"
-            :class="isSelected(item.value) ? 'text-blue-700' : 'text-gray-800'"
+            class="flex h-5 w-5 items-center justify-center rounded-full border-2 transition-all duration-200"
+            :class="isSelected(star) ? 'border-primary' : 'border-gray-1'"
           >
-            {{ item.label }}
+            <span
+              v-if="isSelected(star)"
+              class="h-2.5 w-2.5 rounded-full bg-primary"
+            />
+          </span>
+
+          <span class="flex items-center gap-1">
+            <span
+              class="text-sm font-medium"
+              :class="isSelected(star) ? 'text-primary' : 'text-dark-main'"
+            >
+              {{ star.toLocaleString("fa-IR") }} ستاره
+            </span>
+            <IconsStar size="sm" icon-color="text-mokamel" />
           </span>
         </button>
       </div>
@@ -53,12 +55,6 @@
 </template>
 
 <script setup lang="ts">
-interface StarOption {
-  label: string;
-  count: number;
-  value: number;
-}
-
 const selectedStars = defineModel<number[]>({ default: [] });
 const prop = defineProps<{
   filterType?: "filters" | "stars" | "sort" | "price" | "search";
@@ -68,30 +64,15 @@ const emit = defineEmits<{
   apply: [value: number[]];
 }>();
 
-const starOptions: StarOption[] = [
-  { label: "۵ ستاره", count: 9, value: 5 },
-  { label: "۴ ستاره", count: 12, value: 4 },
-  { label: "۳ ستاره و کمتر", count: 85, value: 3 },
-];
+const starOptions = [1, 2, 3, 4, 5];
 
-const totalResults = computed(() => {
-  if (selectedStars.value.length === 0) return 0;
-  return starOptions
-    .filter((opt) => selectedStars.value.includes(opt.value))
-    .reduce((sum, opt) => sum + opt.count, 0);
-});
+const totalResults = computed(() => selectedStars.value.length);
 
 const isSelected = (value: number) => selectedStars.value.includes(value);
 
-const toggleStar = (value: number) => {
-  const index = selectedStars.value.indexOf(value);
-  if (index === -1) {
-    selectedStars.value.push(value);
-  } else {
-    selectedStars.value.splice(index, 1);
-  }
+const selectStar = (value: number) => {
+  selectedStars.value = isSelected(value) ? [] : [value];
 
-  console.log("selectedStars:", selectedStars.value);
   emit("apply", [...selectedStars.value]);
 };
 

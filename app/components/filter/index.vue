@@ -17,16 +17,16 @@ const items = [
     slot: "search",
   },
   {
+    label: "بازه قیمتی",
+    slot: "price",
+  },
+  {
     label: "ستاره هتل",
     slot: "stars",
   },
-  // {
-  //   label: "نوع اقامتگاه",
-  //   slot: "types",
-  // },
   {
-    label: "بازه قیمتی",
-    slot: "price",
+    label: "نوع هتل",
+    slot: "types",
   },
 ];
 
@@ -36,22 +36,12 @@ const openItems = items.map((item) => item.slot);
 <template>
   <div class="flex h-full flex-col bg-white">
     <div class="min-h-0 flex-1 overflow-y-auto custom-scrollbar">
-      <UAccordion
-        type="multiple"
-        :items="items"
-        :unmount-on-hide="false"
-        :default-value="openItems"
-        class="w-full"
-      >
+      <UAccordion type="multiple" :items="items" :unmount-on-hide="false" :default-value="openItems" class="w-full">
         <template #trailing="{ open }">
-          <IconsArrowDown
-            :class="[
-              open ? 'rotate-180' : 'rotate-0',
-              'transition-transform duration-200 ms-auto',
-            ]"
-            size="md"
-            icon-color="text-gray-400"
-          />
+          <IconsArrowDown :class="[
+            open ? 'rotate-180' : 'rotate-0',
+            'transition-transform duration-200 ms-auto',
+          ]" size="md" icon-color="text-gray-400" />
         </template>
 
         <template #search>
@@ -60,34 +50,22 @@ const openItems = items.map((item) => item.slot);
           </div>
         </template>
 
-        <template #stars>
+        <template #price>
           <div class="pb-6 px-1">
-            <FilterContentStarRating v-model="stars" filter-type="filters" />
+            <FilterContentPriceRange v-model="priceRange" filter-type="filters" />
           </div>
         </template>
 
-        <!-- <template #types>
+        <template #stars>
           <div class="pb-6 px-1">
-            <FilterContentTypeHotel v-model="types" filter-type="filters" />
-          </div>
-        </template> -->
-
-        <template #price>
-          <div class="pb-6 px-1">
-            <FilterContentPriceRange
-              v-model="priceRange"
-              filter-type="filters"
-            />
+            <FilterContentStarRating v-model="stars" filter-type="filters" />
           </div>
         </template>
       </UAccordion>
     </div>
 
     <div class="mt-auto border-t border-gray-100 p-4">
-      <BtnPrimary
-        class="h-13 w-full rounded-2xl font-bold text-lg shadow-lg shadow-blue-100"
-        @click="emit('apply')"
-      >
+      <BtnPrimary class="h-13 w-full rounded-2xl font-bold text-lg shadow-lg shadow-blue-100" @click="emit('apply')">
         اعمال فیلترها
       </BtnPrimary>
     </div>
@@ -98,6 +76,7 @@ const openItems = items.map((item) => item.slot);
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
 }
+
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #f1f1f1;
   border-radius: 10px;

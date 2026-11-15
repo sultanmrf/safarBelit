@@ -36,7 +36,7 @@ const {
 const filterItems = [
   { label: "جستجوی نام هتل", slot: "search" },
   { label: "ستاره هتل", slot: "stars" },
-  // { label: "نوع هتل", slot: "types" },
+  { label: "نوع هتل", slot: "types" },
   { label: "بازه قیمتی", slot: "price" },
 ];
 
@@ -59,8 +59,8 @@ const runSearch = async () => {
 
 const hotelTypeLabels: Record<string, string> = {
   apartment: "هتل آپارتمان",
-  suite: "سوئیت آپارتمان",
-  villa: "ویلا باغ",
+  suite: "سوئیت",
+  "private-home": "منزل شخصی",
 };
 
 const selectedFilterChips = computed(() => {
@@ -160,10 +160,10 @@ const mapHotelCard = (hotel: Hotel) => ({
 
     <div class="grid grid-cols-12 gap-4 mb-6">
       <aside
-        class="section-sidebar-filter p-2 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-18">
+        class="section-sidebar-filter p-3 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-20">
         <div class="section-sidebar-filter_header flex flex-col border-b border-gray-1 py-2">
           <div class="section-sidebar-filter-header_title flex justify-between items-center">
-            <p>فیلتر های هتل</p>
+            <p>فیلتر ها</p>
 
             <UButton v-if="selectedFilterChips.length" variant="ghost" color="error" @click="handleResetFilters">
               لغو فیلتر ها
@@ -207,15 +207,15 @@ const mapHotelCard = (hotel: Hotel) => ({
                   </div>
                 </template>
 
-                <!-- <template #types>
+                <template #types>
                   <div class="pb-4">
-                    <FilterContentTypeHotel
+                    <FilterContentHotelType
                       v-model="filters.types"
                       filter-type="filters"
                       @apply="runSearch"
                     />
                   </div>
-                </template> -->
+                </template>
 
                 <template #price>
                   <div class="pb-4">

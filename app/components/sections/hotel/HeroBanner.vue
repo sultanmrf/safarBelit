@@ -10,7 +10,7 @@
       loading="eager"
       fetchpriority="high"
       decoding="async"
-      class="absolute inset-0 size-full"
+      class="absolute inset-0 size-full object-cover"
     />
     <div
       class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/50 via-black/20 to-transparent"
