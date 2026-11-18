@@ -1,5 +1,6 @@
 /* این ایمپوت برای خواندن فایل جیسون فیک بعدا باید عوض بشه  */
 import { readHotels } from "~~/server/utils/hotels.repository";
+import { readRooms } from "~~/server/utils/rooms";
 import type { Hotel } from "~~/types/hotel";
 
 const toStr = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -24,6 +25,7 @@ export default defineEventHandler(async (event) => {
   const priceMin = toNum(q.price_min);
   const priceMax = toNum(q.price_max);
   const starRating = toNumArray(q.starRating);
+  const bedCount = toNumArray(q.bedCount);
 
   let result: Hotel[] = await readHotels();
 
@@ -38,6 +40,19 @@ export default defineEventHandler(async (event) => {
 
   if (starRating.length) {
     result = result.filter((h) => starRating.includes(h.stars));
+  }
+
+  if (bedCount.length) {
+    const selected = bedCount[0];
+    const rooms = await readRooms();
+    const hotelIds = new Set(
+      rooms
+        .filter((room) =>
+          selected === 5 ? room.bedCount >= 5 : room.bedCount === selected,
+        )
+        .map((room) => room.hotelId),
+    );
+    result = result.filter((h) => hotelIds.has(h.id));
   }
 
   if (typeof priceMin === "number") {

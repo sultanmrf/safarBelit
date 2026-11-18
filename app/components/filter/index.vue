@@ -1,15 +1,12 @@
 <script setup lang="ts">
-import BtnPrimary from "../ui/BtnPrimary.vue";
-
 // مدل‌ها
 const search = defineModel<string>("search", { default: "" });
 const priceRange = defineModel<[number, number]>("priceRange", {
   default: [300000, 10000000],
 });
 const stars = defineModel<number[]>("stars", { default: [] });
+const bedCount = defineModel<number[]>("bedCount", { default: [] });
 const types = defineModel<string[]>("types", { default: [] });
-
-const emit = defineEmits(["apply"]);
 
 const items = [
   {
@@ -25,18 +22,28 @@ const items = [
     slot: "stars",
   },
   {
+    label: "تعداد تخت",
+    slot: "beds",
+  },
+  {
     label: "نوع هتل",
     slot: "types",
   },
 ];
 
-const openItems = items.map((item) => item.slot);
+const openItems = ref(items.map((_, index) => String(index)));
 </script>
 
 <template>
-  <div class="flex h-full flex-col bg-white">
-    <div class="min-h-0 flex-1 overflow-y-auto custom-scrollbar">
-      <UAccordion type="multiple" :items="items" :unmount-on-hide="false" :default-value="openItems" class="w-full">
+  <div class="flex h-full min-h-0 flex-col overflow-hidden bg-white">
+    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
+      <UAccordion
+        v-model="openItems"
+        type="multiple"
+        :items="items"
+        :unmount-on-hide="false"
+        class="w-full"
+      >
         <template #trailing="{ open }">
           <IconsArrowDown :class="[
             open ? 'rotate-180' : 'rotate-0',
@@ -61,13 +68,19 @@ const openItems = items.map((item) => item.slot);
             <FilterContentStarRating v-model="stars" filter-type="filters" />
           </div>
         </template>
-      </UAccordion>
-    </div>
 
-    <div class="mt-auto border-t border-gray-100 p-4">
-      <BtnPrimary class="h-13 w-full rounded-2xl font-bold text-lg shadow-lg shadow-blue-100" @click="emit('apply')">
-        اعمال فیلترها
-      </BtnPrimary>
+        <template #beds>
+          <div class="pb-6 px-1">
+            <FilterContentBedCount v-model="bedCount" filter-type="filters" />
+          </div>
+        </template>
+
+        <template #types>
+          <div class="pb-6 px-1">
+            <FilterContentHotelType v-model="types" filter-type="filters" />
+          </div>
+        </template>
+      </UAccordion>
     </div>
   </div>
 </template>

@@ -1,5 +1,5 @@
 <template>
-  <div class="animate-pulse bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden flex flex-col h-full p-3">
+  <div class="animate-pulse h-auto self-start bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden flex flex-col p-3">
     
     <div class="bg-gray-200 h-48 w-full rounded-xl mb-4"></div>
     

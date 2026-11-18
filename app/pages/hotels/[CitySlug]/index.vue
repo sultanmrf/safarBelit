@@ -33,6 +33,7 @@ const filterItems = [
   { label: "جستجوی نام هتل", slot: "search" },
   { label: "بازه قیمتی", slot: "price" },
   { label: "ستاره هتل", slot: "stars" },
+  { label: "تعداد تخت", slot: "beds" },
   { label: "نوع هتل", slot: "types" },
 ];
 
@@ -41,6 +42,7 @@ const openItems = filterItems.map((_, index) => String(index));
 const toHotelFilters = (): HotelFilters => ({
   search: filters.search || undefined,
   starRating: filters.starRating?.length ? filters.starRating : undefined,
+  bedCount: filters.bedCount?.length ? filters.bedCount : undefined,
   types: filters.types?.length ? filters.types : undefined,
   price_min: filters.price_min ?? undefined,
   price_max: filters.price_max ?? undefined,
@@ -58,6 +60,9 @@ const hotelTypeLabels: Record<string, string> = {
   "private-home": "منزل شخصی",
 };
 
+const bedCountChipLabel = (count: number) =>
+  count === 5 ? "۵ تخته و بیشتر" : `${count.toLocaleString("fa-IR")} تخته`;
+
 const selectedFilterChips = computed(() => {
   const chips: Array<{ label: string; onRemove: () => void | Promise<void> }> =
     [];
@@ -69,6 +74,20 @@ const selectedFilterChips = computed(() => {
         onRemove: async () => {
           filters.starRating = filters.starRating.filter(
             (item: number) => item !== star,
+          );
+          await runSearch();
+        },
+      });
+    });
+  }
+
+  if (filters.bedCount?.length) {
+    filters.bedCount.forEach((count: number) => {
+      chips.push({
+        label: bedCountChipLabel(count),
+        onRemove: async () => {
+          filters.bedCount = filters.bedCount.filter(
+            (item: number) => item !== count,
           );
           await runSearch();
         },
@@ -208,14 +227,14 @@ const closeStory = () => {
   <NuxtLayout name="default">
     <template #hero>
       <div class="h-80 hidden lg:block">
-        <HeroBanner/>
+        <HeroBanner />
         <SearchBox class="relative z-20 -top-28" :search-type="SearchType.HOTEL" />
       </div>
     </template>
 
-    <div class="p-4 mt-4">
+    <div class="px-4 lg:px-12 mt-20 lg:mt-6">
 
-      <BookingSummaryCard class="lg:hidden mb-4" />
+      <BookingSummaryCard class="lg:hidden my-4 pt-4" />
 
       <UBreadcrumb :items="breadcrumbItems" class="mb-6">
         <template #separator>
@@ -225,20 +244,19 @@ const closeStory = () => {
 
       <SectionsBanner />
 
-      <div class="mb-6">
-      <div class="flex gap-4 overflow-x-auto scrollbar-hide pb-1 justify-start lg:justify-between">
-        <div v-for="item in storyItems" :key="item.label" class="flex flex-col items-center shrink-0 cursor-pointer"
-          @click="openStory(item.label)">
-          <div class="p-[3px] rounded-full bg-primary ">
-            <div class="p-[4px] rounded-full bg-white">
-              <img :src="item.src" :alt="item.label"
-                class="w-[100px] h-[100px] rounded-full object-cover" />
+      <!-- <div class="mb-6">
+        <div class="flex gap-4 overflow-x-auto scrollbar-hide pb-1 justify-start lg:justify-between">
+          <div v-for="item in storyItems" :key="item.label" class="flex flex-col items-center shrink-0 cursor-pointer"
+            @click="openStory(item.label)">
+            <div class="p-[3px] rounded-full bg-primary ">
+              <div class="p-[4px] rounded-full bg-white">
+                <img :src="item.src" :alt="item.label" class="w-[100px] h-[100px] rounded-full object-cover" />
+              </div>
             </div>
+            <span class="mt-1.5 text-xs md:text-sm text-dark-main font-medium">{{ item.label }}</span>
           </div>
-          <span class="mt-1.5 text-xs md:text-sm text-dark-main font-medium">{{ item.label }}</span>
         </div>
-      </div>
-    </div>
+      </div> -->
 
       <FilterWrapper />
 
@@ -265,12 +283,15 @@ const closeStory = () => {
         </template>
       </UModal>
 
-      <div class="grid grid-cols-12 gap-4 mb-6">
+      <div class="grid grid-cols-12 items-start gap-4 mb-6">
         <aside
           class="section-sidebar-filter p-3 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-20">
           <div class="section-sidebar-filter_header flex flex-col border-b border-gray-1 py-2">
-            <div class="section-sidebar-filter-header_title flex justify-between items-center px-2">
-              <span class="text-lg font-medium">فیلتر ها</span>
+            <div class="section-sidebar-filter-header-row flex justify-between items-center">
+              <div class="section-sidebar-filter-header-title flex gap-2">
+                <IconsFilter />
+                <span class="text-lg font-medium">فیلتر ها</span>
+              </div>
 
               <UButton v-if="selectedFilterChips.length" variant="ghost" color="error" @click="handleResetFilters">
                 لغو فیلتر ها
@@ -309,35 +330,39 @@ const closeStory = () => {
                     </div>
                   </template>
 
-                  <template #stars>
-                    <div class="pb-4">
-                      <FilterContentStarRating v-model="filters.starRating" filter-type="filters" @apply="runSearch" />
-                    </div>
-                  </template>
-
-                  <template #types>
-                    <div class="pb-4">
-                      <FilterContentHotelType
-                        v-model="filters.types"
-                        filter-type="filters"
-                        @apply="runSearch"
-                      />
-                    </div>
-                  </template>
-
                   <template #price>
                     <div class="pb-4">
                       <FilterContentPriceRange v-model="priceRange" filter-type="filters"
                         @update:model-value="runSearch" />
                     </div>
                   </template>
+
+                  <template #stars>
+                    <div class="pb-4">
+                      <FilterContentStarRating v-model="filters.starRating" filter-type="filters" @apply="runSearch" />
+                    </div>
+                  </template>
+
+                  <template #beds>
+                    <div class="pb-4">
+                      <FilterContentBedCount v-model="filters.bedCount" filter-type="filters" @apply="runSearch" />
+                    </div>
+                  </template>
+
+                  <template #types>
+                    <div class="pb-4">
+                      <FilterContentHotelType v-model="filters.types" filter-type="filters" @apply="runSearch" />
+                    </div>
+                  </template>
+
                 </UAccordion>
               </div>
             </div>
           </div>
         </aside>
 
-        <div class="col-span-12 lg:col-span-9 grid gap-4 mb-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-start">
+        <div
+          class="col-span-12 lg:col-span-9 grid content-start items-start gap-4 mb-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-items-stretch">
           <HotelCardSkeleton v-if="pending" v-for="n in 9" :key="n" />
 
           <div v-else-if="error" class="text-red-500">
@@ -358,5 +383,4 @@ const closeStory = () => {
 
   </NuxtLayout>
 </template>
-<style scoped>
-</style>
+<style scoped></style>

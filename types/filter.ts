@@ -5,6 +5,7 @@ export interface HotelFilters {
   price_min?: number;
   price_max?: number;
   search?: string;
-  types: string[];
+  types?: string[];
   starRating?: number[];
+  bedCount?: number[];
 }

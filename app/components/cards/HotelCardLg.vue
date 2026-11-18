@@ -1,6 +1,6 @@
 <template>
   <div
-    class="hotel-card w-full flex flex-col overflow-hidden rounded-2xl justify-between bg-gray-3 p-3 border border-gray-300 transition-all">
+    class="hotel-card h-auto w-full self-start flex flex-col overflow-hidden rounded-2xl bg-gray-3 p-3 border border-gray-300 transition-all">
     <div class="hotel-card__media relative w-full aspect-[16/11] overflow-hidden rounded-2xl bg-gray-200">
       <NuxtImg :src="thumbnail" :alt="title" width="750" height="1000"
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" format="webp"

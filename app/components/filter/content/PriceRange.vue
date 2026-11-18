@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col h-full bg-white">
     <div class="flex-1">
-      <div class="flex items-end justify-between h-20 gap-1 px-2 mb-2">
+      <div class="flex items-end justify-between h-12 gap-1 px-2 mb-2">
         <div
           v-for="i in 25"
           :key="i"

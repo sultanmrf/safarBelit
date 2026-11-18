@@ -6,14 +6,16 @@ const overlay = useOverlayManager();
 
 const isModalOpen = ref(false);
 const activeFilterType = ref<
-  "stars" | "sort" | "price" | "filters" | "search" | null
+  "stars" | "beds" | "sort" | "price" | "filters" | "search" | null
 >(null);
 
 const { filters, priceRange } = useFilters();
 const { filterHotels } = useHotels();
 
 
-const openModal = (type: "filters" | "stars" | "sort" | "price" | "search") => {
+const openModal = (
+  type: "filters" | "stars" | "beds" | "sort" | "price" | "search",
+) => {
   activeFilterType.value = type;
   overlay.open("FilterPanel");
   isModalOpen.value = true;
@@ -29,7 +31,8 @@ const toHotelFilters = (): HotelFilters => ({
   starRating: filters.starRating?.length ? filters.starRating : undefined,
   price_min: filters.price_min ?? undefined,
   price_max: filters.price_max ?? undefined,
-  types: filters.types ?? undefined,
+  types: filters.types?.length ? filters.types : undefined,
+  bedCount: filters.bedCount?.length ? filters.bedCount : undefined,
   sort: filters.sort && filters.sort !== "default" ? filters.sort : undefined,
 });
 
@@ -37,6 +40,26 @@ const onApply = async () => {
   await filterHotels(toHotelFilters());
   isVisible.value = false;
 };
+
+const isFiltersPanel = computed(() => activeFilterType.value === "filters");
+
+const slideoverUi = computed(() => ({
+  content: isFiltersPanel.value
+    ? "!max-w-none h-dvh max-h-dvh w-full"
+    : "w-full max-h-[50dvh] h-auto rounded-t-2xl border-t border-gray-100 shadow-lg",
+}));
+
+const cardUi = computed(() => ({
+  root: isFiltersPanel.value
+    ? "h-full max-h-dvh flex flex-col overflow-hidden"
+    : "flex max-h-[50dvh] w-full flex-col overflow-hidden rounded-t-2xl",
+  header: "shrink-0",
+  body: isFiltersPanel.value
+    ? "flex min-h-0 flex-1 flex-col overflow-hidden p-4 sm:p-6 pb-0"
+    : "max-h-[calc(50dvh-4rem)] overflow-y-auto overscroll-contain p-4 sm:p-6",
+  footer:
+    "shrink-0 border-t border-gray-100 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]",
+}));
 </script>
 
 <template>
@@ -74,8 +97,15 @@ const onApply = async () => {
     />
     <FilterButton
       label="تعداد ستاره"
-      :has-dropdown="true"
+      icon="star"
       @click="openModal('stars')"
+      class="shrink-0"
+    />
+    <FilterButton
+      label="تعداد تخت"
+      icon="bed"
+      @click="openModal('beds')"
+      class="shrink-0"
     />
     <FilterButton
       label="جستجوی نام هتل"
@@ -86,11 +116,18 @@ const onApply = async () => {
 
   <USlideover
     v-model:open="isVisible"
-    :ui="{ content: '!max-w-none w-full' }"
-    :side="activeFilterType == 'filters' ? 'right' : 'bottom'"
+    :ui="slideoverUi"
+    :side="isFiltersPanel ? 'right' : 'bottom'"
   >
     <template #content>
-      <UCard class="flex flex-col flex-1 overflow-y-auto">
+      <UCard
+        :class="
+          isFiltersPanel
+            ? 'flex h-full max-h-dvh flex-col overflow-hidden'
+            : 'flex w-full max-h-[50dvh] flex-col overflow-hidden'
+        "
+        :ui="cardUi"
+      >
         <template #header>
           <div class="flex items-center justify-between">
             <span class="font-bold text-md" v-if="activeFilterType == 'filters'"
@@ -105,6 +142,9 @@ const onApply = async () => {
             <span class="font-bold text-md" v-if="activeFilterType == 'stars'"
               >تعداد ستاره</span
             >
+            <span class="font-bold text-md" v-if="activeFilterType == 'beds'"
+              >تعداد تخت</span
+            >
             <span class="font-bold text-md" v-if="activeFilterType == 'search'"
               >جستجوی نام هتل</span
             >
@@ -113,7 +153,7 @@ const onApply = async () => {
               variant="ghost"
               color="neutral"
               @click="isVisible = false"
-              class="!ps-0"
+              class="!px-0"
             >
               <IconsXmark size="sm" icon-color="text-gray-2" />
             </UButton>
@@ -135,10 +175,17 @@ const onApply = async () => {
           @apply="onApply"
         />
 
-        <FilterContentSortOptions
+        <FilterContentStarRating
           v-if="activeFilterType == 'stars'"
           :filter-type="activeFilterType"
           v-model="filters.starRating"
+          @apply="onApply"
+        />
+
+        <FilterContentBedCount
+          v-if="activeFilterType == 'beds'"
+          :filter-type="activeFilterType"
+          v-model="filters.bedCount"
           @apply="onApply"
         />
 
@@ -151,11 +198,24 @@ const onApply = async () => {
 
         <Filter
           v-if="activeFilterType == 'filters'"
+          class="min-h-0 flex-1"
           v-model:search="filters.search"
           v-model:stars="filters.starRating"
+          v-model:bed-count="filters.bedCount"
+          v-model:types="filters.types"
           v-model:priceRange="priceRange"
-          @apply="onApply"
         />
+
+        <template v-if="activeFilterType == 'filters'" #footer>
+          <UButton
+            color="primary"
+            variant="solid"
+            class="h-13 w-full justify-center rounded-2xl text-lg font-bold shadow-lg shadow-blue-100"
+            @click="onApply"
+          >
+            اعمال فیلترها
+          </UButton>
+        </template>
       </UCard>
     </template>
   </USlideover>

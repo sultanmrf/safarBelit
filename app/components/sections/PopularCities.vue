@@ -8,8 +8,9 @@
       <BaseSlider
         :items="cities"
         :classSwiperSlide="['!w-auto']"
+        :spaceBetween="12"
         :breakpoints="{
-          0: { slidesPerView: 'auto', spaceBetween: 12 },
+          900: { slidesPerView: 'auto', spaceBetween: 38.5 },
         }"
       >
         <template #default="{ item }">

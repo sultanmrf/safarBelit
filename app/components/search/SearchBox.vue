@@ -126,7 +126,7 @@ const formatDisplayDate = (date: string | undefined) => {
     class="relative w-full max-w-[79.5rem] mx-auto py-10 before:content search-mask before:border-[1px] before:w-[60px] before:h-[68px] before:top-[35.8%] before:border-gray-1 before:absolute before:left-[-2.6rem] before:rounded-full before:z-2 after:content after:border-[1px] after:border-gray-1 after:w-[60px] after:h-[68px] after:top-[35.8%] after:absolute after:right-[-2.6rem] after:rounded-full after:z-2">
     <div
       v-if="showTabs"
-      class="flex items-center gap-2 absolute z-1 top-[17px] ms-10"
+      class="flex items-center gap-2 absolute z-1 top-[14px] ms-10"
     >
       <button v-for="tab in tabs" :key="tab.id" @click="activeTab = tab.id" :class="[
         'flex items-center gap-2 px-6 py-2 rounded-xl transition-all duration-300 font-bold',
@@ -141,7 +141,7 @@ const formatDisplayDate = (date: string | undefined) => {
 
     <div
       class="bg-white rounded-2xl border border-gray-1 p-10 relative overflow-visible"
-      :class="showTabs ? 'pt-[50px]' : 'pt-10'"
+      :class="showTabs ? 'pt-[40px]' : 'pt-10'"
     >
       <Transition mode="out-in" enter-active-class="duration-200 ease-out" enter-from-class="opacity-0 translate-y-2"
         leave-active-class="duration-150 ease-in" leave-to-class="opacity-0 -translate-y-2">

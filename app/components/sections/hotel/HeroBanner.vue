@@ -1,8 +1,8 @@
 <template>
   <section
-    class="section-hero relative h-65 w-full mt-16 overflow-hidden"
+    class="section-hero  bg-primary relative h-65 w-full mt-16 overflow-hidden"
   >
-    <NuxtImg
+    <!-- <NuxtImg
       src="/images/banners/banner-mashhad.jpg"
       alt="حرم مطهر امام رضا (ع) مشهد"
       width="1920"
@@ -11,7 +11,7 @@
       fetchpriority="high"
       decoding="async"
       class="absolute inset-0 size-full object-cover"
-    />
+    /> -->
     <div
       class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/50 via-black/20 to-transparent"
       aria-hidden="true"
