@@ -1,64 +1,89 @@
 <template>
   <div class="flex flex-col h-full bg-white">
-    <div class="flex-1">
-      <div class="grid grid-cols-3 gap-3">
-        <button
-          v-for="item in starOptions"
-          :key="item.value"
-          @click="toggleStar(item.value)"
-          class="relative flex flex-col items-center justify-center p-4 rounded-xl border-2 transition-all duration-200 group"
-          :class="[
-            isSelected(item.value)
-              ? 'border-blue-500 bg-blue-50/50 shadow-sm'
-              : 'border-gray-100 hover:border-gray-200 bg-white',
-          ]"
+    <ul v-if="isMobileSheet" class="divide-y divide-gray-100">
+      <li
+        v-for="star in starOptions"
+        :key="star"
+        @click="selectStar(star)"
+        class="flex cursor-pointer items-center justify-between p-3 transition-colors active:bg-gray-50"
+      >
+        <span
+          class="flex items-center gap-1 text-sm font-medium transition-colors"
+          :class="isSelected(star) ? 'text-blue-600' : 'text-gray-700'"
+        >
+          {{ star.toLocaleString("fa-IR") }} ستاره
+          <IconsStar size="sm" icon-color="text-mokamel" />
+        </span>
+
+        <div
+          class="flex h-6 w-6 items-center justify-center rounded-full border-2 transition-all"
+          :class="isSelected(star) ? 'border-blue-500' : 'border-gray-300'"
         >
           <div
-            v-if="isSelected(item.value)"
-            class="absolute top-2 left-2 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center"
-          >
-            <UIcon name="i-heroicons-check" class="text-white text-[10px]" />
-          </div>
+            v-if="isSelected(star)"
+            class="h-3.5 w-3.5 rounded-full bg-blue-500"
+          />
+        </div>
+      </li>
+    </ul>
 
-          <span
-            class="text-sm font-bold mb-1"
-            :class="isSelected(item.value) ? 'text-blue-700' : 'text-gray-800'"
+    <template v-else>
+      <div class="flex-1">
+        <div class="grid grid-cols-2 gap-1">
+          <button
+            v-for="star in starOptions"
+            :key="star"
+            type="button"
+            @click="selectStar(star)"
+            class="flex items-center gap-3 rounded-xl px-2 py-0.5 transition-colors hover:bg-gray-3"
           >
-            {{ item.label }}
-          </span>
-        </button>
+            <span
+              class="flex h-5 w-5 items-center justify-center rounded-full border-2 transition-all duration-200"
+              :class="isSelected(star) ? 'border-primary' : 'border-gray-1'"
+            >
+              <span
+                v-if="isSelected(star)"
+                class="h-2.5 w-2.5 rounded-full bg-primary"
+              />
+            </span>
+
+            <span class="flex items-center gap-1">
+              <span
+                class="text-sm font-medium"
+                :class="isSelected(star) ? 'text-primary' : 'text-dark-main'"
+              >
+                {{ star.toLocaleString("fa-IR") }} ستاره
+              </span>
+              <IconsStar size="sm" icon-color="text-mokamel" />
+            </span>
+          </button>
+        </div>
       </div>
-    </div>
 
-    <div class="flex items-center gap-3" v-if="prop.filterType !== 'filters'">
-      <UButton
-        variant="outline"
-        color="error"
-        class="px-6 py-2.5 mt-4 h-13 rounded-xl border-red-200 text-nowrap text-red-500 font-medium"
-        @click="clearFilters"
-      >
-        حذف فیلتر
-      </UButton>
+      <div class="flex items-center gap-3" v-if="showSheetActions">
+        <UButton
+          variant="outline"
+          color="error"
+          class="px-6 py-2.5 mt-4 h-13 rounded-xl border-red-200 text-nowrap text-red-500 font-medium"
+          @click="clearFilters"
+        >
+          حذف فیلتر
+        </UButton>
 
-      <UButton
-        variant="solid"
-        color="primary"
-        class="px-6 py-2.5 mt-4 h-13 rounded-xl text-center text-nowrap justify-center w-full font-medium"
-        @click="applyRating"
-      >
-        مشاهده {{ totalResults }} نتیجه
-      </UButton>
-    </div>
+        <UButton
+          variant="solid"
+          color="primary"
+          class="px-6 py-2.5 mt-4 h-13 rounded-xl text-center text-nowrap justify-center w-full font-medium"
+          @click="applyRating"
+        >
+          مشاهده {{ totalResults }} نتیجه
+        </UButton>
+      </div>
+    </template>
   </div>
 </template>
 
 <script setup lang="ts">
-interface StarOption {
-  label: string;
-  count: number;
-  value: number;
-}
-
 const selectedStars = defineModel<number[]>({ default: [] });
 const prop = defineProps<{
   filterType?: "filters" | "stars" | "sort" | "price" | "search";
@@ -68,30 +93,19 @@ const emit = defineEmits<{
   apply: [value: number[]];
 }>();
 
-const starOptions: StarOption[] = [
-  { label: "۵ ستاره", count: 9, value: 5 },
-  { label: "۴ ستاره", count: 12, value: 4 },
-  { label: "۳ ستاره و کمتر", count: 85, value: 3 },
-];
+const starOptions = [1, 2, 3, 4, 5];
 
-const totalResults = computed(() => {
-  if (selectedStars.value.length === 0) return 0;
-  return starOptions
-    .filter((opt) => selectedStars.value.includes(opt.value))
-    .reduce((sum, opt) => sum + opt.count, 0);
-});
+const isMobileSheet = computed(() => prop.filterType === "stars");
+const showSheetActions = computed(
+  () => prop.filterType !== "filters" && !isMobileSheet.value,
+);
+
+const totalResults = computed(() => selectedStars.value.length);
 
 const isSelected = (value: number) => selectedStars.value.includes(value);
 
-const toggleStar = (value: number) => {
-  const index = selectedStars.value.indexOf(value);
-  if (index === -1) {
-    selectedStars.value.push(value);
-  } else {
-    selectedStars.value.splice(index, 1);
-  }
-
-  console.log("selectedStars:", selectedStars.value);
+const selectStar = (value: number) => {
+  selectedStars.value = isSelected(value) ? [] : [value];
   emit("apply", [...selectedStars.value]);
 };
 

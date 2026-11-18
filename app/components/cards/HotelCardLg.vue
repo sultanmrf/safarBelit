@@ -1,11 +1,11 @@
 <template>
   <div
-    class="hotel-card w-full h-[33rem] flex flex-col overflow-hidden rounded-2xl justify-between bg-gray-3 p-3 border border-gray-300 transition-all">
-    <div class="hotel-card__media relative w-full aspect-[16/9] overflow-hidden rounded-xl bg-gray-200">
+    class="hotel-card h-auto w-full self-start flex flex-col overflow-hidden rounded-2xl bg-gray-3 p-3 border border-gray-300 transition-all">
+    <div class="hotel-card__media relative w-full aspect-[16/11] overflow-hidden rounded-2xl bg-gray-200">
       <NuxtImg :src="thumbnail" :alt="title" width="750" height="1000"
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" format="webp"
         :loading="priority ? 'eager' : 'lazy'" :fetchpriority="priority ? 'high' : 'auto'"
-        class="hotel-card__image absolute inset-0 h-full w-full aspect-[3/4] object-cover" />
+        class="hotel-card__image absolute inset-0 h-full w-full aspect-[3/4] scale-110 object-cover" />
     </div>
 
     <div class="hotel-card__rating py-1 items-center justify-between flex text-xs text-gray-500 my-2">
@@ -17,11 +17,11 @@
       </span>
     </div>
 
-    <h3 class="hotel-card__title mt-2 text-lg font-bold text-gray-900">
+    <h3 class="hotel-card__title text-lg font-bold text-gray-900">
       {{ title }}
     </h3>
 
-    <p class="hotel-card__address text-sm text-gray-600 my-2 line-clamp-1">
+    <p class="hotel-card__address text-xs text-gray-600 my-2 line-clamp-1">
       {{ address }}
     </p>
 
@@ -50,13 +50,13 @@
           </p>
         </div>
         <div class="hotel-card__price-wrapper text-right">
-          <p v-if="price" class="text-lg text-end text-gray-400">
+          <p v-if="price" class="text-end text-gray-400">
             <span class="line-through">{{
               price.toLocaleString("fa-IR")
             }}</span>
             <span class="text-sm font-normal">تومان / هرشب</span>
           </p>
-          <p v-if="discountPrice" class="hotel-card__price text-lg font-bold mt-2">
+          <p v-if="discountPrice" class="hotel-card__price font-bold mt-2">
             {{ discountPrice.toLocaleString("fa-IR") }}
             <span class="text-sm font-normal">تومان / هرشب</span>
           </p>

@@ -36,7 +36,8 @@ const {
 const filterItems = [
   { label: "جستجوی نام هتل", slot: "search" },
   { label: "ستاره هتل", slot: "stars" },
-  // { label: "نوع هتل", slot: "types" },
+  { label: "تعداد تخت", slot: "beds" },
+  { label: "نوع هتل", slot: "types" },
   { label: "بازه قیمتی", slot: "price" },
 ];
 
@@ -45,6 +46,7 @@ const openItems = filterItems.map((_, index) => String(index));
 const toHotelFilters = (): HotelFilters => ({
   search: filters.search || undefined,
   starRating: filters.starRating?.length ? filters.starRating : undefined,
+  bedCount: filters.bedCount?.length ? filters.bedCount : undefined,
   types: filters.types?.length ? filters.types : undefined,
   price_min: filters.price_min ?? undefined,
   price_max: filters.price_max ?? undefined,
@@ -59,9 +61,12 @@ const runSearch = async () => {
 
 const hotelTypeLabels: Record<string, string> = {
   apartment: "هتل آپارتمان",
-  suite: "سوئیت آپارتمان",
-  villa: "ویلا باغ",
+  suite: "سوئیت",
+  "private-home": "منزل شخصی",
 };
+
+const bedCountChipLabel = (count: number) =>
+  count === 5 ? "۵ تخته و بیشتر" : `${count.toLocaleString("fa-IR")} تخته`;
 
 const selectedFilterChips = computed(() => {
   const chips: Array<{ label: string; onRemove: () => void | Promise<void> }> =
@@ -74,6 +79,20 @@ const selectedFilterChips = computed(() => {
         onRemove: async () => {
           filters.starRating = filters.starRating.filter(
             (item: number) => item !== star,
+          );
+          await runSearch();
+        },
+      });
+    });
+  }
+
+  if (filters.bedCount?.length) {
+    filters.bedCount.forEach((count: number) => {
+      chips.push({
+        label: bedCountChipLabel(count),
+        onRemove: async () => {
+          filters.bedCount = filters.bedCount.filter(
+            (item: number) => item !== count,
           );
           await runSearch();
         },
@@ -158,12 +177,12 @@ const mapHotelCard = (hotel: Hotel) => ({
 
     <FilterWrapper />
 
-    <div class="grid grid-cols-12 gap-4 mb-6">
+    <div class="grid grid-cols-12 items-start gap-4 mb-6">
       <aside
-        class="section-sidebar-filter p-2 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-18">
+        class="section-sidebar-filter p-3 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-20">
         <div class="section-sidebar-filter_header flex flex-col border-b border-gray-1 py-2">
           <div class="section-sidebar-filter-header_title flex justify-between items-center">
-            <p>فیلتر های هتل</p>
+            <p>فیلتر ها</p>
 
             <UButton v-if="selectedFilterChips.length" variant="ghost" color="error" @click="handleResetFilters">
               لغو فیلتر ها
@@ -207,15 +226,21 @@ const mapHotelCard = (hotel: Hotel) => ({
                   </div>
                 </template>
 
-                <!-- <template #types>
+                <template #beds>
                   <div class="pb-4">
-                    <FilterContentTypeHotel
+                    <FilterContentBedCount v-model="filters.bedCount" filter-type="filters" @apply="runSearch" />
+                  </div>
+                </template>
+
+                <template #types>
+                  <div class="pb-4">
+                    <FilterContentHotelType
                       v-model="filters.types"
                       filter-type="filters"
                       @apply="runSearch"
                     />
                   </div>
-                </template> -->
+                </template>
 
                 <template #price>
                   <div class="pb-4">
@@ -229,7 +254,8 @@ const mapHotelCard = (hotel: Hotel) => ({
         </div>
       </aside>
 
-      <div class="col-span-12 lg:col-span-9 grid gap-4 mb-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-start">
+      <div
+        class="col-span-12 lg:col-span-9 grid content-start items-start gap-4 mb-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-items-stretch">
         <HotelCardSkeleton v-if="pending" v-for="n in 9" :key="n" />
 
         <div v-else-if="error" class="text-red-500">

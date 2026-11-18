@@ -10,7 +10,11 @@
       />
     </header>
 
-    <main class="mx-auto max-w-[1370px] mt-[65px] mb-5">
+
+    <slot name="hero" />
+
+
+    <main class="mx-auto max-w-[1370px] mb-5 mt-17.5 lg:mt-0">
       <slot />
     </main>
 

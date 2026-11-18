@@ -17,6 +17,7 @@ export const useFilters = () => {
     search: "",
     sort: DEFAULTS.sort,
     starRating: [],
+    bedCount: [],
     types: [],
     price_min: undefined,
     price_max: undefined,
@@ -52,6 +53,10 @@ export const useFilters = () => {
       payload.types = [...filters.types];
     }
 
+    if (filters.bedCount?.length) {
+      payload.bedCount = [...filters.bedCount];
+    }
+
     const isPriceChanged =
       (filters.price_min !== undefined &&
         filters.price_min !== DEFAULTS.priceMin) ||
@@ -73,6 +78,7 @@ export const useFilters = () => {
   const resetFilters = () => {
     filters.search = "";
     filters.starRating = [];
+    filters.bedCount = [];
     filters.types = [];
     filters.sort = DEFAULTS.sort;
     filters.price_min = undefined;
