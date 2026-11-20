@@ -2,7 +2,7 @@
 
   <section class="w-full flex mx-auto flex-col gap-3 mb-8" dir="rtl">
     <div class="section-banner__top-row grid grid-cols-1 lg:grid-cols-[1fr_0.25fr]  gap-3">
-      <div class="section-banner__main relative rounded-2xl overflow-hidden">
+      <div class="section-banner__main relative rounded-2xl overflow-hidden h-auto lg:h-100">
         <SwiperBaseSlider :items="banners" :pagination="{ clickable: true }" :autoplay="{
           delay: 2500,
           disableOnInteraction: false,

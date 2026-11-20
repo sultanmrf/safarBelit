@@ -1,5 +1,5 @@
 <template>
-  <div class="base-slider relative overflow-hidden h-auto lg:h-100">
+  <div class="base-slider relative overflow-hidden">
     <div class="absolute bottom-5 left-2 z-2" v-if="props.autoplay && timer">
       <div class="relative w-10 h-10 flex items-center justify-center">
         <div class="absolute inset-0 bg-white rounded-full shadow"></div>
