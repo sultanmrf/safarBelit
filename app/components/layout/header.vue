@@ -1,5 +1,5 @@
 <template>
-  <div class="header-root w-full bg-primary fixed z-100">
+  <div class="header-root w-full bg-primary fixed z-10">
     <div
       class="header-container text-white mx-auto max-w-[1400px] px-4 flex flex-col items-center py-10"
     >
