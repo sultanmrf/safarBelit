@@ -25,3 +25,7 @@ logs
 
 # data json 
 .data
+
+# uploads 
+
+./public/uploads

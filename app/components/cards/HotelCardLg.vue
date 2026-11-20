@@ -1,6 +1,6 @@
 <template>
-  <div
-    class="hotel-card h-auto w-full self-start flex flex-col overflow-hidden rounded-2xl bg-gray-3 p-3 border border-gray-300 transition-all">
+  <NuxtLink :to="`/hotels/${city}/${slug}`"
+    class="hotel-card h-[479px] w-full self-start flex flex-col overflow-hidden rounded-2xl bg-gray-3 p-3 border border-gray-300 transition-all">
     <div class="hotel-card__media relative w-full aspect-[16/11] overflow-hidden rounded-2xl bg-gray-200">
       <NuxtImg :src="thumbnail" :alt="title" width="750" height="1000"
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" format="webp"
@@ -13,7 +13,7 @@
         <IconsStar size="xs" icon-color="text-yellow-400" v-for="i in stars" :key="i" />
       </div>
       <span class="hotel-card__review w-[50%] text-nowrap text-xs text-end">
-        {{ rating }} / {{ reviewCount }} (رضایت کاربران)
+        {{ rating }}/{{ reviewCount }} (رضایت کاربران)
       </span>
     </div>
 
@@ -25,7 +25,7 @@
       {{ address }}
     </p>
 
-    <div class="hotel-card__features mt-3 flex flex-wrap gap-2">
+    <div class="hotel-card__features mt-3 flex flex-wrap gap-2 h-[32px]">
       <div v-for="(feat, index) in amenities" :key="feat">
         <span v-if="index < 3" class="hotel-card__feature rounded-full bg-gray-200 px-3 py-1 text-xs text-gray-700">
           {{ feat.title }}
@@ -33,7 +33,7 @@
       </div>
     </div>
 
-    <div class="hotel-card__discount flex mt-3" v-if="discountPercentage">
+    <div class="hotel-card__discount flex my-1" v-if="discountPercentage">
       <span
         class="hotel-card__discount__content flex items-center gap-1 rounded-full bg-mokamel p-2 py-1 text-xs font-bold">
         ٪{{ discountPercentage }} تخفیف
@@ -41,7 +41,7 @@
       </span>
     </div>
 
-    <div class="hotel-card__footer mt-5 border-t border-gray-1 pt-4">
+    <div class="hotel-card__footer mt-auto border-t border-gray-1 pt-4">
       <div class="flex items-center justify-between">
         <div class="hotel-card__capacity text-right">
           <p class="text-sm text-gray-500">1 شب، 2 نفر</p>
@@ -50,8 +50,8 @@
           </p>
         </div>
         <div class="hotel-card__price-wrapper text-right">
-          <p v-if="price" class="text-end text-gray-400">
-            <span class="line-through">{{
+          <p v-if="price" class="text-end ">
+            <span :class="discountPrice ? 'line-through px-1' : 'font-bold px-1'">{{
               price.toLocaleString("fa-IR")
             }}</span>
             <span class="text-sm font-normal">تومان / هرشب</span>
@@ -63,9 +63,7 @@
         </div>
       </div>
     </div>
-
-    <UiBtnPrimary text="مشاهده اتاق ها و رزرو" :link="`/hotels/${city}/${slug}`" />
-  </div>
+  </NuxtLink>
 </template>
 
 <script setup lang="ts">

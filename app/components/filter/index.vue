@@ -69,17 +69,19 @@ const openItems = ref(items.map((_, index) => String(index)));
           </div>
         </template>
 
+    
+        <template #types>
+          <div class="pb-6 px-1">
+            <FilterContentHotelType v-model="types" filter-type="filters" />
+          </div>
+        </template>
+
         <template #beds>
           <div class="pb-6 px-1">
             <FilterContentBedCount v-model="bedCount" filter-type="filters" />
           </div>
         </template>
 
-        <template #types>
-          <div class="pb-6 px-1">
-            <FilterContentHotelType v-model="types" filter-type="filters" />
-          </div>
-        </template>
       </UAccordion>
     </div>
   </div>

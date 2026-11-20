@@ -33,8 +33,8 @@ const filterItems = [
   { label: "جستجوی نام هتل", slot: "search" },
   { label: "بازه قیمتی", slot: "price" },
   { label: "ستاره هتل", slot: "stars" },
-  { label: "تعداد تخت", slot: "beds" },
-  { label: "نوع هتل", slot: "types" },
+    { label: "نوع هتل", slot: "types" },
+  { label: "تعداد تخت", slot: "beds" }
 ];
 
 const openItems = filterItems.map((_, index) => String(index));
@@ -159,13 +159,6 @@ const mapHotelCard = (hotel: Hotel) => ({
   discountPercentage: hotel.discountPercentage ?? hotel.discountPercentage,
 });
 
-let banners = [
-  {
-    src: "/images/banners/banner-mashhad.webm",
-    link: "/hotels",
-  },
-];
-
 const storyItems = [
   {
     src: "/images/cities/tehran.jpg",
@@ -285,7 +278,7 @@ const closeStory = () => {
 
       <div class="grid grid-cols-12 items-start gap-4 mb-6">
         <aside
-          class="section-sidebar-filter p-3 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-20">
+          class="section-sidebar-filter p-3 hidden lg:block col-span-3 border border-gray-1 rounded-xl bg-white max-h-fit sticky top-20 h-[86vh] overflow-y-auto scrollbar-none pb-0">
           <div class="section-sidebar-filter_header flex flex-col border-b border-gray-1 py-2">
             <div class="section-sidebar-filter-header-row flex justify-between items-center">
               <div class="section-sidebar-filter-header-title flex gap-2">
@@ -343,15 +336,15 @@ const closeStory = () => {
                     </div>
                   </template>
 
-                  <template #beds>
-                    <div class="pb-4">
-                      <FilterContentBedCount v-model="filters.bedCount" filter-type="filters" @apply="runSearch" />
-                    </div>
-                  </template>
-
                   <template #types>
                     <div class="pb-4">
                       <FilterContentHotelType v-model="filters.types" filter-type="filters" @apply="runSearch" />
+                    </div>
+                  </template>
+
+                  <template #beds>
+                    <div class="pb-4">
+                      <FilterContentBedCount v-model="filters.bedCount" filter-type="filters" @apply="runSearch" />
                     </div>
                   </template>
 
