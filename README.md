@@ -1,75 +1,64 @@
-# Nuxt Minimal Starter
+# SafarBelit | Online Travel Booking Platform
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+**SafarBelit** is an online travel reservation platform designed to make discovering and booking travel services easier. Users can explore hotels, tours, and villas, compare available options, and find suitable accommodations and travel experiences.
 
-## Setup
+The platform provides a modern and user-friendly interface with a focus on performance, usability, and search engine optimization (SEO).
 
-Make sure to install dependencies:
+## ✨ Features
 
-```bash
-# npm
-npm install
+- **Hotel Booking:** Discover and explore hotels with detailed information.
+- **Tour Booking:** Browse available tours and travel experiences.
+- **Villa Booking:** Find and explore villas and private accommodations.
+- **Advanced Search & Filtering:** Filter travel options based on different criteria.
+- **Interactive Maps:** Explore hotel locations and nearby areas.
+- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
+- **SEO Optimization:** Search-engine-friendly pages and structured content.
+- **Admin Dashboard:** Manage hotels, tours, villas, and website content.
 
-# pnpm
-pnpm install
+## 🛠️ Tech Stack
 
-# yarn
-yarn install
+### Frontend
+- Nuxt.js
+- Vue.js
+- Tailwind CSS
+- JavaScript
+- MapLibre GL JS
 
-# bun
-bun install
-```
+### Backend
+- Laravel
+- RESTful APIs
+- Database Management
 
-## Development Server
+## 🏗️ Architecture
 
-Start the development server on `http://localhost:3000`:
+SafarBelit follows a client-server architecture:
 
-```bash
-# npm
-npm run dev
+- **Frontend:** Built with Nuxt.js, responsible for the user interface, page rendering, navigation, and communication with backend APIs.
+- **Backend:** Built with Laravel, responsible for business logic, data management, API endpoints, and reservation-related operations.
+- **API Communication:** The frontend communicates with the backend through RESTful APIs.
 
-# pnpm
-pnpm dev
+## 📁 Main Modules
 
-# yarn
-yarn dev
+- Hotel Management
+- Tour Management
+- Villa Management
+- Search & Filtering
+- Map & Location Services
+- Reservation Management
+- Admin Dashboard
+- SEO & Sitemap Management
 
-# bun
-bun run dev
-```
+## 🎯 Project Goals
 
-## Production
+- Deliver a smooth and intuitive travel booking experience.
+- Build a scalable and maintainable architecture.
+- Improve website performance and SEO.
+- Provide a reliable platform for managing travel services and reservations.
 
-Build the application for production:
+## 🚀 Development
 
-```bash
-# npm
-npm run build
+The project is under active development. Features and modules are continuously being improved and expanded.
 
-# pnpm
-pnpm build
+---
 
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+**SafarBelit** — Discover, Explore & Travel.
