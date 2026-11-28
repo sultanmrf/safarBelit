@@ -25,6 +25,9 @@
 
   --vpd-width: 300px;
   --vpd-z-index: 100000;
+
+  --admin-control-height: 45px;
+  --admin-tabs-list-height: 40px;
 }
 
 @layer base {
@@ -126,6 +129,25 @@ body.bg-default-body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(to top, #1021e6, #192aea0c);
+}
+
+@layer components {
+  .admin-panel-main input[data-slot="base"]:not([type="checkbox"]):not([type="radio"]),
+  .admin-panel-main button[data-slot="base"][role="combobox"] {
+    min-height: var(--admin-control-height);
+    height: var(--admin-control-height);
+  }
+
+  .admin-panel-main [data-slot="list"][role="tablist"] {
+    min-height: var(--admin-tabs-list-height);
+    height: var(--admin-tabs-list-height);
+    align-items: center;
+  }
+
+  .admin-panel-main [data-slot="list"][role="tablist"] [role="tab"] {
+    min-height: calc(var(--admin-tabs-list-height) - 0.5rem);
+    height: calc(var(--admin-tabs-list-height) - 0.5rem);
+  }
 }
 
 @layer utilities {
