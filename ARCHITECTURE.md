@@ -124,3 +124,23 @@ All components are `<script setup lang="ts">` and auto-imported by Nuxt with **p
 ## 4. Summary in One Sentence
 
 > SafarBelit is a **layered Nuxt 4 application** whose backbone is a **two-sided Repository Pattern (client HTTP + server fs)**, **composable orchestration**, **dumb Pinia state** and a **token-based design system (CSS Variables + @theme + Nuxt UI slot theming)**.
+
+### 2.7 UI Implementation Strategy — Utility-First Styling
+
+The project follows a strict **Nuxt UI + Tailwind CSS 4 utility-first approach**.
+
+- **Component Library:** Nuxt UI v4 is the primary component library. Always reuse its components and variants whenever possible.
+- **Utility-First Styling:** Tailwind CSS 4 is the only default styling approach for Vue components.
+- **No Component-Level CSS:** Vue components must not contain `<style>`, `<style scoped>`, or inline `style` attributes.
+- **No Component-Level Media Queries:** Responsive layouts must use Tailwind responsive utilities.
+- **Centralized Customization:** Nuxt UI component styles belong in `app/app.config.ts`; global CSS and design tokens belong in `app/assets/css/main.css`.
+- **Custom CSS Exception:** Only use global CSS when a requirement cannot reasonably be implemented with Nuxt UI or Tailwind utilities.
+
+**Styling priority:**
+
+1. Existing Nuxt UI components.
+2. Tailwind CSS 4 utility classes.
+3. Existing global utilities and design tokens.
+4. New global CSS in `main.css` only when absolutely necessary.
+
+The goal is to keep Vue components free of custom CSS, maintain consistent UI, and prevent scattered styling logic across the project.

@@ -1,5 +1,8 @@
 import tailwindcss from "@tailwindcss/vite";
 
+const localApiBase = 'http://localhost:8000/api/v1';
+const productionApiBase = 'api/v1';
+
 export default defineNuxtConfig({
   app: {
     head: {
@@ -92,9 +95,10 @@ export default defineNuxtConfig({
   typescript: {
     strict: true,
   },
+
   runtimeConfig: {
     public: {
-      apiBase: "/api",
+      apiBase: localApiBase,
     },
   },
 

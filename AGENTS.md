@@ -67,3 +67,24 @@ plugins/           datepicker.client.ts, fancybox.client.ts
 - **Before delivering any task**: typecheck passes; the layered data-flow path is respected; UI is correct in RTL and mobile.
 - **Admin CRUD**: route in `server/api/dashboard/**` + client repository method + form in `app/components/dashboard/forms/` + consumed in the admin page.
 - **File upload**: only via `server/api/upload.post.ts` (do not tamper with MIME/size/folder restrictions).
+
+### 14. UI Styling Rules — Strictly No Component-Level CSS
+
+**Mandatory:** All UI styling must use Nuxt UI components and Tailwind CSS 4 utility classes.
+
+1. **Nuxt UI First:** Always prioritize existing Nuxt UI v4 components (`UButton`, `UInput`, `UCard`, `UModal`, `USelect`, etc.) instead of creating custom components from scratch when a suitable component exists.
+2. **Tailwind First:** Use Tailwind CSS 4 utility classes for all layouts, spacing, sizing, typography, colors, borders, backgrounds, shadows, responsive behavior, and positioning.
+3. **Absolutely No Internal CSS:** Never write component-specific CSS inside Vue files. This means:
+   - No `<style>` or `<style scoped>` blocks.
+   - No inline `style=""` attributes.
+   - No dynamically generated inline CSS for visual styling.
+4. **No Unnecessary Custom Classes:** Do not create custom CSS classes when an equivalent Tailwind utility or existing project utility already exists.
+5. **Responsive Design:** Use Tailwind responsive variants (`sm:`, `md:`, `lg:`, `xl:`, `2xl:`) instead of writing media queries.
+6. **Nuxt UI Theming:** Customize Nuxt UI component appearances through `app/app.config.ts` and the existing theme configuration, not through component-level CSS overrides.
+7. **Global CSS Exception:** If a visual requirement genuinely cannot be implemented using Nuxt UI or Tailwind utilities, add the necessary CSS only to the appropriate global stylesheet (`app/assets/css/main.css`). Never put it inside a `.vue` file. First check whether an existing utility or token can solve the problem.
+8. **Existing Design Tokens:** Use the existing CSS variables and semantic theme colors. Never introduce arbitrary hardcoded colors when a project token is available.
+
+**Priority order:**
+`Nuxt UI Components → Tailwind CSS 4 Utilities → Existing Global Utilities → Global CSS (only as a last resort)`
+
+Before implementing any UI, inspect existing components, Tailwind utilities, and theme configuration to avoid unnecessary custom CSS.
