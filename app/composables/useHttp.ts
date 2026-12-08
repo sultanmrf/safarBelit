@@ -1,13 +1,21 @@
+
 import { useLoading } from "~/composables/useLoading";
+
+interface HttpOptions {
+  showLoading?: boolean;
+  headers?: HeadersInit;
+}
 
 export function useHttp() {
   const config = useRuntimeConfig();
   const { start, stop } = useLoading();
-  const error = ref<any>(null);
-  
+
+  const error = ref<unknown>(null);
+  const token = useCookie<string | null>("admin_token");
+
   const request = async <T>(
     url: string,
-    options: any = {},
+    options: HttpOptions & RequestInit = {},
   ): Promise<T | null> => {
     const showLoading = options.showLoading !== false;
 
@@ -16,48 +24,80 @@ export function useHttp() {
 
       if (showLoading) start();
 
+      const headers = new Headers(options.headers);
+
+      headers.set("Accept", "application/json");
+
+      if (
+        options.body &&
+        typeof options.body === "string"
+      ) {
+        headers.set("Content-Type", "application/json");
+      }
+
+      if (token.value) {
+        headers.set(
+          "Authorization",
+          `Bearer ${token.value}`,
+        );
+      }
+
       return await $fetch<T>(url, {
         baseURL: config.public.apiBase,
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          ...options.headers,
-        },
         ...options,
+        headers,
       });
-    } catch (err: any) {
-      error.value = err?.data || err?.message || err;
+    } catch (err: unknown) {
+      error.value = err;
       return null;
     } finally {
       if (showLoading) stop();
     }
   };
 
-  const get = <T>(url: string, options = {}) =>
-    request<T>(url, {
-      method: "GET",
+  const get = <T>(
+    url: string,
+    options: HttpOptions = {},
+  ) => {
+    return request<T>(url, {
       ...options,
+      method: "GET",
     });
+  };
 
-  const post = <T>(url: string, body?: any, options = {}) =>
-    request<T>(url, {
+  const post = <T>(
+    url: string,
+    body?: unknown,
+    options: HttpOptions = {},
+  ) => {
+    return request<T>(url, {
+      ...options,
       method: "POST",
       body,
-      ...options,
     });
+  };
 
-  const put = <T>(url: string, body?: any, options = {}) =>
-    request<T>(url, {
+  const put = <T>(
+    url: string,
+    body?: unknown,
+    options: HttpOptions = {},
+  ) => {
+    return request<T>(url, {
+      ...options,
       method: "PUT",
       body,
-      ...options,
     });
+  };
 
-  const del = <T>(url: string, options = {}) =>
-    request<T>(url, {
-      method: "DELETE",
+  const del = <T>(
+    url: string,
+    options: HttpOptions = {},
+  ) => {
+    return request<T>(url, {
       ...options,
+      method: "DELETE",
     });
+  };
 
   return {
     error,

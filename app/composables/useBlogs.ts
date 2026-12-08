@@ -14,7 +14,6 @@ export const useBlogs = () => {
     store.error = null;
 
     const { data, error: fetchError } = await repo.getAll(filters);
-    debugger;
 
     if (fetchError.value) {
       store.setBlogs([]);
