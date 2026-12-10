@@ -1,30 +1,76 @@
-import type { Amenities, AmenitiesPayload } from "~~/types/amenities"
+import type {
+  AmenitiesListResponse,
+  AmenitiesMutationResponse,
+  AmenitiesPayload,
+  AmenitiesQuery,
+  AmenitiesResponse,
+} from "~~/types/amenities";
 
 export const useAmentiesRepository = () => {
+  const { post, put, del, error } = useHttp();
+
   const config = useRuntimeConfig();
-  const { post, put,  get, del, error } = useHttp();
 
-  const baseUrl = `${config.public.apiBase}/admin/amenities`;
+  const getAll = (query: AmenitiesQuery = {}) => {
+    return useAPIFetch<AmenitiesListResponse>(
+      `${config.public.apiBase}/admin/amenities`,
+      {
+        key: "amenities",
+        query: computed(() => {
+          const params: AmenitiesQuery = {
+            page: query.page ?? 1,
+            per_page: query.per_page ?? 10,
+          };
 
-  const index = () => {
-    return get<Amenities[]>(baseUrl)
-  }
+          const search = query.q?.trim();
 
-   const show = (amenity_id: number) => {
-    return get<Amenities>(`${baseUrl}/${amenity_id}`)
-  }
+          if (search) {
+            params.q = search;
+          }
+
+          return params;
+        }),
+        showLoading: false,
+      },
+    );
+  };
+
+  const getById = (id: number) => {
+    return useAPIFetch<AmenitiesResponse>(
+      `${config.public.apiBase}/admin/amenities/${id}`,
+      {
+        key: `amenity-${id}`,
+        showLoading: false,
+      },
+    );
+  };
 
   const create = (payload: AmenitiesPayload) => {
-    return post<AmenitiesPayload>(baseUrl, payload)
-  }
+    return post<AmenitiesMutationResponse>(
+      `${config.public.apiBase}/admin/amenities`,
+      payload,
+    );
+  };
 
-  const update = (payload: AmenitiesPayload, amenity_id: number) => {
-    return put<AmenitiesPayload>(`${baseUrl}/${amenity_id}`, payload)
-  }
+  const update = (id: number, payload: AmenitiesPayload) => {
+    return put<AmenitiesMutationResponse>(
+      `${config.public.apiBase}/admin/amenities/${id}`,
+      payload,
+    );
+  };
 
-  const remove = (amenity_id: number) => {
-    return del(`${baseUrl}/${amenity_id}`)
-  }
+  const remove = (id: number) => {
+    return del<AmenitiesMutationResponse>(
+      `${config.public.apiBase}/admin/amenities/${id}`,
+    );
+  };
 
-  return { create, update, remove, show, index, error };
+  return {
+    getAll,
+    getById,
+    create,
+    update,
+    delete: remove,
+    error,
+  };
 };

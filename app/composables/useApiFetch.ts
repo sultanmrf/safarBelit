@@ -1,3 +1,4 @@
+
 import type { UseFetchOptions } from '#app'
 import { useLoading } from '~/composables/useLoading'
 
@@ -10,6 +11,7 @@ export function useAPIFetch<T>(
   options: CustomFetchOptions<T> = {}
 ) {
   const config = useRuntimeConfig()
+  const token = useCookie<string | null>('admin_token')
   const { showLoading = false, ...fetchOptions } = options
   const { start, stop } = useLoading()
 
@@ -17,28 +19,28 @@ export function useAPIFetch<T>(
     baseURL: config.public.apiBase,
     headers: {
       Accept: 'application/json',
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      ...(token.value
+        ? { Authorization: `Bearer ${token.value}` }
+        : {})
     },
     onRequest(context) {
-      if (showLoading) {
-        start()
-      }
+      if (showLoading) start()
+
       if (typeof fetchOptions.onRequest === 'function') {
         fetchOptions.onRequest(context)
       }
     },
     onResponse(context) {
-      if (showLoading) {
-        stop()
-      }
+      if (showLoading) stop()
+
       if (typeof fetchOptions.onResponse === 'function') {
         fetchOptions.onResponse(context)
       }
     },
     onResponseError(context) {
-      if (showLoading) {
-        stop()
-      }
+      if (showLoading) stop()
+
       if (typeof fetchOptions.onResponseError === 'function') {
         fetchOptions.onResponseError(context)
       }

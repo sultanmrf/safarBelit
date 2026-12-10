@@ -1,64 +1,76 @@
 import type {
   Amenities,
+  AmenitiesListResponse,
   AmenitiesPayload,
-  AmenityCategory,
+  AmenitiesQuery,
+  PaginationLinks,
+  PaginationMeta,
 } from "~~/types/amenities";
-
+import type {
+  AmenityCategoriesListResponse,
+  AmenityCategoriesQuery,
+  AmenityCategory,
+} from "~~/types/amentyCategories";
 import { useAmentiesRepository } from "~~/repositories/dashboard/amenties.repository";
+import { useAmenityCategoriesRepository } from "~~/repositories/dashboard/amentyCategories.repository";
 
-const createDefaultPayload = (): AmenitiesPayload => ({
-  amenity_category_id: 0,
-  name: "",
-  slug: "",
-  is_active: true,
-});
+export const useAmenties = () => {
+  const repository = useAmentiesRepository();
 
-export function useAmenties() {
-  const toast = useToast();
+  const query = reactive<AmenitiesQuery>({
+    q: "",
+    page: 1,
+    per_page: 10,
+  });
 
-  const repo = useAmentiesRepository();
+  const {
+    data,
+    pending,
+    error: fetchError,
+    refresh,
+  } = repository.getAll(query);
 
-  const amenities = ref<Amenities[]>([]);
-  const loading = ref(false);
-  const error = ref<string | null>(null);
+  const { error: mutationError } = repository;
 
-  const fetchAmenities = async () => {
-    loading.value = true;
-    error.value = null;
+  const amenities = computed<Amenities[]>(() => {
+    const response = data.value as unknown as AmenitiesListResponse | null;
+    return response?.data ?? [];
+  });
 
-    const data = await repo.index();
+  const meta = computed<PaginationMeta | null>(() => {
+    const response = data.value as unknown as AmenitiesListResponse | null;
+    return response?.meta ?? null;
+  });
 
-    if (data) {
-      amenities.value = data;
-    } else {
-      amenities.value = [];
-      const apiError = repo.error.value as { message?: string } | null;
-      error.value = apiError?.message ?? "خطا در دریافت لیست امکانات";
-    }
+  const links = computed<PaginationLinks | null>(() => {
+    const response = data.value as unknown as AmenitiesListResponse | null;
+    return response?.links ?? null;
+  });
 
-    loading.value = false;
-  };
+  const search = ref(query.q ?? "");
 
-  const categories = ref<AmenityCategory[]>([
-    {
-      id: 1,
-      name: "امکانات عمومی",
-      slug: "general-facilities",
-      sort_order: 1,
-    },
-    {
-      id: 2,
-      name: "امکانات تفریحی",
-      slug: "recreational-facilities",
-      sort_order: 2,
-    },
-    {
-      id: 3,
-      name: "امکانات پذیرایی",
-      slug: "food-facilities",
-      sort_order: 3,
-    },
-  ]);
+  const applySearch = useDebounceFn(() => {
+    query.q = search.value.trim();
+    query.page = 1;
+  }, 400);
+
+  watch(search, () => applySearch());
+
+  const categoriesRepository = useAmenityCategoriesRepository();
+
+  const categoriesQuery = reactive<AmenityCategoriesQuery>({
+    page: 1,
+    per_page: 100,
+  });
+
+  const { data: categoriesData } = categoriesRepository.getAll(categoriesQuery);
+
+  const categories = computed<AmenityCategory[]>(() => {
+    const response = categoriesData.value as unknown as
+      | AmenityCategoriesListResponse
+      | null;
+    return response?.data ?? [];
+  });
 
   const categoryOptions = computed(() =>
     categories.value.map((category) => ({
@@ -67,181 +79,70 @@ export function useAmenties() {
     })),
   );
 
-  const deletingId = ref<number | null>(null);
-  const editingId = ref<number | null>(null);
-  const isModalOpen = ref(false);
   const isSubmitting = ref(false);
-  const formData = ref<AmenitiesPayload>(createDefaultPayload());
+  const deletingId = ref<number | null>(null);
 
-  const isEditing = computed(() => editingId.value !== null);
-
-  const resolveCategory = () =>
-    categories.value.find(
-      (category) => category.id === formData.value.amenity_category_id,
-    );
-
-  const openCreateModal = () => {
-    editingId.value = null;
-    formData.value = createDefaultPayload();
-    isModalOpen.value = true;
+  const goToPage = (page: number) => {
+    if (!meta.value) return;
+    if (page < 1 || page > meta.value.last_page) return;
+    if (page === meta.value.current_page) return;
+    query.page = page;
   };
 
-  const openEditModal = (amenity: Amenities) => {
-    editingId.value = amenity.id;
-    formData.value = {
-      amenity_category_id: amenity.category.id,
-      name: amenity.name,
-      slug: amenity.slug,
-      is_active: true,
-    };
-    isModalOpen.value = true;
-  };
+  const createAmenity = async (
+    payload: AmenitiesPayload,
+  ): Promise<boolean> => {
+    isSubmitting.value = true;
+    const result = await repository.create(payload);
+    isSubmitting.value = false;
 
-  const closeModal = () => {
-    isModalOpen.value = false;
-    editingId.value = null;
-    formData.value = createDefaultPayload();
-  };
+    if (!result) return false;
 
-  const validate = (): boolean => {
-    if (!formData.value.name.trim()) {
-      toast.add({
-        title: "خطا",
-        description: "نام امکان الزامی است.",
-        color: "error",
-      });
-      return false;
-    }
-
-    if (!formData.value.slug.trim()) {
-      toast.add({
-        title: "خطا",
-        description: "اسلاگ الزامی است.",
-        color: "error",
-      });
-      return false;
-    }
-
-    if (!resolveCategory()) {
-      toast.add({
-        title: "خطا",
-        description: "دسته‌بندی را انتخاب کنید.",
-        color: "error",
-      });
-      return false;
-    }
-
+    await refresh();
     return true;
   };
 
-  const saveAmenity = async () => {
-    if (isSubmitting.value || !validate()) return;
-
-    const category = resolveCategory();
-    if (!category) return;
-
+  const updateAmenity = async (
+    id: number,
+    payload: AmenitiesPayload,
+  ): Promise<boolean> => {
     isSubmitting.value = true;
+    const result = await repository.update(id, payload);
+    isSubmitting.value = false;
 
-    try {
-      if (editingId.value === null) {
-        const nextId = amenities.value.length
-          ? Math.max(...amenities.value.map((amenity) => amenity.id)) + 1
-          : 1;
+    if (!result) return false;
 
-        amenities.value.unshift({
-          id: nextId,
-          name: formData.value.name.trim(),
-          slug: formData.value.slug.trim(),
-          category,
-        });
-
-        toast.add({
-          title: "موفقیت",
-          description: "امکان با موفقیت ثبت شد.",
-          color: "success",
-          icon: "i-heroicons-check-circle",
-        });
-      } else {
-        const targetIndex = amenities.value.findIndex(
-          (amenity) => amenity.id === editingId.value,
-        );
-
-        if (targetIndex !== -1) {
-          amenities.value[targetIndex] = {
-            ...amenities.value[targetIndex]!,
-            name: formData.value.name.trim(),
-            slug: formData.value.slug.trim(),
-            category,
-          };
-        }
-
-        toast.add({
-          title: "موفقیت",
-          description: "امکان با موفقیت ویرایش شد.",
-          color: "success",
-          icon: "i-heroicons-check-circle",
-        });
-      }
-
-      closeModal();
-    } catch {
-      toast.add({
-        title: "خطا",
-        description: "ذخیره امکان انجام نشد.",
-        color: "error",
-      });
-    } finally {
-      isSubmitting.value = false;
-    }
+    await refresh();
+    return true;
   };
 
-  const deleteAmenity = async (id: number) => {
-    if (deletingId.value !== null) return;
-
-    const confirmed = confirm("آیا از حذف این امکان اطمینان دارید؟");
-    if (!confirmed) return;
-
+  const deleteAmenity = async (id: number): Promise<boolean> => {
     deletingId.value = id;
+    const result = await repository.delete(id);
+    deletingId.value = null;
 
-    try {
-      amenities.value = amenities.value.filter(
-        (amenity) => amenity.id !== id,
-      );
+    if (!result) return false;
 
-      toast.add({
-        title: "موفقیت",
-        description: "امکان با موفقیت حذف شد.",
-        color: "success",
-        icon: "i-heroicons-check-circle",
-      });
-    } catch {
-      toast.add({
-        title: "خطا",
-        description: "حذف امکان انجام نشد.",
-        color: "error",
-      });
-    } finally {
-      deletingId.value = null;
-    }
+    await refresh();
+    return true;
   };
 
   return {
     amenities,
-    loading,
-    error,
     categories,
     categoryOptions,
-    deletingId,
-    editingId,
-    isModalOpen,
+    meta,
+    links,
+    loading: pending,
+    fetchError,
+    mutationError,
+    search,
     isSubmitting,
-    isEditing,
-    formData,
-    fetchAmenities,
-    openCreateModal,
-    openEditModal,
-    closeModal,
-    saveAmenity,
+    deletingId,
+    refresh,
+    goToPage,
+    createAmenity,
+    updateAmenity,
     deleteAmenity,
   };
-}
+};
