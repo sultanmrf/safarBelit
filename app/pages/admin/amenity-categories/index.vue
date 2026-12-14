@@ -244,8 +244,8 @@ const openCreateModal = () => {
 };
 
 const openEditModal = (category: AmenityCategory) => {
-  editingId.value = category.id;
-  formData.value = { ...category };
+  editingId.value = category.id;  
+  formData.value = { ...category};
   isModalOpen.value = true;
 };
 
@@ -296,7 +296,7 @@ const saveCategory = async () => {
     success = await createCategory(payload);
   }
 
-  if (!success) {
+  if (success) {
     toast.add({
       title: "خطا",
       description: "عملیات ناموفق بود. دوباره تلاش کنید.",

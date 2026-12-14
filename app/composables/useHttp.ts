@@ -27,9 +27,12 @@ export function useHttp() {
 
       if (showLoading) start();
 
+      const isFormData =
+        typeof FormData !== "undefined" && options.body instanceof FormData;
+
       const headers: Record<string, string> = {
         Accept: "application/json",
-        "Content-Type": "application/json",
+        ...(isFormData ? {} : { "Content-Type": "application/json" }),
         ...options.headers,
       };
 

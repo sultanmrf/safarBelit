@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="isLoading"
-    class="fixed inset-0 bg-black/20 backdrop-blur-md flex flex-col items-center justify-center z-[9999] gap-8"
+    class="fixed inset-0 bg-black/20 backdrop-blur-md flex flex-col items-center justify-center z-[999999] gap-8"
   >
     <div class="loader">
       <div class="cube"></div>
