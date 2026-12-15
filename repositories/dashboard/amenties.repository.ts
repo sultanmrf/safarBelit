@@ -16,6 +16,8 @@ export const useAmentiesRepository = () => {
       `${config.public.apiBase}/admin/amenities`,
       {
         key: "amenities",
+        server: false,
+        lazy: true,
         query: computed(() => {
           const params: AmenitiesQuery = {
             page: query.page ?? 1,
@@ -40,6 +42,8 @@ export const useAmentiesRepository = () => {
       `${config.public.apiBase}/admin/amenities/${id}`,
       {
         key: `amenity-${id}`,
+        server: false,
+        lazy: true,
         showLoading: false,
       },
     );

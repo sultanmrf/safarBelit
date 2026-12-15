@@ -16,6 +16,8 @@ export const useProvincesRepository = () => {
       `${config.public.apiBase}/admin/provinces`,
       {
         key: "provinces",
+        server: false,
+        lazy: true,
         query: computed(() => {
           const params: ProvincesQuery = {
             page: query.page ?? 1,
@@ -40,6 +42,8 @@ export const useProvincesRepository = () => {
       `${config.public.apiBase}/admin/provinces/${id}`,
       {
         key: `province-${id}`,
+        server: false,
+        lazy: true,
         showLoading: false,
       },
     );

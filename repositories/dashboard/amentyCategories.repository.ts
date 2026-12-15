@@ -17,6 +17,8 @@ export const useAmenityCategoriesRepository = () => {
       `${config.public.apiBase}/admin/amenity-categories`,
       {
         key: "amenity-categories",
+        server: false,
+        lazy: true,
         query: computed(() => {
           const params: AmenityCategoriesQuery = {
             page: query.page ?? 1,
@@ -41,6 +43,8 @@ export const useAmenityCategoriesRepository = () => {
       `${config.public.apiBase}/admin/amenity-categories/${id}`,
       {
         key: `amenity-category-${id}`,
+        server: false,
+        lazy: true,
         showLoading: false,
       },
     );
