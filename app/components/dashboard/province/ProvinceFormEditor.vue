@@ -94,19 +94,11 @@
         </div>
       </template>
     </UCard>
-
-    <ProvinceSeoCard
-      v-if="isEditing && province"
-      :province-id="province.id"
-      :province-name="formData.name"
-      :province-slug="formData.slug"
-    />
   </div>
 </template>
 
 <script setup lang="ts">
 import type { Province, ProvincePayload } from "~~/types/provinces";
-import ProvinceSeoCard from "~/components/dashboard/province/ProvinceSeoCard.vue";
 import { useProvinces } from "~/composables/dashboard/useProvinces";
 
 const props = defineProps<{ province?: Province | null }>();

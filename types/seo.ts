@@ -86,6 +86,14 @@ export interface SeoApiResponse {
 /**
  * مقادیر فرم تنظیمات SEO در پنل ادمین (قبل از اتصال API).
  */
+export interface SeoPlaceholders {
+  metaTitle: string;
+  metaDescription: string;
+  canonical: string;
+  ogTitle: string;
+  ogDescription: string;
+}
+
 export interface SeoAdminFormState {
   meta_title: string;
   meta_description: string;

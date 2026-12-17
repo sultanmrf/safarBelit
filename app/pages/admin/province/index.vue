@@ -63,19 +63,29 @@
         </template>
 
         <template #actions-cell="{ row }">
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <UButton
               icon="i-heroicons-pencil"
               size="sm"
               color="neutral"
               variant="soft"
+              aria-label="ویرایش"
               @click="navigateTo(`/admin/province/${row.original.id}/edit`)"
+            />
+            <UButton
+              icon="i-heroicons-magnifying-glass"
+              size="sm"
+              color="success"
+              variant="soft"
+              aria-label="تنظیم SEO"
+              @click="navigateTo(`/admin/province/${row.original.id}/seo`)"
             />
             <UButton
               icon="i-heroicons-trash"
               size="sm"
               color="error"
               variant="soft"
+              aria-label="حذف"
               :loading="deletingId === row.original.id"
               @click="deleteProvince(row.original.id)"
             />

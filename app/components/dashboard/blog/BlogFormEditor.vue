@@ -88,7 +88,11 @@
             </div>
           </div>
 
-          <ImageUpload v-model="formData.thumbnail" />
+          <ImageUpload
+            v-model="formData.thumbnail"
+            :upload-file="uploadFile"
+            :remove-file="removeFile"
+          />
         </section>
 
         <USeparator />
@@ -160,6 +164,9 @@ const { formData, isSubmitting, buildPayload } = useBlogForm(
   () => props.blog,
 );
 const toast = useToast();
+
+const { uploadFile, removeFile } =
+  usePendingImageUploadHandlers("تصویر شاخص مقاله");
 
 const newTag = ref("");
 const newKeyword = ref("");

@@ -108,7 +108,11 @@
       <h3 class="text-lg font-semibold">تصویر</h3>
 
       <UFormField label="تصویر شاخص اتاق" name="thumbnail">
-        <ImageUpload v-model="formData.thumbnail" />
+        <ImageUpload
+          v-model="formData.thumbnail"
+          :upload-file="uploadFile"
+          :remove-file="removeFile"
+        />
       </UFormField>
     </div>
 
@@ -197,6 +201,9 @@ const emit = defineEmits<{
   submit: [room: Room];
   cancel: [];
 }>();
+
+const { uploadFile, removeFile } =
+  usePendingImageUploadHandlers("تصویر شاخص اتاق");
 
 const roomTypeItems = Object.entries(ROOM_TYPE_LABELS).map(
   ([value, label]) => ({

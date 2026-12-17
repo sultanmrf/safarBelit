@@ -1,6 +1,6 @@
-import type { City } from "~~/types/cities";
+import type { CityCard } from "~~/types/cities";
 
-export const citiesMock: City[] = [
+export const citiesMock: CityCard[] = [
   {
     title: "مشهد",
     slug: "mashhad",

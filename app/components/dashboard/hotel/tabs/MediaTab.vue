@@ -2,7 +2,11 @@
   <div class="space-y-8">
     <div>
       <h3 class="text-base font-semibold mb-4">تصویر شاخص</h3>
-      <ImageUpload v-model="formData.thumbnail" />
+      <ImageUpload
+        v-model="formData.thumbnail"
+        :upload-file="uploadFile"
+        :remove-file="removeFile"
+      />
     </div>
 
     <USeparator />
@@ -36,5 +40,8 @@ import ImageUpload from "~/components/dashboard/ImageUpload.vue";
 import GalleryUpload from "~/components/dashboard/GalleryUpload.vue";
 import VideoUpload from "~/components/VideoUpload.vue";
 
-const props = defineProps<{ formData: Hotel }>();
+defineProps<{ formData: Hotel }>();
+
+const { uploadFile, removeFile } =
+  usePendingImageUploadHandlers("تصویر شاخص هتل");
 </script>

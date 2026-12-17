@@ -2,12 +2,19 @@
   <div class="w-full">
     <div
       v-if="!modelValue"
-      class="relative border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-6 hover:border-primary-500 transition-colors cursor-pointer"
-      :class="{
-        'border-primary-500 bg-primary-50 dark:bg-primary-950': isDragging,
-      }"
-      @dragover.prevent="isDragging = true"
-      @dragleave.prevent="isDragging = false"
+      class="relative flex w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 p-6 transition-colors dark:border-gray-700"
+      :class="[
+        previewHeightClass,
+        disabled
+          ? 'cursor-not-allowed opacity-60 hover:border-gray-300 dark:hover:border-gray-700'
+          : 'cursor-pointer hover:border-primary-500',
+        {
+          'border-primary-500 bg-primary-50 dark:bg-primary-950':
+            isDragging && !disabled,
+        },
+      ]"
+      @dragover.prevent="onDragOver"
+      @dragleave.prevent="onDragLeave"
       @drop.prevent="handleDrop"
       @click="triggerFileInput"
     >
@@ -22,13 +29,19 @@
         <UIcon name="i-heroicons-photo" class="w-12 h-12 text-gray-400" />
         <div class="text-center">
           <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
-            کلیک کنید یا فایل را بکشید
+            {{
+              disabled
+                ? (disabledHint ?? "پس از ثبت، بارگذاری تصویر فعال می‌شود")
+                : "کلیک کنید یا فایل را بکشید"
+            }}
           </p>
-          <p class="text-xs text-gray-500 mt-1">حداکثر حجم: 5MB</p>
+          <p v-if="!disabled" class="text-xs text-gray-500 mt-1">
+            حداکثر حجم: {{ maxSizeLabel }}
+          </p>
         </div>
       </div>
       <div
-        v-if="isUploading"
+        v-if="showLoadingOverlay"
         class="absolute inset-0 bg-white/80 dark:bg-gray-900/80 rounded-lg flex items-center justify-center"
       >
         <UIcon
@@ -41,8 +54,9 @@
     <div v-else class="relative group">
       <img
         :src="modelValue"
-        :alt="label"
-        class="w-full h-48 object-cover rounded-lg"
+        :alt="label ?? 'تصویر'"
+        class="w-full object-cover rounded-lg"
+        :class="previewHeightClass"
       />
       <div
         class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center gap-2"
@@ -51,6 +65,7 @@
           icon="i-heroicons-arrow-path"
           color="neutral"
           size="sm"
+          :disabled="disabled"
           @click="triggerFileInput"
         >
           تغییر
@@ -59,6 +74,7 @@
           icon="i-heroicons-trash"
           color="error"
           size="sm"
+          :disabled="disabled"
           @click="handleRemove"
         >
           حذف
@@ -80,10 +96,32 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
-  modelValue: string | null;
-  label?: string;
-}>();
+const props = withDefaults(
+  defineProps<{
+    modelValue: string | null;
+    label?: string;
+    loading?: boolean;
+    maxSizeBytes?: number;
+    allowedMimeTypes?: string[];
+    previewHeightClass?: string;
+    uploadFile: (file: File) => Promise<string | null>;
+    removeFile: () => Promise<boolean>;
+    disabled?: boolean;
+    disabledHint?: string;
+  }>(),
+  {
+    loading: false,
+    disabled: false,
+    maxSizeBytes: 1 * 1024 * 1024,
+    allowedMimeTypes: () => [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif",
+    ],
+    previewHeightClass: "h-48",
+  },
+);
 
 const emit = defineEmits<{
   "update:modelValue": [value: string | null];
@@ -94,23 +132,55 @@ const isUploading = ref(false);
 const error = ref<string | null>(null);
 const fileInput = ref<HTMLInputElement | null>(null);
 
-let fileSelected = ref<string | null>(null);
+const showLoadingOverlay = computed(
+  () => isUploading.value || props.loading,
+);
+
+
+const maxSizeLabel = computed(() => {
+  const kb = props.maxSizeBytes / 1024;
+
+  if (kb < 1024) {
+    return Number.isInteger(kb) ? `${kb}KB` : `${kb.toFixed(1)}KB`;
+  }
+
+  const mb = kb / 1024;
+  return Number.isInteger(mb) ? `${mb}MB` : `${mb.toFixed(1)}MB`;
+});
+
+const formatHint = computed(() => {
+  const types = props.allowedMimeTypes;
+  const labels: string[] = [];
+  if (types.includes("image/jpeg")) labels.push("JPG");
+  if (types.includes("image/png")) labels.push("PNG");
+  if (types.includes("image/webp")) labels.push("WebP");
+  if (types.includes("image/gif")) labels.push("GIF");
+  return labels.join("، ");
+});
 
 const triggerFileInput = (): void => {
+  if (props.disabled || showLoadingOverlay.value) return;
   fileInput.value?.click();
 };
 
-const validateFile = (file: File): boolean => {
-  const maxSize = 5 * 1024 * 1024;
-  const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+const onDragOver = (): void => {
+  if (props.disabled) return;
+  isDragging.value = true;
+};
 
-  if (!allowedTypes.includes(file.type)) {
-    error.value = "فرمت فایل باید JPG، PNG، WebP یا GIF باشد";
+const onDragLeave = (): void => {
+  if (props.disabled) return;
+  isDragging.value = false;
+};
+
+const validateFile = (file: File): boolean => {
+  if (!props.allowedMimeTypes.includes(file.type)) {
+    error.value = `فرمت فایل باید ${formatHint.value} باشد`;
     return false;
   }
 
-  if (file.size > maxSize) {
-    error.value = "حجم فایل نباید بیشتر از 5MB باشد";
+  if (file.size > props.maxSizeBytes) {
+    error.value = `حجم فایل نباید بیشتر از ${maxSizeLabel.value} باشد`;
     return false;
   }
 
@@ -118,23 +188,17 @@ const validateFile = (file: File): boolean => {
   return true;
 };
 
-const uploadToServer = async (file: File): Promise<string | null> => {
-  const formData = new FormData();
-  formData.append("file", file);
-  formData.append("folder", "hotels");
+const processFile = async (file: File): Promise<void> => {
+  if (!validateFile(file)) return;
 
+  isUploading.value = true;
   try {
-    const response = await $fetch<{ url: string }>("/api/upload", {
-      method: "POST",
-      body: formData,
-    });
-    fileSelected.value = response.url;
-
-    return response.url;
-  } catch (err) {
-    error.value = "خطا در آپلود فایل";
-    console.error("Upload error:", err);
-    return null;
+    const url = await props.uploadFile(file);
+    if (url) {
+      emit("update:modelValue", url);
+    }
+  } finally {
+    isUploading.value = false;
   }
 };
 
@@ -142,14 +206,8 @@ const handleFileChange = async (event: Event): Promise<void> => {
   const target = event.target as HTMLInputElement;
   const file = target.files?.[0];
 
-  if (file && validateFile(file)) {
-    isUploading.value = true;
-    const url = await uploadToServer(file);
-    isUploading.value = false;
-
-    if (url) {
-      emit("update:modelValue", url);
-    }
+  if (file) {
+    await processFile(file);
   }
 
   if (target) {
@@ -159,32 +217,21 @@ const handleFileChange = async (event: Event): Promise<void> => {
 
 const handleDrop = async (event: DragEvent): Promise<void> => {
   isDragging.value = false;
+  if (props.disabled) return;
+
   const file = event.dataTransfer?.files[0];
 
-  if (file && validateFile(file)) {
-    isUploading.value = true;
-    const url = await uploadToServer(file);
-    isUploading.value = false;
-
-    if (url) {
-      emit("update:modelValue", url);
-    }
+  if (file) {
+    await processFile(file);
   }
 };
 
-const handleRemove = async() => {
-    try {
-    const response = await $fetch<{ url: string }>("/api/upload", {
-      method: "DELETE",
-      body: {url: fileSelected.value},
-    });
-  emit("update:modelValue", null);
+const handleRemove = async (): Promise<void> => {
+  if (props.disabled || showLoadingOverlay.value) return;
 
-  } catch (err) {
-    error.value = "خطا در حذف فایل";
-    return null;
+  const removed = await props.removeFile();
+  if (removed) {
+    emit("update:modelValue", null);
   }
-
-
 };
 </script>

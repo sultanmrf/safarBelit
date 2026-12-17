@@ -37,8 +37,8 @@
         <UFormField label="Canonical URL" name="canonical_url">
           <UInput
             v-model="model.canonical_url"
-            :placeholder="canonicalPlaceholder"
             dir="ltr"
+            :placeholder="canonicalPlaceholder"
             class="w-full"
             size="lg"
           />

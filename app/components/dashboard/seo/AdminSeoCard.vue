@@ -22,11 +22,11 @@
 
       <DashboardSeoSettingsForm
         v-model="seoForm"
-        :meta-title-placeholder="seoPlaceholders.metaTitle"
-        :meta-description-placeholder="seoPlaceholders.metaDescription"
-        :canonical-placeholder="seoPlaceholders.canonical"
-        :og-title-placeholder="seoPlaceholders.ogTitle"
-        :og-description-placeholder="seoPlaceholders.ogDescription"
+        :meta-title-placeholder="placeholders.metaTitle"
+        :meta-description-placeholder="placeholders.metaDescription"
+        :canonical-placeholder="placeholders.canonical"
+        :og-title-placeholder="placeholders.ogTitle"
+        :og-description-placeholder="placeholders.ogDescription"
       />
     </div>
 
@@ -47,18 +47,19 @@
 </template>
 
 <script setup lang="ts">
+import type { SeoOwnerType, SeoPlaceholders } from "~~/types/seo";
 import DashboardSeoSettingsForm from "~/components/dashboard/seo/SeoSettingsForm.vue";
 import { useAdminSeo } from "~/composables/dashboard/useAdminSeo";
 
 const props = defineProps<{
-  provinceId: number;
-  provinceName?: string;
-  provinceSlug?: string;
+  ownerType: SeoOwnerType;
+  ownerId: number;
+  placeholders: SeoPlaceholders;
 }>();
 
 const toast = useToast();
 
-const provinceIdRef = computed(() => props.provinceId);
+const ownerIdRef = computed(() => props.ownerId);
 
 const {
   form: seoForm,
@@ -67,19 +68,15 @@ const {
   loadError: seoLoadError,
   saveSeo,
   getMutationErrorMessage,
-} = useAdminSeo("province", provinceIdRef);
+} = useAdminSeo(props.ownerType, ownerIdRef);
 
-const seoPlaceholders = computed(() => {
-  const name = props.provinceName?.trim() || "استان";
-  const slug = props.provinceSlug?.trim() || "province-slug";
+const setOgImageFromMedia = (mediaId: number, previewUrl: string) => {
+  seoForm.value.og_image_id = mediaId;
+  seoForm.value.og_image_preview = previewUrl;
+};
 
-  return {
-    metaTitle: `رزرو هتل در استان ${name} | سفر بلیط`,
-    metaDescription: `راهنمای سفر و رزرو هتل در استان ${name} با بهترین قیمت`,
-    canonical: `https://safarbelit.ir/provinces/${slug}`,
-    ogTitle: `رزرو هتل در استان ${name}`,
-    ogDescription: `راهنمای سفر و رزرو هتل در استان ${name}`,
-  };
+defineExpose({
+  setOgImageFromMedia,
 });
 
 const onSaveSeo = async () => {
