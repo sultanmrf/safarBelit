@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="py-8 space-y-6">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
@@ -12,7 +12,7 @@
         <UButton
           icon="i-heroicons-plus"
           color="primary"
-          @click="openCreateModal"
+          @click="navigateTo('/admin/amenities/create')"
         >
           ثبت امکان جدید
         </UButton>
@@ -79,7 +79,9 @@
               size="sm"
               color="neutral"
               variant="soft"
-              @click="openEditModal(row.original)"
+              @click="
+                navigateTo(`/admin/amenities/${row.original.id}/edit`)
+              "
             />
             <UButton
               icon="i-heroicons-trash"
@@ -126,79 +128,13 @@
       </div>
     </UCard>
 
-    <ClientOnly>
-      <UModal
-        v-model:open="isModalOpen"
-        :ui="{
-          content: 'max-h-[90vh] max-w-xl overflow-y-auto',
-          body: 'overflow-visible',
-        }"
-      >
-        <template #content>
-          <form class="p-6 space-y-5" @submit.prevent="saveAmenity">
-            <h2 class="text-xl font-bold text-gray-900">
-              {{ isEditing ? "ویرایش امکان" : "ثبت امکان جدید" }}
-            </h2>
-
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <UFormField label="نام امکان" name="name" required>
-                <UInput
-                  v-model="formData.name"
-                  placeholder="نام امکان را وارد کنید"
-                  class="w-full"
-                />
-              </UFormField>
-
-              <UFormField label="اسلاگ" name="slug" required>
-                <UInput
-                  v-model="formData.slug"
-                  dir="ltr"
-                  placeholder="amenity-slug"
-                  class="w-full"
-                />
-              </UFormField>
-
-              <UFormField label="دسته‌بندی" name="amenity_category_id" required>
-                <USelect
-                  v-model="formData.amenity_category_id"
-                  :items="categoryOptions"
-                  value-key="value"
-                  label-key="label"
-                  placeholder="انتخاب دسته‌بندی"
-                  class="w-full"
-                />
-              </UFormField>
-
-              <UFormField label="وضعیت فعال" name="is_active">
-                <UCheckbox v-model="formData.is_active" label="فعال" />
-              </UFormField>
-            </div>
-
-            <div class="flex justify-end gap-3">
-              <UButton
-                type="button"
-                color="neutral"
-                variant="outline"
-                @click="closeModal"
-              >
-                انصراف
-              </UButton>
-              <UButton type="submit" color="primary" :loading="isSubmitting">
-                ذخیره تغییرات
-              </UButton>
-            </div>
-          </form>
-        </template>
-      </UModal>
-    </ClientOnly>
-
     <UNotifications />
   </div>
 </template>
 
 <script setup lang="ts">
 import type { TableColumn } from "@nuxt/ui";
-import type { Amenities, AmenitiesPayload } from "~~/types/amenities";
+import type { Amenities } from "~~/types/amenities";
 import { useAmenties } from "~/composables/dashboard/useAmenties";
 
 definePageMeta({ layout: "admin" });
@@ -215,64 +151,17 @@ const toast = useToast();
 
 const {
   amenities,
-  categoryOptions,
   meta,
   links,
   loading,
   search,
-  isSubmitting,
   deletingId,
   fetchError,
   goToPage,
-  createAmenity,
-  updateAmenity,
   deleteAmenity: removeAmenity,
 } = useAmenties();
 
-const isModalOpen = ref(false);
-const editingId = ref<number | null>(null);
-const formData = ref<AmenitiesPayload>({
-  amenity_category_id: 0,
-  name: "",
-  slug: "",
-  is_active: true,
-});
-
-const isEditing = computed(() => editingId.value !== null);
-
-const resetForm = () => {
-  formData.value = {
-    amenity_category_id: 0,
-    name: "",
-    slug: "",
-    is_active: true,
-  };
-};
-
-const openCreateModal = () => {
-  editingId.value = null;
-  resetForm();
-  isModalOpen.value = true;
-};
-
-const openEditModal = (amenity: Amenities) => {
-  editingId.value = amenity.id;
-  formData.value = {
-    amenity_category_id: amenity.category.id,
-    name: amenity.name,
-    slug: amenity.slug,
-    is_active: amenity.is_active,
-  };
-  isModalOpen.value = true;
-};
-
-const closeModal = () => {
-  isModalOpen.value = false;
-  editingId.value = null;
-};
-
 watch(fetchError, (value) => {
-  debugger;
   if (value) {
     toast.add({
       title: "خطا",
@@ -282,60 +171,6 @@ watch(fetchError, (value) => {
     });
   }
 });
-
-const saveAmenity = async () => {
-  if (isSubmitting.value) return;
-
-  const name = formData.value.name.trim();
-  const slug = formData.value.slug.trim();
-
-  if (!name || !slug || !formData.value.amenity_category_id) {
-    toast.add({
-      title: "خطا",
-      description: "نام، اسلاگ و دسته‌بندی الزامی است.",
-      color: "error",
-      icon: "i-heroicons-x-circle",
-    });
-    return;
-  }
-
-  const payload: AmenitiesPayload = {
-    amenity_category_id: Number(formData.value.amenity_category_id),
-    name,
-    slug,
-    is_active: formData.value.is_active,
-  };
-
-  const editing = editingId.value !== null;
-
-  let success = false;
-  if (editingId.value !== null) {
-    success = await updateAmenity(editingId.value, payload);
-  } else {
-    success = await createAmenity(payload);
-  }
-
-  if (!success) {
-    toast.add({
-      title: "خطا",
-      description: "عملیات ناموفق بود. دوباره تلاش کنید.",
-      color: "error",
-      icon: "i-heroicons-x-circle",
-    });
-    return;
-  }
-
-  toast.add({
-    title: "موفقیت",
-    description: editing
-      ? "امکان با موفقیت ویرایش شد."
-      : "امکان با موفقیت ثبت شد.",
-    color: "success",
-    icon: "i-heroicons-check-circle",
-  });
-
-  closeModal();
-};
 
 const deleteAmenity = async (id: number) => {
   if (deletingId.value !== null) return;

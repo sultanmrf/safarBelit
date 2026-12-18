@@ -51,9 +51,7 @@ export const useSeoRepository = () => {
     return del<SeoApiResponse>(ownerUrl(type, key));
   };
 
-  /**
-   * POST /api/v1/admin/seo/static-pages/{key}/og-image
-   */
+  /** POST تصویر OG فقط برای صفحات ثابت */
   const uploadStaticPageOgImage = (key: SeoStaticPageKey, file: File) => {
     const body = new FormData();
     body.append("file", file);
@@ -61,9 +59,6 @@ export const useSeoRepository = () => {
     return post<SeoApiResponse>(staticPageOgImageUrl(key), body);
   };
 
-  /**
-   * DELETE /api/v1/admin/seo/static-pages/{key}/og-image
-   */
   const deleteStaticPageOgImage = (key: SeoStaticPageKey) => {
     return del<SeoApiResponse>(staticPageOgImageUrl(key));
   };

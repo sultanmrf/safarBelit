@@ -14,7 +14,7 @@
         <p class="text-sm text-gray-500 mt-1">
           {{
             isEditing
-              ? `ویرایش ${formData.name || "شهر"}`
+              ? `ویرایش ${name || "شهر"}`
               : "اطلاعات شهر جدید را وارد کنید"
           }}
         </p>
@@ -41,9 +41,15 @@
 
         <div class="grid grid-cols-1 grid-row-2 gap-4 sm:grid-cols-12">
          <div class="col-span-9 grid grid-cols-12 gap-4">
-           <UFormField label="استان" name="province_id" required class="col-span-4">
+           <UFormField
+            label="استان"
+            name="province_id"
+            required
+            class="col-span-4"
+            :error="provinceIdError"
+          >
             <USelect
-              v-model="formData.province_id"
+              v-model="provinceId"
               :items="provinceItems"
               :loading="provincesLoading"
               placeholder="انتخاب استان..."
@@ -52,18 +58,30 @@
             />
           </UFormField>
 
-          <UFormField label="نام شهر" name="name" required class="col-span-4">
+          <UFormField
+            label="نام شهر"
+            name="name"
+            required
+            class="col-span-4"
+            :error="nameError"
+          >
             <UInput
-              v-model="formData.name"
+              v-model="name"
               placeholder="نام شهر را وارد کنید"
               class="w-full"
               size="lg"
             />
           </UFormField>
 
-          <UFormField label="اسلاگ" name="slug" required class="col-span-4">
+          <UFormField
+            label="اسلاگ"
+            name="slug"
+            required
+            class="col-span-4"
+            :error="slugError"
+          >
             <UInput
-              v-model="formData.slug"
+              v-model="slug"
               dir="ltr"
               placeholder="city-slug"
               class="w-full"
@@ -76,9 +94,10 @@
           name="short_description"
           hint="حداکثر ۵۰۰ کاراکتر"
           class="col-span-12"
+          :error="shortDescriptionError"
         >
           <UTextarea
-            v-model="formData.short_description"
+            v-model="shortDescription"
             :rows="7"
             placeholder="توضیح کوتاه شهر..."
             class="w-full"
@@ -111,7 +130,7 @@
 
         <UFormField label="توضیحات" name="description">
           <UTextarea
-            v-model="formData.description"
+            v-model="description"
             :rows="10"
             placeholder="توضیحات کامل شهر..."
             class="w-full"
@@ -127,7 +146,7 @@
               <p class="text-sm font-medium text-gray-900">نمایش در صفحه اصلی</p>
               <p class="text-xs text-gray-500">شهر در بخش شهرهای محبوب صفحه اصلی</p>
             </div>
-            <USwitch v-model="formData.is_featured_homepage" />
+            <USwitch v-model="isFeaturedHomepage" />
           </div>
 
           <div
@@ -137,7 +156,7 @@
               <p class="text-sm font-medium text-gray-900">نمایش در مجله</p>
               <p class="text-xs text-gray-500">شهر در بخش‌های مرتبط با مجله</p>
             </div>
-            <USwitch v-model="formData.is_featured_blog" />
+            <USwitch v-model="isFeaturedBlog" />
           </div>
           </div>  
         
@@ -145,7 +164,7 @@
 
           <UFormField label="ترتیب صفحه اصلی" name="homepage_sort_order">
             <UInput
-              v-model.number="formData.homepage_sort_order"
+              v-model.number="homepageSortOrder"
               type="number"
               dir="ltr"
               placeholder="0"
@@ -156,7 +175,7 @@
 
           <UFormField label="ترتیب مجله" name="blog_sort_order">
             <UInput
-              v-model.number="formData.blog_sort_order"
+              v-model.number="blogSortOrder"
               type="number"
               dir="ltr"
               placeholder="0"
@@ -177,7 +196,7 @@
           >
             انصراف
           </UButton>
-          <UButton color="primary" :loading="isSubmitting" @click="submit">
+          <UButton color="primary" :loading="isSubmitting" @click="onSubmit">
             {{ isEditing ? "بروزرسانی شهر" : "ثبت شهر" }}
           </UButton>
         </div>
@@ -189,14 +208,59 @@
 </template>
 
 <script setup lang="ts">
+import { useField, useForm } from "vee-validate";
 import type { City, CityPayload } from "~~/types/cities";
 import ImageUpload from "~/components/dashboard/ImageUpload.vue";
 import { useCities } from "~/composables/dashboard/useCities";
 import { useProvinceOptions } from "~/composables/dashboard/useProvinceOptions";
+import {
+  cityAdminSchema,
+  type CityAdminSchemaValues,
+} from "~/validation/city-admin.schema";
 
 const props = defineProps<{ city?: City | null }>();
 
 const isEditing = computed(() => !!props.city?.id);
+
+const cityToFormValues = (city?: City | null) => ({
+  province_id: city?.province_id,
+  name: city?.name ?? "",
+  slug: city?.slug ?? "",
+  short_description: city?.short_description ?? "",
+  description: city?.description ?? "",
+  is_featured_homepage: city?.is_featured_homepage ?? false,
+  is_featured_blog: city?.is_featured_blog ?? false,
+  homepage_sort_order: city?.homepage_sort_order ?? 0,
+  blog_sort_order: city?.blog_sort_order ?? 0,
+});
+
+const { handleSubmit, setValues } = useForm({
+  validationSchema: cityAdminSchema,
+  initialValues: cityToFormValues(props.city),
+  validateOnMount: false,
+});
+
+const { value: provinceId, errorMessage: provinceIdError } =
+  useField<CityAdminSchemaValues["province_id"]>("province_id");
+const { value: name, errorMessage: nameError } =
+  useField<string>("name");
+const { value: slug, errorMessage: slugError } =
+  useField<string>("slug");
+const { value: shortDescription, errorMessage: shortDescriptionError } =
+  useField<string>("short_description");
+const { value: description } = useField<string>("description");
+const { value: isFeaturedHomepage } = useField<boolean>("is_featured_homepage");
+const { value: isFeaturedBlog } = useField<boolean>("is_featured_blog");
+const { value: homepageSortOrder } = useField<number>("homepage_sort_order");
+const { value: blogSortOrder } = useField<number>("blog_sort_order");
+
+watch(
+  () => props.city,
+  (city) => {
+    setValues(cityToFormValues(city), false);
+  },
+  { immediate: true },
+);
 const {
   isSubmitting,
   isUploadingImage,
@@ -210,30 +274,6 @@ const {
 const { items: provinceItems, loading: provincesLoading } = useProvinceOptions();
 
 const toast = useToast();
-
-interface CityForm {
-  province_id: number | undefined;
-  name: string;
-  slug: string;
-  short_description: string;
-  description: string;
-  is_featured_homepage: boolean;
-  is_featured_blog: boolean;
-  homepage_sort_order: number;
-  blog_sort_order: number;
-}
-
-const formData = ref<CityForm>({
-  province_id: props.city?.province_id,
-  name: props.city?.name ?? "",
-  slug: props.city?.slug ?? "",
-  short_description: props.city?.short_description ?? "",
-  description: props.city?.description ?? "",
-  is_featured_homepage: props.city?.is_featured_homepage ?? false,
-  is_featured_blog: props.city?.is_featured_blog ?? false,
-  homepage_sort_order: props.city?.homepage_sort_order ?? 0,
-  blog_sort_order: props.city?.blog_sort_order ?? 0,
-});
 
 const featuredImageUrl = ref<string | null>(
   props.city?.featured_image?.url ?? null,
@@ -309,33 +349,19 @@ const removeFeaturedFile = async (): Promise<boolean> => {
   return true;
 };
 
-const submit = async () => {
+const onSubmit = handleSubmit(async (values) => {
   if (isSubmitting.value) return;
 
-  const name = formData.value.name.trim();
-  const slug = formData.value.slug.trim();
-  const provinceId = formData.value.province_id;
-
-  if (!name || !slug || provinceId === undefined) {
-    toast.add({
-      title: "خطا",
-      description: "استان، نام و اسلاگ شهر الزامی است.",
-      color: "error",
-      icon: "i-heroicons-x-circle",
-    });
-    return;
-  }
-
   const payload: CityPayload = {
-    province_id: provinceId,
-    name,
-    slug,
-    short_description: formData.value.short_description.trim() || null,
-    description: formData.value.description.trim() || null,
-    is_featured_homepage: formData.value.is_featured_homepage,
-    is_featured_blog: formData.value.is_featured_blog,
-    homepage_sort_order: Number(formData.value.homepage_sort_order) || 0,
-    blog_sort_order: Number(formData.value.blog_sort_order) || 0,
+    province_id: values.province_id,
+    name: values.name.trim(),
+    slug: values.slug.trim(),
+    short_description: values.short_description?.trim() || null,
+    description: values.description?.trim() || null,
+    is_featured_homepage: values.is_featured_homepage,
+    is_featured_blog: values.is_featured_blog,
+    homepage_sort_order: Number(values.homepage_sort_order) || 0,
+    blog_sort_order: Number(values.blog_sort_order) || 0,
   };
 
   if (isEditing.value) {
@@ -382,5 +408,5 @@ const submit = async () => {
   });
 
   navigateTo(`/admin/cities/${created.id}/edit`);
-};
+});
 </script>

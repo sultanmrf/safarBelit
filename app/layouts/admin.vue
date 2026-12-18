@@ -351,6 +351,10 @@
 <script setup lang="ts">
 const sidebarOpen = ref(false);
 
+ useSeoMeta({
+      title: 'پنل مدیریت',
+    });
+
 const route = useRoute();
 watch(
   () => route.fullPath,

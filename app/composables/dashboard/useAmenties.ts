@@ -63,7 +63,8 @@ export const useAmenties = () => {
     per_page: 100,
   });
 
-  const { data: categoriesData } = categoriesRepository.getAll(categoriesQuery);
+  const { data: categoriesData, pending: categoriesLoading } =
+    categoriesRepository.getAll(categoriesQuery);
 
   const categories = computed<AmenityCategory[]>(() => {
     const response = categoriesData.value as unknown as
@@ -131,6 +132,7 @@ export const useAmenties = () => {
     amenities,
     categories,
     categoryOptions,
+    categoriesLoading,
     meta,
     links,
     loading: pending,

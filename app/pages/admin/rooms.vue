@@ -18,10 +18,7 @@
     </div>
 
     <div v-if="loading" class="flex justify-center items-center py-12">
-      <UIcon
-        name="i-heroicons-arrow-path"
-        class="w-8 h-8 animate-spin text-primary"
-      />
+     <DashboardLoadingDot/>
     </div>
 
     <UTable v-else :data="filteredRooms" :columns="columns" class="w-full">

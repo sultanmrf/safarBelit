@@ -14,7 +14,7 @@
         <p class="text-sm text-gray-500 mt-1">
           {{
             isEditing
-              ? `ویرایش ${formData.name || "استان"}`
+              ? `ویرایش ${name || "استان"}`
               : "اطلاعات استان جدید را وارد کنید"
           }}
         </p>
@@ -38,18 +38,23 @@
         </div>
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <UFormField label="نام استان" name="name" required>
+          <UFormField
+            label="نام استان"
+            name="name"
+            required
+            :error="nameError"
+          >
             <UInput
-              v-model="formData.name"
+              v-model="name"
               placeholder="نام استان را وارد کنید"
               class="w-full"
               size="lg"
             />
           </UFormField>
 
-          <UFormField label="اسلاگ" name="slug" required>
+          <UFormField label="اسلاگ" name="slug" required :error="slugError">
             <UInput
-              v-model="formData.slug"
+              v-model="slug"
               dir="ltr"
               placeholder="province-slug"
               class="w-full"
@@ -59,7 +64,7 @@
 
           <UFormField label="ترتیب" name="sort_order">
             <UInput
-              v-model.number="formData.sort_order"
+              v-model.number="sortOrder"
               type="number"
               dir="ltr"
               placeholder="0"
@@ -71,7 +76,7 @@
 
         <UFormField label="توضیحات" name="description">
           <UTextarea
-            v-model="formData.description"
+            v-model="description"
             :rows="4"
             placeholder="توضیحات استان..."
             class="w-full"
@@ -88,7 +93,7 @@
           >
             انصراف
           </UButton>
-          <UButton color="primary" :loading="isSubmitting" @click="submit">
+          <UButton color="primary" :loading="isSubmitting" @click="onSubmit">
             {{ isEditing ? "بروزرسانی استان" : "ثبت استان" }}
           </UButton>
         </div>
@@ -98,50 +103,60 @@
 </template>
 
 <script setup lang="ts">
+import { useField, useForm } from "vee-validate";
 import type { Province, ProvincePayload } from "~~/types/provinces";
 import { useProvinces } from "~/composables/dashboard/useProvinces";
+import { provinceAdminSchema } from "~/validation/province-admin.schema";
 
 const props = defineProps<{ province?: Province | null }>();
 
 const isEditing = computed(() => !!props.province?.id);
-const { isSubmitting, createProvince, updateProvince } = useProvinces();
+const { isSubmitting, createProvince, updateProvince, mutationError } =
+  useProvinces();
 const toast = useToast();
 
-interface ProvinceForm {
-  name: string;
-  slug: string;
-  description: string;
-  sort_order: number;
-}
-
-const formData = ref<ProvinceForm>({
-  name: props.province?.name ?? "",
-  slug: props.province?.slug ?? "",
-  description: props.province?.description ?? "",
-  sort_order: props.province?.sort_order ?? 0,
+const provinceToFormValues = (province?: Province | null) => ({
+  name: province?.name ?? "",
+  slug: province?.slug ?? "",
+  description: province?.description ?? "",
+  sort_order: province?.sort_order ?? 0,
 });
 
-const submit = async () => {
+const { handleSubmit, setValues } = useForm({
+  validationSchema: provinceAdminSchema,
+  initialValues: provinceToFormValues(props.province),
+  validateOnMount: false,
+});
+
+const { value: name, errorMessage: nameError } = useField<string>("name");
+const { value: slug, errorMessage: slugError } = useField<string>("slug");
+const { value: description } = useField<string>("description");
+const { value: sortOrder } = useField<number>("sort_order");
+
+watch(
+  () => props.province,
+  (province) => {
+    setValues(provinceToFormValues(province), false);
+  },
+  { immediate: true },
+);
+
+const getMutationMessage = (): string => {
+  const err = mutationError.value;
+  if (err && typeof err === "object" && "message" in err) {
+    return String((err as { message: string }).message);
+  }
+  return "عملیات ناموفق بود. دوباره تلاش کنید.";
+};
+
+const onSubmit = handleSubmit(async (values) => {
   if (isSubmitting.value) return;
 
-  const name = formData.value.name.trim();
-  const slug = formData.value.slug.trim();
-
-  if (!name || !slug) {
-    toast.add({
-      title: "خطا",
-      description: "نام و اسلاگ استان الزامی است.",
-      color: "error",
-      icon: "i-heroicons-x-circle",
-    });
-    return;
-  }
-
   const payload: ProvincePayload = {
-    name,
-    slug,
-    description: formData.value.description.trim(),
-    sort_order: Number(formData.value.sort_order) || 0,
+    name: values.name.trim(),
+    slug: values.slug.trim(),
+    description: values.description?.trim() ?? "",
+    sort_order: Number(values.sort_order) || 0,
   };
 
   let success = false;
@@ -154,7 +169,7 @@ const submit = async () => {
   if (!success) {
     toast.add({
       title: "خطا",
-      description: "عملیات ناموفق بود. دوباره تلاش کنید.",
+      description: getMutationMessage(),
       color: "error",
       icon: "i-heroicons-x-circle",
     });
@@ -171,5 +186,5 @@ const submit = async () => {
   });
 
   navigateTo("/admin/province");
-};
+});
 </script>

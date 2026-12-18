@@ -1,9 +1,6 @@
 <template>
   <div v-if="loading" class="flex items-center justify-center py-24">
-    <UIcon
-      name="i-heroicons-arrow-path"
-      class="w-8 h-8 animate-spin text-primary"
-    />
+    <DashboardLoadingDot/>
   </div>
 
   <div v-else-if="!province" class="py-24 text-center space-y-4">

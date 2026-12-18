@@ -14,27 +14,85 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-      <div class="space-y-4">
-        <UFormField label="Meta Title" name="meta_title" required>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-10 lg:items-start">
+      <div class="md:col-span-7 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-6 md:gap-y-4">
+        <UFormField
+          label="Meta Title"
+          name="meta_title"
+          required
+          class="min-w-0 w-full"
+          :error="metaTitleError"
+        >
           <UInput
-            v-model="model.meta_title"
+            v-model="metaTitle"
             :placeholder="metaTitlePlaceholder"
             class="w-full"
             size="lg"
           />
         </UFormField>
 
-        <UFormField label="Meta Description" name="meta_description">
+        <UFormField label="OG Title" name="og_title" class="min-w-0 w-full">
+          <UInput
+            v-model="model.og_title"
+            :placeholder="ogTitlePlaceholder"
+            class="w-full"
+            size="lg"
+          />
+        </UFormField>
+
+        <UFormField
+          label="Meta Description"
+          name="meta_description"
+          required
+          class="min-w-0 w-full"
+          :error="metaDescriptionError"
+        >
           <UTextarea
-            v-model="model.meta_description"
+            v-model="metaDescription"
             :placeholder="metaDescriptionPlaceholder"
             :rows="4"
             class="w-full"
           />
         </UFormField>
 
-        <UFormField label="Canonical URL" name="canonical_url">
+        <UFormField
+          label="OG Description"
+          name="og_description"
+          class="min-w-0 w-full"
+        >
+          <UTextarea
+            v-model="model.og_description"
+            :placeholder="ogDescriptionPlaceholder"
+            :rows="4"
+            class="w-full"
+          />
+        </UFormField>
+
+        <div
+          class="flex min-w-0 items-center justify-between gap-4 rounded-lg border border-default bg-elevated/40 px-4 py-3"
+        >
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-gray-900">قابل ایندکس باشد</p>
+            <p class="text-xs text-gray-500">اجازه نمایش در نتایج جستجو</p>
+          </div>
+          <USwitch v-model="model.is_indexable" />
+        </div>
+
+        <div
+          class="flex min-w-0 items-center justify-between gap-4 rounded-lg border border-default bg-elevated/40 px-4 py-3"
+        >
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-gray-900">لینک‌ها دنبال شوند</p>
+            <p class="text-xs text-gray-500">اجازه دنبال شدن لینک‌ها</p>
+          </div>
+          <USwitch v-model="model.is_followable" />
+        </div>
+
+        <UFormField
+          label="Canonical URL"
+          name="canonical_url"
+          class="min-w-0 w-full md:col-span-2"
+        >
           <UInput
             v-model="model.canonical_url"
             dir="ltr"
@@ -45,98 +103,73 @@
         </UFormField>
       </div>
 
-      <div class="space-y-4">
-        <div
-          class="flex items-center justify-between gap-4 rounded-lg border border-default bg-elevated/40 px-4 py-3"
-        >
-          <div class="min-w-0">
-            <p class="text-sm font-medium text-gray-900">قابل ایندکس باشد</p>
-            <p class="text-xs text-gray-500">اجازه نمایش در نتایج جستجو</p>
-          </div>
-          <USwitch v-model="model.is_indexable" />
-        </div>
-
-        <UFormField label="OG Title" name="og_title">
-          <UInput
-            v-model="model.og_title"
-            :placeholder="ogTitlePlaceholder"
-            class="w-full"
-            size="lg"
-          />
-        </UFormField>
-
-        <UFormField label="OG Description" name="og_description">
-          <UTextarea
-            v-model="model.og_description"
-            :placeholder="ogDescriptionPlaceholder"
-            :rows="4"
-            class="w-full"
-          />
-        </UFormField>
-      </div>
-
-      <div class="space-y-4">
-        <div
-          class="flex items-center justify-between gap-4 rounded-lg border border-default bg-elevated/40 px-4 py-3"
-        >
-          <div class="min-w-0">
-            <p class="text-sm font-medium text-gray-900">لینک‌ها دنبال شوند</p>
-            <p class="text-xs text-gray-500">اجازه دنبال شدن لینک‌ها</p>
-          </div>
-          <USwitch v-model="model.is_followable" />
-        </div>
-
+      <div class="md:col-span-3">
         <UFormField label="تصویر OG" name="og_image">
-          <div class="space-y-3">
-            <div
-              v-if="model.og_image_preview"
-              class="overflow-hidden rounded-lg border border-default"
-            >
-              <img
-                :src="model.og_image_preview"
-                alt="پیش‌نمایش تصویر OG"
-                class="aspect-[16/9] w-full object-cover"
-              />
-            </div>
-            <div
-              v-else
-              class="flex aspect-[16/9] w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-gray-300 bg-gray-50 text-gray-400 dark:border-gray-700 dark:bg-gray-900/50"
-            >
-              <UIcon name="i-heroicons-photo" class="size-10" />
-              <p class="text-xs">تصویری انتخاب نشده</p>
-            </div>
-
-            <ClientOnly>
-              <input
-                ref="ogImageInput"
-                type="file"
-                accept="image/*"
-                class="hidden"
-                @change="onOgImageSelected"
-              />
-            </ClientOnly>
-
-            <UButton
-              color="primary"
-              variant="outline"
-              icon="i-heroicons-photo"
-              class="w-full justify-center"
-              block
-              @click="triggerOgImagePicker"
-            >
-              انتخاب تصویر
-            </UButton>
-          </div>
+          <ImageUpload
+            v-model="model.og_image_preview"
+            label="تصویر OG"
+            preview-height-class="aspect-[16/9] min-h-30 md:h-[21.2rem] w-full"
+            :max-size-bytes="1 * 1024 * 1024"
+            :allowed-mime-types="ogMimeTypes"
+            :loading="ogImageLoading"
+            :upload-file="ogUploadFile"
+            :remove-file="ogRemoveFile"
+          />
         </UFormField>
-      </div>
-    </div>
+     </div>
+
+  </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { useField, useForm } from "vee-validate";
+import { seoAdminSchema } from "~/validation/seo-admin.schema";
 import type { SeoAdminFormState } from "~~/types/seo";
+import ImageUpload from "~/components/dashboard/ImageUpload.vue";
 
 const model = defineModel<SeoAdminFormState>({ required: true });
+
+const { validate, setValues } = useForm({
+  validationSchema: seoAdminSchema,
+  validateOnMount: false,
+});
+
+const { value: metaTitle, errorMessage: metaTitleError } =
+  useField<string>("meta_title");
+const { value: metaDescription, errorMessage: metaDescriptionError } =
+  useField<string>("meta_description");
+
+watch(
+  () => [model.value.meta_title, model.value.meta_description] as const,
+  ([meta_title, meta_description]) => {
+    setValues({ meta_title, meta_description }, false);
+  },
+  { immediate: true },
+);
+
+watch(metaTitle, (value) => {
+  model.value.meta_title = value ?? "";
+});
+
+watch(metaDescription, (value) => {
+  model.value.meta_description = value ?? "";
+});
+
+const validateForm = async (): Promise<boolean> => {
+  setValues(
+    {
+      meta_title: model.value.meta_title,
+      meta_description: model.value.meta_description,
+    },
+    false,
+  );
+
+  const result = await validate();
+  return result.valid;
+};
+
+defineExpose({ validateForm });
 
 withDefaults(
   defineProps<{
@@ -145,6 +178,9 @@ withDefaults(
     canonicalPlaceholder?: string;
     ogTitlePlaceholder?: string;
     ogDescriptionPlaceholder?: string;
+    ogImageLoading?: boolean;
+    ogUploadFile: (file: File) => Promise<string | null>;
+    ogRemoveFile: () => Promise<boolean>;
   }>(),
   {
     metaTitlePlaceholder: "عنوان متا برای نتایج جستجو",
@@ -152,36 +188,9 @@ withDefaults(
     canonicalPlaceholder: "https://safarbelit.ir/...",
     ogTitlePlaceholder: "عنوان اشتراک‌گذاری در شبکه‌های اجتماعی",
     ogDescriptionPlaceholder: "توضیح نمایش داده‌شده هنگام اشتراک‌گذاری",
+    ogImageLoading: false,
   },
 );
 
-const ogImageInput = ref<HTMLInputElement | null>(null);
-let ogPreviewObjectUrl: string | null = null;
-
-const revokeOgPreviewUrl = () => {
-  if (ogPreviewObjectUrl) {
-    URL.revokeObjectURL(ogPreviewObjectUrl);
-    ogPreviewObjectUrl = null;
-  }
-};
-
-const triggerOgImagePicker = () => {
-  ogImageInput.value?.click();
-};
-
-const onOgImageSelected = (event: Event) => {
-  const input = event.target as HTMLInputElement;
-  const file = input.files?.[0];
-  if (!file) return;
-
-  revokeOgPreviewUrl();
-  ogPreviewObjectUrl = URL.createObjectURL(file);
-  model.value.og_image_preview = ogPreviewObjectUrl;
-  model.value.og_image_id = null;
-  input.value = "";
-};
-
-onBeforeUnmount(() => {
-  revokeOgPreviewUrl();
-});
+const ogMimeTypes = ["image/jpeg", "image/png", "image/webp"];
 </script>

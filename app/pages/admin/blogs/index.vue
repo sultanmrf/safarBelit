@@ -97,10 +97,7 @@
     </UCard>
 
     <div v-if="loading" class="flex justify-center items-center py-12">
-      <UIcon
-        name="i-heroicons-arrow-path"
-        class="w-8 h-8 animate-spin text-primary"
-      />
+        <DashboardLoadingDot/>
     </div>
 
     <div v-else-if="!filteredBlogs.length" class="py-24 text-center space-y-4">

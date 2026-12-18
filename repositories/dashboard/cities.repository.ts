@@ -56,7 +56,6 @@ export const useCitiesRepository = () => {
   };
 
   const uploadFeaturedImage = (id: number, file: File) => {
-    debugger;
     const body = new FormData();
     body.append("file", file);
 

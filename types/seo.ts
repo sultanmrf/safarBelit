@@ -103,7 +103,6 @@ export interface SeoAdminFormState {
   og_title: string;
   og_description: string;
   og_image_id: number | null;
-  /** پیش‌نمایش محلی تصویر OG — فقط UI */
   og_image_preview: string | null;
 }
 
@@ -121,9 +120,26 @@ export function createEmptySeoAdminForm(): SeoAdminFormState {
   };
 }
 
+export function resolveOgImagePreview(
+  ownerType: SeoOwnerType,
+  override: SeoMetadata | null,
+  resolved?: SeoResolved,
+): string | null {
+  if (ownerType === "static_page") {
+    return resolved?.og_image ?? null;
+  }
+
+  if (override?.og_image_id == null) {
+    return null;
+  }
+
+  return resolved?.og_image ?? null;
+}
+
 export function seoMetadataToAdminForm(
   override: SeoMetadata | null,
   resolved?: SeoResolved,
+  ownerType?: SeoOwnerType,
 ): SeoAdminFormState {
   return {
     meta_title: override?.meta_title ?? "",
@@ -134,7 +150,9 @@ export function seoMetadataToAdminForm(
     og_title: override?.og_title ?? "",
     og_description: override?.og_description ?? "",
     og_image_id: override?.og_image_id ?? null,
-    og_image_preview: resolved?.og_image ?? null,
+    og_image_preview: ownerType
+      ? resolveOgImagePreview(ownerType, override, resolved)
+      : null,
   };
 }
 

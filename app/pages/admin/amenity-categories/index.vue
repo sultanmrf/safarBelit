@@ -31,10 +31,7 @@
       </template>
 
       <div v-if="loading" class="flex items-center justify-center py-12">
-        <UIcon
-          name="i-heroicons-arrow-path"
-          class="w-8 h-8 animate-spin text-primary"
-        />
+           <DashboardLoadingDot/>
       </div>
 
       <div v-else-if="!categories.length" class="py-16 text-center space-y-3">
