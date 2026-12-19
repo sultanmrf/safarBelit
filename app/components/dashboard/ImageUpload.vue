@@ -118,6 +118,7 @@ const props = withDefaults(
       "image/png",
       "image/webp",
       "image/gif",
+      "image/svg+xml",
     ],
     previewHeightClass: "h-48",
   },
@@ -155,6 +156,7 @@ const formatHint = computed(() => {
   if (types.includes("image/png")) labels.push("PNG");
   if (types.includes("image/webp")) labels.push("WebP");
   if (types.includes("image/gif")) labels.push("GIF");
+  if (types.includes("image/gif")) labels.push("SVG");
   return labels.join("، ");
 });
 

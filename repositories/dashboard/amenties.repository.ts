@@ -5,15 +5,23 @@ import type {
   AmenitiesQuery,
   AmenitiesResponse,
 } from "~~/types/amenities";
+import type {
+  MediaDeleteResponse,
+  MediaMutationResponse,
+} from "~~/types/media";
 
 export const useAmentiesRepository = () => {
   const { post, put, del, error } = useHttp();
 
   const config = useRuntimeConfig();
 
+  const baseUrl = `${config.public.apiBase}/admin/amenities`;
+
+  const imageUrl = (id: number) => `${baseUrl}/${id}/image`;
+
   const getAll = (query: AmenitiesQuery = {}) => {
     return useAPIFetch<AmenitiesListResponse>(
-      `${config.public.apiBase}/admin/amenities`,
+      baseUrl,
       {
         key: "amenities",
         query: computed(() => {
@@ -37,7 +45,7 @@ export const useAmentiesRepository = () => {
 
   const getById = (id: number) => {
     return useAPIFetch<AmenitiesResponse>(
-      `${config.public.apiBase}/admin/amenities/${id}`,
+      `${baseUrl}/${id}`,
       {
         key: `amenity-${id}`,
         showLoading: false,
@@ -46,23 +54,29 @@ export const useAmentiesRepository = () => {
   };
 
   const create = (payload: AmenitiesPayload) => {
-    return post<AmenitiesMutationResponse>(
-      `${config.public.apiBase}/admin/amenities`,
-      payload,
-    );
+    return post<AmenitiesMutationResponse>(baseUrl, payload);
   };
 
   const update = (id: number, payload: AmenitiesPayload) => {
     return put<AmenitiesMutationResponse>(
-      `${config.public.apiBase}/admin/amenities/${id}`,
+      `${baseUrl}/${id}`,
       payload,
     );
   };
 
   const remove = (id: number) => {
-    return del<AmenitiesMutationResponse>(
-      `${config.public.apiBase}/admin/amenities/${id}`,
-    );
+    return del<AmenitiesMutationResponse>(`${baseUrl}/${id}`);
+  };
+
+  const uploadImage = (id: number, file: File) => {
+    const body = new FormData();
+    body.append("file", file);
+
+    return post<MediaMutationResponse>(imageUrl(id), body);
+  };
+
+  const deleteImage = (id: number) => {
+    return del<MediaDeleteResponse>(imageUrl(id));
   };
 
   return {
@@ -71,6 +85,8 @@ export const useAmentiesRepository = () => {
     create,
     update,
     delete: remove,
+    uploadImage,
+    deleteImage,
     error,
   };
 };

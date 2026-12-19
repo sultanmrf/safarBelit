@@ -11,6 +11,7 @@ import type {
   AmenityCategoriesQuery,
   AmenityCategory,
 } from "~~/types/amentyCategories";
+import type { MediaResource } from "~~/types/media";
 import { useAmentiesRepository } from "~~/repositories/dashboard/amenties.repository";
 import { useAmenityCategoriesRepository } from "~~/repositories/dashboard/amentyCategories.repository";
 
@@ -82,6 +83,7 @@ export const useAmenties = () => {
 
   const isSubmitting = ref(false);
   const deletingId = ref<number | null>(null);
+  const isUploadingImage = ref(false);
 
   const goToPage = (page: number) => {
     if (!meta.value) return;
@@ -92,15 +94,18 @@ export const useAmenties = () => {
 
   const createAmenity = async (
     payload: AmenitiesPayload,
-  ): Promise<boolean> => {
+  ): Promise<Amenities | null> => {
     isSubmitting.value = true;
     const result = await repository.create(payload);
     isSubmitting.value = false;
 
-    if (!result) return false;
+    const created = result?.data;
+    if (!created || !("id" in created) || typeof (created as Amenities).id !== "number") {
+      return null;
+    }
 
     await refresh();
-    return true;
+    return created as Amenities;
   };
 
   const updateAmenity = async (
@@ -128,6 +133,26 @@ export const useAmenties = () => {
     return true;
   };
 
+  const uploadAmenityImage = async (
+    id: number,
+    file: File,
+  ): Promise<MediaResource | null> => {
+    isUploadingImage.value = true;
+    const result = await repository.uploadImage(id, file);
+    isUploadingImage.value = false;
+
+    if (!result?.data) return null;
+    return result.data;
+  };
+
+  const removeAmenityImage = async (id: number): Promise<boolean> => {
+    isUploadingImage.value = true;
+    const result = await repository.deleteImage(id);
+    isUploadingImage.value = false;
+
+    return !!result;
+  };
+
   return {
     amenities,
     categories,
@@ -141,10 +166,13 @@ export const useAmenties = () => {
     search,
     isSubmitting,
     deletingId,
+    isUploadingImage,
     refresh,
     goToPage,
     createAmenity,
     updateAmenity,
     deleteAmenity,
+    uploadAmenityImage,
+    removeAmenityImage,
   };
 };

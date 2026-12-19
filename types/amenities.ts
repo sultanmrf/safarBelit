@@ -1,3 +1,4 @@
+import type { MediaResource } from "./media";
 import type {
   PaginationLink,
   PaginationLinks,
@@ -22,7 +23,8 @@ export interface Amenities {
   name: string;
   slug: string;
   category: AmenityCategory;
-  is_active: boolean
+  is_active: boolean;
+  image?: MediaResource | null;
 }
 
 export interface AmenitiesPayload {

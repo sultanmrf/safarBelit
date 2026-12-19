@@ -85,6 +85,36 @@
             <USwitch v-model="isActive" />
           </div>
         </div>
+
+        <USeparator />
+
+        <section class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div
+              class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400"
+            >
+              <UIcon name="i-heroicons-photo" class="size-5" />
+            </div>
+            <div>
+              <h3 class="font-semibold text-gray-900">ایکون امکان</h3>
+            </div>
+          </div>
+
+          <div class="max-w-sm">
+            <ImageUpload
+              v-model="imageUrl"
+              label="تصویر امکان"
+              :loading="isUploadingImage"
+              :disabled="!isEditing"
+              disabled-hint="پس از ثبت امکان، بارگذاری تصویر فعال می‌شود"
+              preview-height-class="h-48"
+              :max-size-bytes="1024 * 500"
+              :allowed-mime-types="amenityImageMimeTypes"
+              :upload-file="uploadAmenityImageFile"
+              :remove-file="removeAmenityImageFile"
+            />
+          </div>
+        </section>
       </div>
 
       <template #footer>
@@ -110,6 +140,7 @@
 <script setup lang="ts">
 import { useField, useForm } from "vee-validate";
 import type { Amenities, AmenitiesPayload } from "~~/types/amenities";
+import ImageUpload from "~/components/dashboard/ImageUpload.vue";
 import { useAmenties } from "~/composables/dashboard/useAmenties";
 import {
   amenityAdminSchema,
@@ -143,10 +174,15 @@ const { value: categoryId, errorMessage: categoryError } =
   );
 const { value: isActive } = useField<boolean>("is_active");
 
+const imageUrl = ref<string | null>(props.amenity?.image?.url ?? null);
+
+const amenityImageMimeTypes = ["image/svg+xml", "image/jpeg"];
+
 watch(
   () => props.amenity,
   (amenity) => {
     setValues(amenityToFormValues(amenity), false);
+    imageUrl.value = amenity?.image?.url ?? null;
   },
   { immediate: true },
 );
@@ -155,9 +191,12 @@ const {
   categoryOptions,
   categoriesLoading,
   isSubmitting,
+  isUploadingImage,
   mutationError,
   createAmenity,
   updateAmenity,
+  uploadAmenityImage,
+  removeAmenityImage,
 } = useAmenties();
 
 const toast = useToast();
@@ -170,6 +209,59 @@ const getMutationMessage = (): string => {
   return "عملیات ناموفق بود. دوباره تلاش کنید.";
 };
 
+const uploadAmenityImageFile = async (file: File): Promise<string | null> => {
+  if (!props.amenity?.id) return null;
+
+  const media = await uploadAmenityImage(props.amenity.id, file);
+
+  if (!media) {
+    toast.add({
+      title: "خطا",
+      description: getMutationMessage(),
+      color: "error",
+      icon: "i-heroicons-x-circle",
+    });
+    return null;
+  }
+
+  toast.add({
+    title: "موفقیت",
+    description: "تصویر امکان با موفقیت بارگذاری شد.",
+    color: "success",
+    icon: "i-heroicons-check-circle",
+  });
+
+  return media.url;
+};
+
+const removeAmenityImageFile = async (): Promise<boolean> => {
+  if (!props.amenity?.id) return false;
+
+  const confirmed = confirm("آیا از حذف تصویر امکان اطمینان دارید؟");
+  if (!confirmed) return false;
+
+  const success = await removeAmenityImage(props.amenity.id);
+
+  if (!success) {
+    toast.add({
+      title: "خطا",
+      description: getMutationMessage(),
+      color: "error",
+      icon: "i-heroicons-x-circle",
+    });
+    return false;
+  }
+
+  toast.add({
+    title: "موفقیت",
+    description: "تصویر امکان حذف شد.",
+    color: "success",
+    icon: "i-heroicons-check-circle",
+  });
+
+  return true;
+};
+
 const onSubmit = handleSubmit(async (values) => {
   if (isSubmitting.value) return;
 
@@ -180,11 +272,33 @@ const onSubmit = handleSubmit(async (values) => {
     is_active: values.is_active,
   };
 
-  const success = isEditing.value
-    ? await updateAmenity(props.amenity!.id, payload)
-    : await createAmenity(payload);
+  if (isEditing.value) {
+    const updated = await updateAmenity(props.amenity!.id, payload);
 
-  if (!success) {
+    if (!updated) {
+      toast.add({
+        title: "خطا",
+        description: getMutationMessage(),
+        color: "error",
+        icon: "i-heroicons-x-circle",
+      });
+      return;
+    }
+
+    toast.add({
+      title: "موفقیت",
+      description: "امکان با موفقیت ویرایش شد.",
+      color: "success",
+      icon: "i-heroicons-check-circle",
+    });
+
+    navigateTo("/admin/amenities");
+    return;
+  }
+
+  const created = await createAmenity(payload);
+
+  if (!created) {
     toast.add({
       title: "خطا",
       description: getMutationMessage(),
@@ -196,13 +310,11 @@ const onSubmit = handleSubmit(async (values) => {
 
   toast.add({
     title: "موفقیت",
-    description: isEditing.value
-      ? "امکان با موفقیت ویرایش شد."
-      : "امکان با موفقیت ثبت شد.",
+    description: "امکان ثبت شد. اکنون می‌توانید تصویر آن را بارگذاری کنید.",
     color: "success",
     icon: "i-heroicons-check-circle",
   });
 
-  navigateTo("/admin/amenities");
+  navigateTo(`/admin/amenities/${created.id}/edit`);
 });
 </script>

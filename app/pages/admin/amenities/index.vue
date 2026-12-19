@@ -43,10 +43,21 @@
       </div>
 
       <UTable v-else :data="amenities" :columns="columns" class="w-full">
+        <template #image-cell="{ row }">
+          <img
+            v-if="row.original.image?.url"
+            :src="row.original.image.url"
+            :alt="row.original.name"
+            class="w-16 h-16 object-cover rounded"
+            loading="lazy"
+          />
+          <span v-else class="text-sm text-gray-400">بدون تصویر</span>
+        </template>
+
         <template #name-cell="{ row }">
           <span class="font-medium text-gray-900">{{ row.original.name }}</span>
         </template>
-
+        
         <template #slug-cell="{ row }">
           <code
             class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded"
@@ -141,6 +152,7 @@ definePageMeta({ layout: "admin" });
 
 const columns: TableColumn<Amenities>[] = [
   { accessorKey: "name", header: "نام امکان" },
+  { accessorKey: "image", header: "تصویر" },
   { accessorKey: "slug", header: "اسلاگ" },
   { accessorKey: "category", header: "دسته‌بندی" },
   { accessorKey: "is_active", header: "وضعیت" },
