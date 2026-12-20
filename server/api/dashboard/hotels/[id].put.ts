@@ -1,28 +1,6 @@
-import { readHotels, writeHotels } from "~~/server/utils/hotels.repository";
-import type { LegacyHotel } from "~~/types/legacy-hotel";
-
-export default defineEventHandler(async (event) => {
-  const id = parseInt(getRouterParam(event, "id") || "0");
-
-  if (!id) {
-    throw createError({ statusCode: 400, message: "شناسه هتل نامعتبر است" });
-  }
-
-  const body = await readBody<Partial<LegacyHotel>>(event);
-  const hotels = await readHotels();
-  const index = hotels.findIndex((h) => h.id === id);
-
-  if (index === -1) {
-    throw createError({ statusCode: 404, message: "هتل یافت نشد" });
-  }
-
-  hotels[index] = {
-    ...hotels[index],
-    ...body,
-    id,
-  };
-
-  await writeHotels(hotels);
-
-  return { success: true, hotel: hotels[index] };
+export default defineEventHandler(() => {
+  throw createError({
+    statusCode: 404,
+    statusMessage: "مسیر موک هتل غیرفعال است",
+  });
 });

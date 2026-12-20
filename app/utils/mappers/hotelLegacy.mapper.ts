@@ -1,6 +1,5 @@
 import type { Amenities } from "~~/types/amenities";
 import type { HotelFilters } from "~~/types/filter";
-import type { AdminHotel, HotelPayload } from "~~/types/hotel/admin";
 import type {
   HotelDetail,
   HotelListItem,
@@ -177,79 +176,6 @@ export function applyClientHotelFilters(
   }
 
   return result;
-}
-
-export function mapAdminHotelToLegacy(admin: AdminHotel): LegacyHotel {
-  return {
-    id: admin.id,
-    title: admin.name,
-    slug: admin.slug,
-    thumbnail: mediaUrl(admin.featured_image),
-    types: admin.hotel_type?.slug ?? "hotel",
-    gallery: [],
-    price: 0,
-    discountPrice: 0,
-    discountPercentage: 0,
-    rating: admin.average_rating ?? 0,
-    reviewCount: admin.reviews_count ?? 0,
-    city: admin.city?.slug ?? "",
-    stars: admin.star_rating ?? 0,
-    description: admin.description ?? "",
-    amenities: (admin.amenities ?? []).map(mapAmenityToFacility),
-    checkInTime: admin.check_in_time ?? "",
-    checkOutTime: admin.check_out_time ?? "",
-    isAvailable: admin.is_active,
-    roomCount: admin.total_rooms ?? undefined,
-    floorCount: admin.floor_count ?? undefined,
-    location: {
-      address: admin.address ?? "",
-      latitude: 0,
-      longitude: 0,
-      distances: [],
-    },
-    video: mediaUrl(admin.intro_video),
-    videoPoster: mediaUrl(admin.featured_image),
-  };
-}
-
-export interface LegacyHotelPayloadContext {
-  cityId?: number;
-  hotelTypeId?: number | null;
-  streetId?: number | null;
-  isPublished?: boolean;
-  isHunt?: boolean;
-}
-
-export function mapLegacyHotelToPayload(
-  legacy: LegacyHotel,
-  context: LegacyHotelPayloadContext = {},
-): HotelPayload | null {
-  const cityId = context.cityId;
-  if (!cityId || cityId <= 0) {
-    return null;
-  }
-
-  const amenityIds = legacy.amenities?.map((item) => item.id) ?? [];
-
-  return {
-    city_id: cityId,
-    name: legacy.title,
-    slug: legacy.slug,
-    street_id: context.streetId ?? null,
-    hotel_type_id: context.hotelTypeId ?? null,
-    description: legacy.description || null,
-    short_description: legacy.description?.slice(0, 200) ?? null,
-    star_rating: legacy.stars > 0 ? legacy.stars : null,
-    address: legacy.location?.address || null,
-    floor_count: legacy.floorCount ?? null,
-    total_rooms: legacy.roomCount ?? null,
-    check_in_time: legacy.checkInTime || null,
-    check_out_time: legacy.checkOutTime || null,
-    is_hunt: context.isHunt ?? false,
-    is_active: legacy.isAvailable ?? true,
-    is_published: context.isPublished ?? true,
-    amenity_ids: amenityIds.length ? amenityIds : undefined,
-  };
 }
 
 export function readApiErrorMessage(error: unknown): string {

@@ -1,24 +1,9 @@
-import type { Amenities } from "~~/types/amenities";
 import type {
   AdminHotel,
-  AdminHotelFormAmenity,
   AdminHotelFormData,
   HotelPayload,
 } from "~~/types/hotel/admin";
 import { createDefaultAdminHotelForm } from "~/utils/dashboard/adminHotelFormDefaults";
-
-function mediaUrl(media?: { url: string } | null): string {
-  return media?.url ?? "";
-}
-
-function mapAmenityToFormItem(amenity: Amenities): AdminHotelFormAmenity {
-  return {
-    id: amenity.id,
-    title: amenity.name,
-    icon: mediaUrl(amenity.image),
-    type: "hotel",
-  };
-}
 
 export function mapAdminHotelToFormData(
   admin: AdminHotel,
@@ -28,17 +13,15 @@ export function mapAdminHotelToFormData(
   return {
     ...defaults,
     id: admin.id,
-    citySlug: admin.city?.slug ?? "",
     cityId: admin.city_id,
-    hotelTypeSlug: admin.hotel_type?.slug ?? "hotel",
-    hotelTypeId: admin.hotel_type_id,
-    streetId: admin.street_id,
+    hotelTypeId: admin.hotel_type_id ?? undefined,
+    streetId: admin.street_id ?? undefined,
     name: admin.name,
     slug: admin.slug,
-    fullName: admin.full_name,
+    fullName: admin.full_name ?? "",
     description: admin.description ?? "",
-    shortDescription: admin.short_description,
-    starRating: admin.star_rating ?? 0,
+    shortDescription: admin.short_description ?? "",
+    starRating: admin.star_rating ?? undefined,
     address: admin.address ?? "",
     yearBuilt: admin.year_built,
     yearRenovated: admin.year_renovated,
@@ -50,30 +33,20 @@ export function mapAdminHotelToFormData(
     isHunt: admin.is_hunt,
     isActive: admin.is_active,
     isPublished: admin.is_published,
-    amenities: (admin.amenities ?? []).map(mapAmenityToFormItem),
-    extra: {
-      ...defaults.extra,
-      thumbnail: mediaUrl(admin.featured_image),
-      video: mediaUrl(admin.intro_video),
-      videoPoster: mediaUrl(admin.featured_image),
-    },
+    amenityIds: (admin.amenities ?? []).map((amenity) => amenity.id),
   };
 }
 
 export function mapAdminHotelFormToHotelPayload(
   form: AdminHotelFormData,
 ): HotelPayload | null {
-  if (!form.cityId || form.cityId <= 0) {
+  if (typeof form.cityId !== "number" || form.cityId <= 0) {
     return null;
   }
 
   if (!form.name.trim() || !form.slug.trim()) {
     return null;
   }
-
-  const amenityIds = form.amenities
-    .map((item) => item.id)
-    .filter((id) => Number.isFinite(id) && id > 0);
 
   const shortDescription =
     form.shortDescription?.trim() ||
@@ -85,10 +58,10 @@ export function mapAdminHotelFormToHotelPayload(
     slug: form.slug.trim(),
     street_id: form.streetId,
     hotel_type_id: form.hotelTypeId,
-    full_name: form.fullName,
+    full_name: form.fullName.trim() || null,
     description: form.description || null,
     short_description: shortDescription || null,
-    star_rating: form.starRating > 0 ? form.starRating : null,
+    star_rating: form.starRating && form.starRating > 0 ? form.starRating : null,
     address: form.address || null,
     year_built: form.yearBuilt,
     year_renovated: form.yearRenovated,
@@ -100,6 +73,6 @@ export function mapAdminHotelFormToHotelPayload(
     is_hunt: form.isHunt,
     is_active: form.isActive,
     is_published: form.isPublished,
-    amenity_ids: amenityIds.length ? amenityIds : undefined,
+    amenity_ids: form.amenityIds.filter((id) => Number.isFinite(id) && id > 0),
   };
 }

@@ -162,7 +162,7 @@ const filterHotel = ref<number | "all">("all");
 
 const hotelFilterItems = computed(() => [
   { label: "همه هتل‌ها", value: "all" },
-  ...hotels.value.map((h) => ({ label: h.title, value: h.id })),
+  ...hotels.value.map((h) => ({ label: h.name, value: h.id })),
 ]);
 
 const filteredRooms = computed(() => {
@@ -172,7 +172,7 @@ const filteredRooms = computed(() => {
 
 const getHotelName = (hotelId: number): string => {
   const hotel = hotels.value.find((h) => h.id === hotelId);
-  return hotel?.title || "نامشخص";
+  return hotel?.name || "نامشخص";
 };
 
 const fetchRooms = async () => {

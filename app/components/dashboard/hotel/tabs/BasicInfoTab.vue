@@ -9,87 +9,89 @@
         />
       </UFormField>
 
-        <UFormField label="نام کامل هتل" name="name" required>
+      <UFormField label="نام کامل هتل" name="fullName">
         <UInput
-          v-model="formData.fullName"
+          v-model.trim="formData.fullName"
           placeholder="نام کامل هتل را وارد کنید"
           class="w-full"
         />
       </UFormField>
 
-      <UFormField
-      label="اسلاگ (Slug)"
-      name="slug"
-      required
-    >
-      <UInput
-        v-model="formData.slug"
-        placeholder="hotel-name-slug"
-        dir="ltr"
-        class="w-full"
-      />
-    </UFormField>
+      <UFormField label="اسلاگ" name="slug" required>
+        <UInput
+          v-model="formData.slug"
+          placeholder="hotel-name-slug"
+          dir="ltr"
+          class="w-full"
+        />
+      </UFormField>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      
-    <UFormField label="نوع هتل" name="hotelTypeSlug" required>
+      <UFormField label="نوع هتل" name="hotelTypeId">
         <USelect
-          v-model="formData.hotelTypeSlug"
-          :items="HOTEL_TYPES"
+          v-model="formData.hotelTypeId"
+          :items="hotelTypeOptions"
           placeholder="نوع هتل را انتخاب کنید"
           class="w-full"
         />
-      </UFormField> 
+      </UFormField>
 
-
-      <UFormField label="شهر" name="citySlug" required>
+      <UFormField label="شهر" name="cityId" required>
         <USelect
-          v-model="formData.citySlug"
+          v-model="formData.cityId"
           :items="cityOptions"
           placeholder="شهر را انتخاب کنید"
           class="w-full"
         />
       </UFormField>
 
-      <UFormField label="ستاره‌بندی هتل" name="starRating">
+      <UFormField label="ستاره هتل" name="starRating">
         <USelect
           v-model="formData.starRating"
           :items="HOTEL_STARS"
+          placeholder="ستاره را انتخاب کنید"
           class="w-full"
         />
       </UFormField>
     </div>
 
-      <UFormField label="توضیحات" name="description">
+    <UFormField label="توضیحات کوتاه" name="shortDescription">
       <UTextarea
-        v-model="formData.description"
-        placeholder="توضیحات هتل را وارد کنید"
-        :rows="5"
-        required
+        v-model="formData.shortDescription"
+        placeholder="توضیحات کوتاه هتل را وارد کنید"
+        :rows="3"
         class="w-full"
       />
     </UFormField>
 
-    <UCheckbox v-model="formData.isActive" label="هتل فعال است" />
+    <UFormField label="توضیحات" name="description">
+      <UTextarea
+        v-model="formData.description"
+        placeholder="توضیحات هتل را وارد کنید"
+        :rows="8"
+        class="w-full"
+      />
+    </UFormField>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { AdminHotelFormData } from "~~/types/hotel/admin";
-import type { City } from "~~/types/cities";
-import { HOTEL_TYPES, HOTEL_STARS } from "~/utils/dashboard/hotelOptions";
+import { HOTEL_STARS } from "~/utils/dashboard/hotelOptions";
 import { useCities } from "~/composables/dashboard/useCities";
+import { useHotelTypes } from "~/composables/dashboard/useHotelTypes";
 
 defineProps<{ formData: AdminHotelFormData }>();
 
-const { cities: citiesData } = useCities();
+const { cities } = useCities();
+const { hotelTypes } = useHotelTypes();
 
-const cityOptions = computed(() => {
-  const response = citiesData.value as City[];
-  return response.map((city) => ({
-    label: city.name,
-    value: city.slug,
-  }));
-});
+const cityOptions = computed(() =>
+  cities.value.map((city) => ({ label: city.name, value: city.id })),
+);
+
+const hotelTypeOptions = computed(() =>
+  hotelTypes.value.map((type) => ({ label: type.name, value: type.id })),
+);
 </script>

@@ -5,63 +5,23 @@ import type {
 } from "../common/pagination";
 import type { MediaResource } from "../media";
 import type {
-  FoodMenuType,
-  HotelDistance,
-  TransportType,
-} from "../legacy-hotel";
-import type {
   HotelCityEmbed,
   HotelProvinceEmbed,
   HotelStreetEmbed,
   HotelTypeEmbed,
 } from "./shared";
 
-/** یک ردیف امکان در فرم — `id` برای `amenity_ids` در API */
-export interface AdminHotelFormAmenity {
-  id: number;
-  title: string;
-  icon: string;
-  type: "hotel" | "room";
-}
-
-/**
- * فیلدهای فرم که در `POST /api/v1/admin/hotels` (HotelPayload) نیستند.
- * @see docs/routes/api-v1-admin-hotels-store.md
- */
-export interface AdminHotelFormExtraFields {
-  price: number;
-  discountPrice: number;
-  discountPercentage: number;
-  foodMenuType: FoodMenuType;
-  latitude: number;
-  longitude: number;
-  distances: HotelDistance[];
-  thumbnail: string;
-  gallery: string[];
-  video: string;
-  videoPoster: string;
-}
-
-/**
- * مدل فرم ثبت/ویرایش هتل در پنل ادمین.
- * فیلدهای سطح بالا (به‌جز `extra`) به `HotelPayload` نگاشت می‌شوند.
- */
 export interface AdminHotelFormData {
   id?: number;
-  /** slug شهر برای Select — هنگام ارسال به `city_id` تبدیل می‌شود */
-  citySlug: string;
-  /** شناسه شهر پس از resolve (ویرایش از AdminHotel) */
-  cityId: number | null;
-  /** slug نوع هتل برای Select */
-  hotelTypeSlug: string;
-  hotelTypeId: number | null;
-  streetId: number | null;
+  cityId: number | undefined;
+  hotelTypeId: number | undefined;
+  streetId: number | undefined;
   name: string;
   slug: string;
-  fullName: string | null;
+  fullName: string;
   description: string;
-  shortDescription: string | null;
-  starRating: number;
+  shortDescription: string;
+  starRating: number | undefined;
   address: string;
   yearBuilt: number | null;
   yearRenovated: number | null;
@@ -73,11 +33,8 @@ export interface AdminHotelFormData {
   isHunt: boolean;
   isActive: boolean;
   isPublished: boolean;
-  amenities: AdminHotelFormAmenity[];
-  extra: AdminHotelFormExtraFields;
+  amenityIds: number[];
 }
-
-export type AdminHotelFormTransportType = TransportType;
 
 export interface AdminHotel {
   id: number;
@@ -101,8 +58,6 @@ export interface AdminHotel {
   is_hunt: boolean;
   is_active: boolean;
   is_published: boolean;
-  average_rating: number | null;
-  reviews_count?: number;
   city?: HotelCityEmbed | null;
   province?: HotelProvinceEmbed | null;
   hotel_type?: HotelTypeEmbed | null;

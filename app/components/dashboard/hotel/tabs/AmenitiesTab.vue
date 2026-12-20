@@ -1,68 +1,44 @@
 <template>
   <div class="space-y-4">
-    <div class="flex justify-between items-center">
-      <h3 class="text-base font-semibold">امکانات</h3>
-      <UButton
-        type="button"
-        size="sm"
-        color="primary"
-        variant="soft"
-        icon="i-heroicons-plus"
-        @click="addAmenity"
-      >
-        افزودن امکان
-      </UButton>
-    </div>
+    <h3 class="text-base font-semibold">امکانات هتل</h3>
 
-    <div class="space-y-3">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
       <div
-        v-for="(amenity, index) in formData.amenities"
+        v-for="amenity in amenities"
         :key="amenity.id"
-        class="flex gap-3 items-center"
+        class="p-3 border border-gray-200 dark:border-gray-800 rounded-lg"
       >
-        <div class="flex-1">
-          <UInput
-            v-model="amenity.title"
-            placeholder="نام امکان"
-            class="w-full"
-          />
-        </div>
-        <USelect v-model="amenity.type" :items="AMENITY_TYPES" class="w-28" />
-        <UButton
-          type="button"
-          color="error"
-          variant="soft"
-          icon="i-heroicons-trash"
-          @click="removeAmenity(index)"
+        <UCheckbox
+          :model-value="formData.amenityIds.includes(amenity.id)"
+          :label="amenity.name"
+          @update:model-value="
+            (checked) => toggleAmenity(amenity.id, checked === true)
+          "
         />
       </div>
     </div>
 
     <p
-      v-if="formData.amenities.length === 0"
+      v-if="amenities.length === 0"
       class="text-sm text-gray-500 text-center py-4"
     >
-      هیچ امکانی ثبت نشده است
+      امکانی از API در دسترس نیست
     </p>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { AdminHotelFormData } from "~~/types/hotel/admin";
-import { AMENITY_TYPES } from "~/utils/dashboard/hotelOptions";
+import { useHotelAmenityOptions } from "~/composables/dashboard/useHotelAmenityOptions";
 
 const props = defineProps<{ formData: AdminHotelFormData }>();
 
-const addAmenity = () => {
-  props.formData.amenities.push({
-    id: Date.now(),
-    title: "",
-    icon: "",
-    type: "hotel",
-  });
-};
+const { amenities } = useHotelAmenityOptions();
 
-const removeAmenity = (index: number) => {
-  props.formData.amenities.splice(index, 1);
+const toggleAmenity = (id: number, checked: boolean) => {
+  const current = props.formData.amenityIds;
+  props.formData.amenityIds = checked
+    ? [...new Set([...current, id])]
+    : current.filter((item) => item !== id);
 };
 </script>

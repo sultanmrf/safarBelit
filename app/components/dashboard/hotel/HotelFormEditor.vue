@@ -25,11 +25,9 @@
       <div class="space-y-8">
         <BasicInfoTab :form-data="formData" />
         <USeparator />
-        <PricingTab :form-data="formData" />
+        <HotelDetailsTab :form-data="formData" />
         <USeparator />
         <LocationTab :form-data="formData" />
-        <USeparator />
-        <MediaTab :form-data="formData" />
         <USeparator />
         <AmenitiesTab :form-data="formData" />
       </div>
@@ -59,9 +57,8 @@ import type { AdminHotel } from "~~/types/hotel/admin";
 import { useHotelForm } from "~/composables/dashboard/useHotelForm";
 import { useHotel } from "~/composables/dashboard/useHotel";
 import BasicInfoTab from "~/components/dashboard/hotel/tabs/BasicInfoTab.vue";
-import PricingTab from "~/components/dashboard/hotel/tabs/PricingTab.vue";
+import HotelDetailsTab from "~/components/dashboard/hotel/tabs/PricingTab.vue";
 import LocationTab from "~/components/dashboard/hotel/tabs/LocationTab.vue";
-import MediaTab from "~/components/dashboard/hotel/tabs/MediaTab.vue";
 import AmenitiesTab from "~/components/dashboard/hotel/tabs/AmenitiesTab.vue";
 
 const props = defineProps<{

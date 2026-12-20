@@ -19,19 +19,6 @@ export function useHotelForm(
     { immediate: true },
   );
 
-  watchEffect(() => {
-    const { price, discountPrice } = formData.value.extra;
-    if (price && discountPrice && price > 0) {
-      const discountAmount = Math.abs(discountPrice - price);
-      const percentage = (discountAmount / price) * 100;
-      formData.value.extra.discountPercentage = Number(
-        Math.abs(percentage).toFixed(0),
-      );
-    } else {
-      formData.value.extra.discountPercentage = 0;
-    }
-  });
-
   watch(
     () => formData.value.name,
     (name) => {
@@ -46,8 +33,7 @@ export function useHotelForm(
     if (!snapshot.slug) {
       snapshot.slug = generateSlug(snapshot.name);
     }
-    snapshot.extra = { ...formData.value.extra };
-    snapshot.amenities = [...formData.value.amenities];
+    snapshot.amenityIds = [...formData.value.amenityIds];
     return snapshot;
   };
 
