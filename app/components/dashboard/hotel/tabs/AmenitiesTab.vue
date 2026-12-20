@@ -48,10 +48,10 @@
 </template>
 
 <script setup lang="ts">
-import type { Hotel } from "~~/types/hotel";
+import type { AdminHotelFormData } from "~~/types/hotel/admin";
 import { AMENITY_TYPES } from "~/utils/dashboard/hotelOptions";
 
-const props = defineProps<{ formData: Hotel }>();
+const props = defineProps<{ formData: AdminHotelFormData }>();
 
 const addAmenity = () => {
   props.formData.amenities.push({

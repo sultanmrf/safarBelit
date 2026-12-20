@@ -1,48 +1,54 @@
-import type { Hotel } from "~~/types/hotel";
-import { createDefaultHotel } from "~/utils/dashboard/hotelOptions";
+import type { AdminHotel, AdminHotelFormData } from "~~/types/hotel/admin";
+import { createDefaultAdminHotelForm } from "~/utils/dashboard/adminHotelFormDefaults";
+import { mapAdminHotelToFormData } from "~/utils/mappers/adminHotelForm.mapper";
 import { generateSlug } from "~/utils/hotel";
 
-export function useHotelForm(hotelGetter: () => Hotel | null | undefined) {
-  const formData = ref<Hotel>(createDefaultHotel());
+export function useHotelForm(
+  adminHotelGetter: () => AdminHotel | null | undefined,
+) {
+  const formData = ref<AdminHotelFormData>(createDefaultAdminHotelForm());
   const isSubmitting = ref(false);
 
   watch(
-    hotelGetter,
-    (hotel) => {
-      formData.value = hotel
-        ? { ...createDefaultHotel(), ...hotel }
-        : createDefaultHotel();
+    adminHotelGetter,
+    (admin) => {
+      formData.value = admin
+        ? mapAdminHotelToFormData(admin)
+        : createDefaultAdminHotelForm();
     },
     { immediate: true },
   );
 
   watchEffect(() => {
-    const { price, discountPrice } = formData.value;
+    const { price, discountPrice } = formData.value.extra;
     if (price && discountPrice && price > 0) {
       const discountAmount = Math.abs(discountPrice - price);
       const percentage = (discountAmount / price) * 100;
-      formData.value.discountPercentage = Number(
+      formData.value.extra.discountPercentage = Number(
         Math.abs(percentage).toFixed(0),
       );
     } else {
-      formData.value.discountPercentage = 0;
+      formData.value.extra.discountPercentage = 0;
     }
   });
 
   watch(
-    () => formData.value.title,
-    (title) => {
-      if (title && !formData.value.slug) {
-        formData.value.slug = generateSlug(title);
+    () => formData.value.name,
+    (name) => {
+      if (name && !formData.value.slug) {
+        formData.value.slug = generateSlug(name);
       }
     },
   );
 
-  const buildPayload = (): Hotel => {
-    if (!formData.value.slug) {
-      formData.value.slug = generateSlug(formData.value.title);
+  const buildPayload = (): AdminHotelFormData => {
+    const snapshot = { ...formData.value };
+    if (!snapshot.slug) {
+      snapshot.slug = generateSlug(snapshot.name);
     }
-    return { ...formData.value };
+    snapshot.extra = { ...formData.value.extra };
+    snapshot.amenities = [...formData.value.amenities];
+    return snapshot;
   };
 
   return { formData, isSubmitting, buildPayload };

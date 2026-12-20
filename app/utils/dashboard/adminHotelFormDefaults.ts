@@ -1,0 +1,42 @@
+import type { AdminHotelFormData } from "~~/types/hotel/admin";
+
+export function createDefaultAdminHotelForm(): AdminHotelFormData {
+  return {
+    citySlug: "",
+    cityId: null,
+    hotelTypeSlug: "hotel",
+    hotelTypeId: null,
+    streetId: null,
+    name: "",
+    slug: "",
+    fullName: null,
+    description: "",
+    shortDescription: null,
+    starRating: 3,
+    address: "",
+    yearBuilt: null,
+    yearRenovated: null,
+    floorCount: 1,
+    totalRooms: 1,
+    checkInTime: "14:00",
+    checkOutTime: "12:00",
+    sortOrder: 0,
+    isHunt: false,
+    isActive: true,
+    isPublished: true,
+    amenities: [],
+    extra: {
+      price: 0,
+      discountPrice: 0,
+      discountPercentage: 0,
+      foodMenuType: "انتخابی",
+      latitude: 0,
+      longitude: 0,
+      distances: [],
+      thumbnail: "",
+      gallery: [],
+      video: "",
+      videoPoster: "",
+    },
+  };
+}

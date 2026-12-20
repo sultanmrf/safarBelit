@@ -1,7 +1,7 @@
 /* این ایمپوت برای خواندن فایل جیسون فیک بعدا باید عوض بشه  */
 import { readHotels } from "~~/server/utils/hotels.repository";
 import { readRooms } from "~~/server/utils/rooms";
-import type { Hotel } from "~~/types/hotel";
+import type { LegacyHotel } from "~~/types/legacy-hotel";
 
 const toStr = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const toNum = (v: unknown) => {
@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
   const starRating = toNumArray(q.starRating);
   const bedCount = toNumArray(q.bedCount);
 
-  let result: Hotel[] = await readHotels();
+  let result: LegacyHotel[] = await readHotels();
 
   if (search) {
     const s = search.toLowerCase();

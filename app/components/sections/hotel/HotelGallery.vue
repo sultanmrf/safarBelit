@@ -194,9 +194,9 @@
 
 <script setup lang="ts">
 import VideoPlayer from "~/components/ui/videoPlayer.vue";
-import type { Hotel } from "~~/types/hotel";
+import type { LegacyHotel } from "~~/types/legacy-hotel";
 
-const props = defineProps<{ hotel: Hotel }>();
+const props = defineProps<{ hotel: LegacyHotel }>();
 
 const router = useRouter();
 const { bind, unbind } = useFancybox();

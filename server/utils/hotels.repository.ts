@@ -1,25 +1,25 @@
 import { mkdir, readFile, writeFile } from "fs/promises";
 import path, { dirname } from "path";
-import type { Hotel } from "~~/types/hotel";
+import type { LegacyHotel } from "~~/types/legacy-hotel";
 
 const DATA_PATH = path.join(process.cwd(), "data", "hotels.data.json");
 
-export async function readHotels(): Promise<Hotel[]> {
+export async function readHotels(): Promise<LegacyHotel[]> {
   try {
     const content = await readFile(DATA_PATH, "utf-8");
-    return JSON.parse(content) as Hotel[];
+    return JSON.parse(content) as LegacyHotel[];
   } catch {
     return [];
   }
 }
 
-export async function writeHotels(hotels: Hotel[]): Promise<void> {
+export async function writeHotels(hotels: LegacyHotel[]): Promise<void> {
   await mkdir(dirname(DATA_PATH), { recursive: true });
   await writeFile(DATA_PATH, JSON.stringify(hotels, null, 2), "utf-8");
 }
 
-export function generateId(hotels: Hotel[]): number {
-  return hotels.length > 0 ? Math.max(...hotels.map((h) => h.id)) + 1 : 1;
+export function generateId(hotels: LegacyHotel[]): number {
+  return hotels.length > 0 ? Math.max(...hotels.map((h) => h.id ?? 0)) + 1 : 1;
 }
 
 export function generateSlug(title: string): string {

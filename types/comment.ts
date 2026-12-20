@@ -1,4 +1,4 @@
-interface Comment {
+export interface Comment {
   id: number;
   commentable_id: number;
   commentable_type: "hotel" | "article";

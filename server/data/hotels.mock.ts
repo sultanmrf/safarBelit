@@ -1,4 +1,4 @@
-import type { Hotel } from "~~/types/hotel";
+import type { LegacyHotel } from "~~/types/legacy-hotel";
 import hotelsData from './hotels.data.json';
 
-export const hotelsMock: Hotel[] = hotelsData as Hotel[];
+export const hotelsMock: LegacyHotel[] = hotelsData as LegacyHotel[];

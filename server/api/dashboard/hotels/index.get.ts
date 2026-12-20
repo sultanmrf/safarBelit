@@ -1,5 +1,5 @@
 import { readHotels } from "~~/server/utils/hotels.repository";
-import type { Hotel } from "~~/types/hotel";
+import type { LegacyHotel } from "~~/types/legacy-hotel";
 
 const toStr = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const toNum = (v: unknown) => {
@@ -24,7 +24,7 @@ export default defineEventHandler(async (event) => {
   const priceMax = toNum(q.price_max);
   const starRating = toNumArray(q.starRating);
 
-  let result: Hotel[] = await readHotels();
+  let result: LegacyHotel[] = await readHotels();
 
   if (search) {
     const s = search.toLowerCase();

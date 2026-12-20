@@ -69,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-import type { HotelLocation } from "~~/types/hotel";
+import type { HotelLocation } from "~~/types/legacy-hotel";
 import iconWalk from "~/components/icons/walk.vue";
 import iconCar from "~/components/icons/car.vue";
 

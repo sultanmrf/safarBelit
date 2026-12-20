@@ -4,10 +4,10 @@ import {
   generateId,
   generateSlug,
 } from "~~/server/utils/hotels.repository";
-import type { Hotel } from "~~/types/hotel";
+import type { LegacyHotel } from "~~/types/legacy-hotel";
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody<Omit<Hotel, "id" | "slug" | "createdAt">>(event);
+  const body = await readBody<Omit<LegacyHotel, "id" | "slug">>(event);
 
   if (!body.title?.trim()) {
     throw createError({ statusCode: 422, message: "عنوان هتل الزامی است" });
@@ -15,10 +15,9 @@ export default defineEventHandler(async (event) => {
 
   const hotels = await readHotels();
 
-  const newHotel: Hotel = {
+  const newHotel: LegacyHotel = {
     id: generateId(hotels),
     slug: generateSlug(body.title),
-    createdAt: new Date().toISOString(),
     ...body,
   };
 

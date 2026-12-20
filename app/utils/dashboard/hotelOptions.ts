@@ -1,4 +1,4 @@
-import type { Hotel } from "~~/types/hotel";
+import type { LegacyHotel } from "~~/types/legacy-hotel";
 
 export interface SelectOption<T = string> {
   label: string;
@@ -57,7 +57,7 @@ export const DISTANCE_UNITS: SelectOption[] = [
 
 export const TIME_UNITS: SelectOption[] = [{ label: "دقیقه", value: "دقیقه" }];
 
-export function createDefaultHotel(): Hotel {
+export function createDefaultHotel(): LegacyHotel {
   return {
     title: "",
     slug: "",
@@ -70,7 +70,7 @@ export function createDefaultHotel(): Hotel {
     discountPercentage: 0,
     rating: 5,
     reviewCount: 0,
-    city: "tehran",
+    city: "",
     stars: 3,
     foodMenuType: "انتخابی",
     roomCount: 1,

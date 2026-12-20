@@ -189,12 +189,13 @@
 <script setup lang="ts">
 import ImageUpload from "../ImageUpload.vue";
 import type { Room, RoomType } from "~~/types/room";
-import type { Hotel } from "~~/types/hotel";
+import type { LegacyHotel } from "~~/types/legacy-hotel";
 import { ROOM_TYPE_LABELS } from "~~/types/room";
+import { usePendingImageUploadHandlers } from "~/composables/dashboard/usePendingImageUploadHandlers";
 
 const props = defineProps<{
   room?: Room | null;
-  hotels: Hotel[];
+  hotels: LegacyHotel[];
 }>();
 
 const emit = defineEmits<{

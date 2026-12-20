@@ -185,7 +185,7 @@
             color="error"
             variant="soft"
             :loading="deletingId === row.original.id"
-            @click="deleteHotel(row.original.id)"
+            @click="row.original.id != null && deleteHotel(row.original.id)"
           />
         </div>
       </template>
@@ -196,9 +196,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Hotel } from "~~/types/hotel";
 import { HOTEL_CITIES } from "~/utils/dashboard/hotelOptions";
-
+import { useHotel } from "~/composables/dashboard/useHotel";
 definePageMeta({ layout: "admin" });
 
 interface TableColumn {
@@ -223,9 +222,15 @@ const cityFilterItems = [
 ];
 
 const toast = useToast();
-const hotels = ref<Hotel[]>([]);
-const loading = ref(false);
-const deletingId = ref<number | null>(null);
+const {
+  hotels,
+  loading,
+  deletingId,
+  fetchHotels,
+  deleteHotel: removeHotel,
+  listError,
+  mutationError,
+} = useHotel();
 const filterSlug = ref("");
 const filterTitle = ref("");
 const filterCity = ref("all");
@@ -256,24 +261,6 @@ const filteredHotels = computed(() => {
   });
 });
 
-const fetchHotels = async () => {
-  loading.value = true;
-  try {
-    const data = await $fetch<Hotel[]>("/api/dashboard/hotels");
-    hotels.value = data;
-  } catch (error) {
-    toast.add({
-      title: "خطا",
-      description: "خطا در دریافت لیست هتل‌ها",
-      color: "error",
-      icon: "i-heroicons-x-circle",
-    });
-    console.error("خطا در دریافت هتل‌ها:", error);
-  } finally {
-    loading.value = false;
-  }
-};
-
 const deleteHotel = async (id: number) => {
   if (deletingId.value) return;
 
@@ -281,33 +268,39 @@ const deleteHotel = async (id: number) => {
   if (!confirmed) return;
 
   deletingId.value = id;
-  try {
-    await $fetch(`/api/dashboard/hotels/${id}`, {
-      method: "DELETE",
-    });
+  const removed = await removeHotel(id);
+  deletingId.value = null;
 
-    toast.add({
-      title: "موفقیت",
-      description: "هتل با موفقیت حذف شد",
-      color: "success",
-      icon: "i-heroicons-check-circle",
-    });
-
-    await fetchHotels();
-  } catch (error) {
+  if (!removed) {
     toast.add({
       title: "خطا",
-      description: "خطا در حذف هتل",
+      description:
+        listError.value ??
+        mutationError.value ??
+        "خطا در حذف هتل",
       color: "error",
       icon: "i-heroicons-x-circle",
     });
-    console.error("خطا در حذف هتل:", error);
-  } finally {
-    deletingId.value = null;
+    return;
   }
+
+  toast.add({
+    title: "موفقیت",
+    description: "هتل با موفقیت حذف شد",
+    color: "success",
+    icon: "i-heroicons-check-circle",
+  });
 };
 
-onMounted(() => {
-  fetchHotels();
+onMounted(async () => {
+  await fetchHotels();
+  if (listError.value) {
+    toast.add({
+      title: "خطا",
+      description: listError.value,
+      color: "error",
+      icon: "i-heroicons-x-circle",
+    });
+  }
 });
 </script>

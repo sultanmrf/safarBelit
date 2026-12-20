@@ -65,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import type { HotelFacility } from "~~/types/hotel";
+import type { HotelFacility } from "~~/types/legacy-hotel";
 
 defineProps<{
   hotelFacilities: HotelFacility[];

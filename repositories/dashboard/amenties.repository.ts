@@ -24,6 +24,8 @@ export const useAmentiesRepository = () => {
       baseUrl,
       {
         key: "amenities",
+        server: false,
+        lazy: true,
         query: computed(() => {
           const params: AmenitiesQuery = {
             page: query.page ?? 1,

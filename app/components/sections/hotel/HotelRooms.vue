@@ -53,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Room } from '~~/types/hotel'
+import type { Room } from "~~/types/room";
 defineProps<{ rooms: Room[] }>()
 
 const formatPrice = (n: number) => n.toLocaleString('fa-IR')

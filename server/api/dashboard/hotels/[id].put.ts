@@ -1,5 +1,5 @@
 import { readHotels, writeHotels } from "~~/server/utils/hotels.repository";
-import type { Hotel } from "~~/types/hotel";
+import type { LegacyHotel } from "~~/types/legacy-hotel";
 
 export default defineEventHandler(async (event) => {
   const id = parseInt(getRouterParam(event, "id") || "0");
@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, message: "شناسه هتل نامعتبر است" });
   }
 
-  const body = await readBody<Partial<Hotel>>(event);
+  const body = await readBody<Partial<LegacyHotel>>(event);
   const hotels = await readHotels();
   const index = hotels.findIndex((h) => h.id === id);
 
@@ -20,7 +20,6 @@ export default defineEventHandler(async (event) => {
     ...hotels[index],
     ...body,
     id,
-    createdAt: hotels[index].createdAt,
   };
 
   await writeHotels(hotels);

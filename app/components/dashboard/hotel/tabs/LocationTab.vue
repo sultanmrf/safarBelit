@@ -19,9 +19,9 @@
     <div>
       <h3 class="text-base font-semibold mb-4">موقعیت روی نقشه</h3>
 
-      <UFormField label="آدرس" name="location.address" required>
+      <UFormField label="آدرس" name="address" required>
         <UInput
-          v-model="locationAddress"
+          v-model="formData.address"
           placeholder="آدرس هتل"
           class="w-full"
         />
@@ -38,8 +38,8 @@
             <LMap
               :zoom="14"
               :center="[
-                locationLatitude || 36.2972,
-                locationLongitude || 59.6065,
+                formData.extra.latitude || 36.2972,
+                formData.extra.longitude || 59.6065,
               ]"
               :use-global-leaflet="false"
               class="w-full h-full"
@@ -53,8 +53,8 @@
               />
               <LMarker
                 :lat-lng="[
-                  locationLatitude || 36.2972,
-                  locationLongitude || 59.6065,
+                  formData.extra.latitude || 36.2972,
+                  formData.extra.longitude || 59.6065,
                 ]"
                 draggable
                 @update:lat-lng="onMarkerDrag"
@@ -72,9 +72,9 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-        <UFormField label="عرض جغرافیایی" name="location.latitude">
+        <UFormField label="عرض جغرافیایی" name="extra.latitude">
           <UInput
-            v-model.number="locationLatitude"
+            v-model.number="formData.extra.latitude"
             type="number"
             step="0.000001"
             placeholder="مثال: 36.2972"
@@ -82,9 +82,9 @@
           />
         </UFormField>
 
-        <UFormField label="طول جغرافیایی" name="location.longitude">
+        <UFormField label="طول جغرافیایی" name="extra.longitude">
           <UInput
-            v-model.number="locationLongitude"
+            v-model.number="formData.extra.longitude"
             type="number"
             step="0.000001"
             placeholder="مثال: 59.6065"
@@ -113,7 +113,7 @@
 
       <div class="space-y-4">
         <div
-          v-for="(distance, index) in formData.location?.distances"
+          v-for="(distance, index) in formData.extra.distances"
           :key="index"
           class="p-4 border border-gray-200 rounded-lg space-y-3"
         >
@@ -183,7 +183,7 @@
         </div>
 
         <p
-          v-if="formData.location?.distances.length === 0"
+          v-if="formData.extra.distances.length === 0"
           class="text-sm text-gray-500 text-center py-4"
         >
           هیچ فاصله‌ای ثبت نشده است
@@ -194,60 +194,47 @@
 </template>
 
 <script setup lang="ts">
-import type { Hotel } from "~~/types/hotel";
+import type { AdminHotelFormData } from "~~/types/hotel/admin";
 import {
   TRANSPORT_TYPES,
   DISTANCE_UNITS,
   TIME_UNITS,
 } from "~/utils/dashboard/hotelOptions";
 
-const props = defineProps<{ formData: Hotel }>();
+const props = defineProps<{ formData: AdminHotelFormData }>();
 
-const locationAddress = computed({
-  get: () => props.formData.location?.address || "",
-  set: (value: string) => {
-    if (props.formData.location) {
-      props.formData.location.address = value;
-    }
-  },
-});
-
-const locationLatitude = computed({
-  get: () => props.formData.location?.latitude || 0,
-  set: (value: number) => {
-    if (props.formData.location) {
-      props.formData.location.latitude = value;
-    }
-  },
-});
-
-const locationLongitude = computed({
-  get: () => props.formData.location?.longitude || 0,
-  set: (value: number) => {
-    if (props.formData.location) {
-      props.formData.location.longitude = value;
-    }
-  },
-});
-
-const onMapClick = (event: any) => {
+const onMapClick = (event: { latlng?: { lat: number; lng: number } }) => {
   if (event.latlng) {
-    locationLatitude.value = parseFloat(event.latlng.lat.toFixed(6));
-    locationLongitude.value = parseFloat(event.latlng.lng.toFixed(6));
+    props.formData.extra.latitude = parseFloat(
+      event.latlng.lat.toFixed(6),
+    );
+    props.formData.extra.longitude = parseFloat(
+      event.latlng.lng.toFixed(6),
+    );
   }
 };
 
-const onMarkerDrag = (latlng: any) => {
+const onMarkerDrag = (latlng: { lat?: number; lng?: number } | [number, number]) => {
   if (latlng) {
-    const lat = typeof latlng.lat === "number" ? latlng.lat : latlng[0];
-    const lng = typeof latlng.lng === "number" ? latlng.lng : latlng[1];
-    locationLatitude.value = parseFloat(lat.toFixed(6));
-    locationLongitude.value = parseFloat(lng.toFixed(6));
+    const lat = Array.isArray(latlng)
+      ? latlng[0]
+      : typeof latlng.lat === "number"
+        ? latlng.lat
+        : undefined;
+    const lng = Array.isArray(latlng)
+      ? latlng[1]
+      : typeof latlng.lng === "number"
+        ? latlng.lng
+        : undefined;
+    if (lat !== undefined && lng !== undefined) {
+      props.formData.extra.latitude = parseFloat(lat.toFixed(6));
+      props.formData.extra.longitude = parseFloat(lng.toFixed(6));
+    }
   }
 };
 
 const addDistance = () => {
-  props.formData.location?.distances.push({
+  props.formData.extra.distances.push({
     landmark: "",
     distance: 0,
     distanceUnit: "متر",
@@ -258,6 +245,6 @@ const addDistance = () => {
 };
 
 const removeDistance = (index: number) => {
-  props.formData.location?.distances.splice(index, 1);
+  props.formData.extra.distances.splice(index, 1);
 };
 </script>

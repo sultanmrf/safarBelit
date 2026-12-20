@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import BookingSummaryCard from "~/components/cards/BookingSummaryCard.vue";
-import type { Hotel } from "~~/types/hotel";
+import type { LegacyHotel } from "~~/types/legacy-hotel";
 import type { HotelFilters } from "~~/types/filter";
 import HotelCardSkeleton from "~/components/skeleton/HotelCardSkeleton.vue";
 import { useCitySeo } from "~/composables/seo/useCitySeo";
@@ -144,7 +144,7 @@ const handleResetFilters = async () => {
   await runSearch();
 };
 
-const mapHotelCard = (hotel: Hotel) => ({
+const mapHotelCard = (hotel: LegacyHotel) => ({
   title: hotel.title ?? hotel.title,
   thumbnail: hotel.thumbnail ?? hotel.thumbnail,
   city: hotel.city ?? hotel.city,

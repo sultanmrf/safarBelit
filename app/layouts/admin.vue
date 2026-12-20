@@ -49,23 +49,9 @@
         <p
           class="px-3 pt-2 pb-1 text-[11px] font-semibold text-white/40 tracking-wide"
         >
-          منوی اصلی
+          مدیریت
         </p>
-        <NuxtLink
-          to="/admin/dashboard"
-          class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
-          active-class="bg-gradient-to-l from-primary to-secondary text-white shadow-lg shadow-primary/30 font-semibold"
-          @click="sidebarOpen = false"
-        >
-          <span
-            class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/10 group-hover:bg-white/20 transition-colors shrink-0"
-          >
-            <UIcon name="i-heroicons-chart-bar-square" class="w-5 h-5" />
-          </span>
-          <span>داشبورد</span>
-        </NuxtLink>
 
-        
         <NuxtLink
           to="/admin/amenity-categories"
           class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
@@ -80,7 +66,7 @@
           <span>مدیریت دسته بندی امکانات</span>
         </NuxtLink>
 
-         <NuxtLink
+        <NuxtLink
           to="/admin/amenities"
           class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
           active-class="bg-gradient-to-l from-primary to-secondary text-white shadow-lg shadow-primary/30 font-semibold"
@@ -94,7 +80,7 @@
           <span>مدیریت امکانات</span>
         </NuxtLink>
 
-         <NuxtLink
+        <NuxtLink
           to="/admin/province"
           class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
           active-class="bg-gradient-to-l from-primary to-secondary text-white shadow-lg shadow-primary/30 font-semibold"
@@ -108,7 +94,7 @@
           <span>مدیریت استان ها</span>
         </NuxtLink>
 
-         <NuxtLink
+        <NuxtLink
           to="/admin/cities"
           class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
           active-class="bg-gradient-to-l from-primary to-secondary text-white shadow-lg shadow-primary/30 font-semibold"
@@ -122,6 +108,7 @@
           <span>مدیریت شهر ها</span>
         </NuxtLink>
 
+        
         <NuxtLink
           to="/admin/hotels"
           class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
@@ -135,111 +122,6 @@
           </span>
           <span>مدیریت هتل‌ها</span>
         </NuxtLink>
-
-        <NuxtLink
-          to="/admin/rooms"
-          class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
-          active-class="bg-gradient-to-l from-primary to-secondary text-white shadow-lg shadow-primary/30 font-semibold"
-          @click="sidebarOpen = false"
-        >
-          <span
-            class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/10 group-hover:bg-white/20 transition-colors shrink-0"
-          >
-            <UIcon name="i-heroicons-home-modern" class="w-5 h-5" />
-          </span>
-          <span>مدیریت اتاق‌ها</span>
-        </NuxtLink>
-
-        <NuxtLink
-          to="/admin/blogs"
-          class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
-          active-class="bg-gradient-to-l from-primary to-secondary text-white shadow-lg shadow-primary/30 font-semibold"
-          @click="sidebarOpen = false"
-        >
-          <span
-            class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/10 group-hover:bg-white/20 transition-colors shrink-0"
-          >
-            <UIcon name="i-heroicons-newspaper" class="w-5 h-5" />
-          </span>
-          <span>مدیریت مقالات</span>
-        </NuxtLink>
-
-        <NuxtLink
-          to="/admin/comments"
-          class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
-          active-class="bg-gradient-to-l from-primary to-secondary text-white shadow-lg shadow-primary/30 font-semibold"
-          @click="sidebarOpen = false"
-        >
-          <span
-            class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/10 group-hover:bg-white/20 transition-colors shrink-0"
-          >
-            <UIcon name="i-heroicons-newspaper" class="w-5 h-5" />
-          </span>
-          <span>مدیریت نظرات</span>
-        </NuxtLink>
-
-        <NuxtLink
-          to="/admin/categories"
-          class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
-          active-class="bg-gradient-to-l from-primary to-secondary text-white shadow-lg shadow-primary/30 font-semibold"
-          @click="sidebarOpen = false"
-        >
-          <span
-            class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/10 group-hover:bg-white/20 transition-colors shrink-0"
-          >
-            <UIcon name="i-heroicons-tag" class="w-5 h-5 text-white" />
-          </span>
-          <span>مدیریت دسته بندی ها</span>
-        </NuxtLink>
-
-        <NuxtLink
-          to="/admin/banners"
-          class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
-          active-class="bg-gradient-to-l from-primary to-secondary text-white shadow-lg shadow-primary/30 font-semibold"
-          @click="sidebarOpen = false"
-        >
-          <span
-            class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/10 group-hover:bg-white/20 transition-colors shrink-0"
-          >
-            <UIcon name="i-heroicons-photo" class="w-5 h-5 text-white" />
-          </span>
-          <span>مدیریت بنر ها</span>
-        </NuxtLink>
-
-        <NuxtLink
-          to="/admin/cities"
-          class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
-          active-class="bg-gradient-to-l from-primary to-secondary text-white shadow-lg shadow-primary/30 font-semibold"
-          @click="sidebarOpen = false"
-        >
-          <span
-            class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/10 group-hover:bg-white/20 transition-colors shrink-0"
-          >
-            <UIcon name="i-heroicons-map-pin" class="w-5 h-5 text-white" />
-          </span>
-          <span>مدیریت شهر و استان ها</span>
-        </NuxtLink>
-
-        <div class="my-4 border-t border-white/10"></div>
-
-        <p
-          class="px-3 pt-2 pb-1 text-[11px] font-semibold text-white/40 tracking-wide"
-        >
-          تنظیمات
-        </p>
-        <button
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-red-500/15 hover:text-red-300 active:scale-[0.98] group"
-        >
-          <span
-            class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/10 group-hover:bg-red-500/25 transition-colors shrink-0"
-          >
-            <UIcon
-              name="i-heroicons-arrow-left-on-rectangle"
-              class="w-5 h-5"
-            />
-          </span>
-          <span>خروج</span>
-        </button>
       </nav>
 
       <!-- Sidebar footer -->

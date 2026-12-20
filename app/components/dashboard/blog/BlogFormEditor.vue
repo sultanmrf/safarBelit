@@ -156,6 +156,7 @@ import {
   STATUS_PUBLISHED,
 } from "~/utils/dashboard/blogOptions";
 import { useBlogForm } from "~/composables/dashboard/blog/useBlogForm";
+import { usePendingImageUploadHandlers } from "~/composables/dashboard/usePendingImageUploadHandlers";
 
 const props = defineProps<{ blog?: Blog | null }>();
 

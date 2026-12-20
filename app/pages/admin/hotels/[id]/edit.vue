@@ -6,28 +6,26 @@
     />
   </div>
 
-  <div v-else-if="!hotel" class="py-24 text-center space-y-4">
+  <div v-else-if="!selectedAdminHotel" class="py-24 text-center space-y-4">
     <p class="text-gray-500">هتل مورد نظر یافت نشد</p>
     <UButton color="neutral" variant="outline" @click="navigateTo('/admin/hotels')">
       بازگشت به لیست هتل‌ها
     </UButton>
   </div>
 
-  <HotelFormEditor v-else :hotel="hotel" />
+  <HotelFormEditor v-else :admin-hotel="selectedAdminHotel" />
 </template>
 
 <script setup lang="ts">
 import HotelFormEditor from "~/components/dashboard/hotel/HotelFormEditor.vue";
-import type { Hotel } from "~~/types/hotel";
+import { useHotel } from "~/composables/dashboard/useHotel";
 
 definePageMeta({ layout: "admin" });
 
 const route = useRoute();
 const id = Number(route.params.id);
 
-const { data: hotels, pending: loading } = await useFetch<Hotel[]>(
-  "/api/dashboard/hotels",
-);
+const { selectedAdminHotel, loading, fetchHotelById } = useHotel();
 
-const hotel = computed(() => hotels.value?.find((h) => h.id === id) ?? null);
+await fetchHotelById(id);
 </script>

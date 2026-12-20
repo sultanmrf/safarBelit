@@ -129,8 +129,8 @@
 
 <script setup lang="ts">
 import type { Room } from "~~/types/room";
-import type { Hotel } from "~~/types/hotel";
 import { ROOM_TYPE_LABELS } from "~~/types/room";
+import { useHotel } from "~/composables/dashboard/useHotel";
 
 definePageMeta({ layout: "admin" });
 
@@ -151,8 +151,8 @@ const columns: TableColumn[] = [
 ];
 
 const toast = useToast();
+const { hotels, fetchHotels: loadHotels } = useHotel();
 const rooms = ref<Room[]>([]);
-const hotels = ref<Hotel[]>([]);
 const loading = ref(false);
 const submitting = ref(false);
 const deletingId = ref<number | null>(null);
@@ -194,12 +194,7 @@ const fetchRooms = async () => {
 };
 
 const fetchHotels = async () => {
-  try {
-    const data = await $fetch<Hotel[]>("/api/dashboard/hotels");
-    hotels.value = data;
-  } catch (error) {
-    console.error("خطا در دریافت هتل‌ها:", error);
-  }
+  await loadHotels();
 };
 
 const openCreateModal = () => {

@@ -1,26 +1,14 @@
 import type { BaseEntity } from "~~/types/base";
 
+/** مدل mock / پنل ادمین قدیمی — مغایر با API v1 در types/hotel/ */
 export type TransportType = "walking" | "car" | "public_transport" | "taxi";
 
-export interface Hotel extends BaseEntity {
-  city: string;
-  stars: number;
-  amenities: HotelFacility[];
-  checkInTime: string;
-  checkOutTime: string;
-  description?: string;
-  isAvailable?: boolean;
-  location?: HotelLocation;
-  foodMenuType?: FoodMenuType;
-  roomCount?: number;
-  floorCount?: number;
-  video?: string;
-  videoPoster?: string;
-  createdAt?: string;
-  updatedAt?: string;
-}
-
-export type FoodMenuType = "انتخابی" | "سلف سرویس" | "بوفه" | "صبحانه" | "بدون غذا";
+export type FoodMenuType =
+  | "انتخابی"
+  | "سلف سرویس"
+  | "بوفه"
+  | "صبحانه"
+  | "بدون غذا";
 
 export interface HotelFacility {
   id: number;
@@ -45,4 +33,19 @@ export interface HotelLocation {
   mapImageUrl?: string;
   mapLink?: string;
   distances: HotelDistance[];
+}
+
+export interface LegacyHotel extends BaseEntity {
+  description: string;
+  stars: number;
+  amenities: HotelFacility[];
+  checkInTime: string;
+  checkOutTime: string;
+  isAvailable?: boolean;
+  location?: HotelLocation;
+  foodMenuType?: FoodMenuType;
+  roomCount?: number;
+  floorCount?: number;
+  video?: string;
+  videoPoster?: string;
 }

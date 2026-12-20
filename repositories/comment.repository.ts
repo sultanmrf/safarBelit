@@ -1,4 +1,4 @@
-import type { Comment } from "~~/types/hotel";
+import type { Comment } from "~~/types/comment";
 
 export const useCommentRepository = () => {
   const getAll = () => {
