@@ -80,12 +80,12 @@
 import type { AdminHotelFormData } from "~~/types/hotel/admin";
 import { HOTEL_STARS } from "~/utils/dashboard/hotelOptions";
 import { useCities } from "~/composables/dashboard/useCities";
-import { useHotelTypes } from "~/composables/dashboard/useHotelTypes";
+import { useActiveHotelTypes } from "~/composables/dashboard/useActiveHotelTypes";
 
 defineProps<{ formData: AdminHotelFormData }>();
 
 const { cities } = useCities();
-const { hotelTypes } = useHotelTypes();
+const { hotelTypes } = useActiveHotelTypes();
 
 const cityOptions = computed(() =>
   cities.value.map((city) => ({ label: city.name, value: city.id })),

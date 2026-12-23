@@ -29,3 +29,4 @@ logs
 # uploads 
 
 ./public/uploads
+/docs-api-laravel

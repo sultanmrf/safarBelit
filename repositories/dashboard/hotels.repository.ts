@@ -12,7 +12,7 @@ function buildAdminParams(
   query: HotelsAdminQuery = {},
 ): HotelsAdminQuery {
   const params: HotelsAdminQuery = {};
-
+debugger;
   const search = query.q?.trim();
   if (search) {
     params.q = search;

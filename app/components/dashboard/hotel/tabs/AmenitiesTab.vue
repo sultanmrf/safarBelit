@@ -2,21 +2,17 @@
   <div class="space-y-4">
     <h3 class="text-base font-semibold">امکانات هتل</h3>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-      <div
-        v-for="amenity in amenities"
-        :key="amenity.id"
-        class="p-3 border border-gray-200 dark:border-gray-800 rounded-lg"
-      >
-        <UCheckbox
-          :model-value="formData.amenityIds.includes(amenity.id)"
-          :label="amenity.name"
-          @update:model-value="
-            (checked) => toggleAmenity(amenity.id, checked === true)
-          "
-        />
-      </div>
-    </div>
+    <UFormField label="انتخاب امکانات" name="amenityIds">
+      <USelectMenu
+        v-model="amenityIds"
+        value-key="value"
+        :items="amenitiesOptions"
+        multiple
+        placeholder="امکانات هتل را انتخاب کنید"
+        :search-input="{ placeholder: 'جستجوی امکان...' }"
+        class="w-full"
+      />
+    </UFormField>
 
     <p
       v-if="amenities.length === 0"
@@ -35,10 +31,21 @@ const props = defineProps<{ formData: AdminHotelFormData }>();
 
 const { amenities } = useHotelAmenityOptions();
 
-const toggleAmenity = (id: number, checked: boolean) => {
-  const current = props.formData.amenityIds;
-  props.formData.amenityIds = checked
-    ? [...new Set([...current, id])]
-    : current.filter((item) => item !== id);
-};
+const amenitiesOptions = computed(() =>
+  amenities.value.map((amenity) => ({
+    label: amenity.name,
+    value: amenity.id,
+  })),
+);
+
+const amenityIds = computed({
+  get: () => props.formData.amenityIds,
+  set: (value: number[] | number | null | undefined) => {
+    if (Array.isArray(value)) {
+      props.formData.amenityIds = value;
+      return;
+    }
+    props.formData.amenityIds = value != null ? [value] : [];
+  },
+});
 </script>

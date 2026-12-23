@@ -112,10 +112,7 @@
     </UCard>
 
     <div v-if="loading" class="flex justify-center items-center py-12">
-      <UIcon
-        name="i-heroicons-arrow-path"
-        class="w-8 h-8 animate-spin text-primary"
-      />
+      <DashboardLoadingDot/>
     </div>
 
     <div v-else-if="!filteredHotels.length" class="py-24 text-center space-y-4">
@@ -152,6 +149,12 @@
 
       <template #city-cell="{ row }">
         {{ row.original.city?.name ?? "-" }}
+      </template>
+
+      <template #hotel_type-cell="{ row }">
+        <span class="text-sm text-gray-700">
+          {{ row.original.hotel_type?.name ?? "—" }}
+        </span>
       </template>
 
       <template #star_rating-cell="{ row }">
@@ -212,6 +215,7 @@ const columns: TableColumn[] = [
   { accessorKey: "name", header: "نام هتل" },
   { accessorKey: "slug", header: "اسلاگ" },
   { accessorKey: "city", header: "شهر" },
+  { accessorKey: "hotel_type", header: "نوع هتل" },
   { accessorKey: "star_rating", header: "ستاره" },
   { accessorKey: "is_active", header: "وضعیت" },
   { accessorKey: "is_published", header: "انتشار" },
