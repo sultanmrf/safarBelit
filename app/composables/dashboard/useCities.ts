@@ -9,13 +9,13 @@ import type {
 import type { MediaResource } from "~~/types/media";
 import { useCitiesRepository } from "~~/repositories/dashboard/cities.repository";
 
-export const useCities = () => {
+export const useCities = (options: { perPage?: number } = {}) => {
   const repository = useCitiesRepository();
 
   const query = reactive<CitiesQuery>({
     q: "",
     page: 1,
-    per_page: 10,
+    per_page: options.perPage ?? 10,
   });
 
   const {

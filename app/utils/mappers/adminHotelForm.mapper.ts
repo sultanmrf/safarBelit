@@ -13,9 +13,9 @@ export function mapAdminHotelToFormData(
   return {
     ...defaults,
     id: admin.id,
-    cityId: admin.city_id,
-    hotelTypeId: admin.hotel_type_id ?? undefined,
-    streetId: admin.street_id ?? undefined,
+    cityId: admin.city_id ?? admin.city?.id,
+    hotelTypeId: admin.hotel_type_id ?? admin.hotel_type?.id ?? undefined,
+    streetId: admin.street_id ?? admin.street?.id ?? undefined,
     name: admin.name,
     slug: admin.slug,
     fullName: admin.full_name ?? "",

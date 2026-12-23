@@ -38,9 +38,9 @@ export interface AdminHotelFormData {
 
 export interface AdminHotel {
   id: number;
-  city_id: number;
-  street_id: number | null;
-  hotel_type_id: number | null;
+  city_id?: number;
+  street_id?: number | null;
+  hotel_type_id?: number | null;
   name: string;
   full_name: string | null;
   slug: string;

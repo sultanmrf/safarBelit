@@ -265,7 +265,10 @@ const filteredHotels = computed<AdminHotel[]>(() => {
   return hotels.value.filter((hotel) => {
     if (name && !hotel.name.toLowerCase().includes(name)) return false;
     if (slug && !hotel.slug.toLowerCase().includes(slug)) return false;
-    if (filterCity.value !== "all" && hotel.city_id !== filterCity.value) {
+    if (
+      filterCity.value !== "all" &&
+      (hotel.city?.id ?? hotel.city_id) !== filterCity.value
+    ) {
       return false;
     }
     if (filterStatus.value === "active" && !hotel.is_active) return false;

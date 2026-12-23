@@ -22,7 +22,35 @@
     </div>
 
     <UCard>
-      <div class="space-y-8">
+      <UTabs
+        v-if="isEditing"
+        v-model="activeTab"
+        :items="tabs"
+        dir="rtl"
+        class="w-full"
+      >
+        <template #content="{ item }">
+          <div class="py-6">
+            <template v-if="item.value === 'info'">
+              <div class="space-y-8">
+                <BasicInfoTab :form-data="formData" />
+                <USeparator />
+                <HotelDetailsTab :form-data="formData" />
+                <USeparator />
+                <LocationTab :form-data="formData" />
+              </div>
+            </template>
+            <MediaTab v-else-if="item.value === 'gallery'" />
+            <HotelRoomsTab v-else-if="item.value === 'rooms'" />
+            <AmenitiesTab
+              v-else-if="item.value === 'amenities'"
+              :form-data="formData"
+            />
+          </div>
+        </template>
+      </UTabs>
+
+      <div v-else class="space-y-8">
         <BasicInfoTab :form-data="formData" />
         <USeparator />
         <HotelDetailsTab :form-data="formData" />
@@ -53,6 +81,7 @@
 </template>
 
 <script setup lang="ts">
+import type { TabsItem } from "@nuxt/ui";
 import type { AdminHotel } from "~~/types/hotel/admin";
 import { useHotelForm } from "~/composables/dashboard/useHotelForm";
 import { useHotel } from "~/composables/dashboard/useHotel";
@@ -60,6 +89,8 @@ import BasicInfoTab from "~/components/dashboard/hotel/tabs/BasicInfoTab.vue";
 import HotelDetailsTab from "~/components/dashboard/hotel/tabs/PricingTab.vue";
 import LocationTab from "~/components/dashboard/hotel/tabs/LocationTab.vue";
 import AmenitiesTab from "~/components/dashboard/hotel/tabs/AmenitiesTab.vue";
+import MediaTab from "~/components/dashboard/hotel/tabs/MediaTab.vue";
+import HotelRoomsTab from "~/components/dashboard/hotel/tabs/HotelRoomsTab.vue";
 
 const props = defineProps<{
   adminHotel?: AdminHotel | null;
@@ -71,6 +102,31 @@ const { formData, isSubmitting, buildPayload } = useHotelForm(
 );
 const { createHotel, updateHotel, mutationError, listError } = useHotel();
 const toast = useToast();
+
+const activeTab = ref("info");
+
+const tabs: TabsItem[] = [
+  {
+    value: "info",
+    label: "اطلاعات هتل",
+    icon: "i-heroicons-information-circle",
+  },
+  {
+    value: "gallery",
+    label: "گالری تصاویر",
+    icon: "i-heroicons-photo",
+  },
+  {
+    value: "rooms",
+    label: "اتاق‌ها",
+    icon: "i-heroicons-home-modern",
+  },
+  {
+    value: "amenities",
+    label: "امکانات",
+    icon: "i-heroicons-sparkles",
+  },
+];
 
 const submit = async () => {
   if (isSubmitting.value) return;

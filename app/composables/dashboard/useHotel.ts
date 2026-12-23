@@ -134,7 +134,7 @@ export const useHotel = () => {
     const source = admin ?? selectedAdminHotel.value;
     const payload = mapAdminHotelFormToHotelPayload({
       ...form,
-      streetId: form.streetId ?? source?.street_id ?? undefined,
+      streetId: form.streetId ?? source?.street_id ?? source?.street?.id ?? undefined,
       isHunt: form.isHunt ?? source?.is_hunt ?? false,
       isPublished: form.isPublished ?? source?.is_published ?? true,
     });

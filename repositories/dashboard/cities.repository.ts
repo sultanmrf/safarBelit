@@ -17,21 +17,26 @@ export const useCitiesRepository = () => {
     `${baseUrl}/${id}/featured-image`;
 
   const getAll = (query: CitiesQuery = {}) => {
+    const params = computed<CitiesQuery>(() => {
+      const result: CitiesQuery = {
+        page: query.page ?? 1,
+        per_page: query.per_page ?? 10,
+      };
+
+      const search = query.q?.trim();
+      if (search) {
+        result.q = search;
+      }
+
+      return result;
+    });
+
     return useAPIFetch<CitiesListResponse>(baseUrl, {
-      key: "admin-cities",
-      query: computed(() => {
-        const params: CitiesQuery = {
-          page: query.page ?? 1,
-          per_page: query.per_page ?? 10,
-        };
-
-        const search = query.q?.trim();
-        if (search) {
-          params.q = search;
-        }
-
-        return params;
-      }),
+      key: computed(
+        () =>
+          `admin-cities-${params.value.page}-${params.value.per_page}-${params.value.q ?? ""}`,
+      ),
+      query: params,
       showLoading: false,
     });
   };
