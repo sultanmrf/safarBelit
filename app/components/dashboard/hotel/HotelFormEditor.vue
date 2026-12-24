@@ -27,10 +27,13 @@
         v-model="activeTab"
         :items="tabs"
         dir="rtl"
-        class="w-full"
+         :ui="{
+          list: 'min-h-[50px] h-[50px] items-stretch',
+          trigger: 'h-full min-h-[42px] px-4',
+        }"
       >
         <template #content="{ item }">
-          <div class="py-6">
+          <div class="pt-5">
             <template v-if="item.value === 'info'">
               <div class="space-y-8">
                 <BasicInfoTab :form-data="formData" />
@@ -38,6 +41,11 @@
                 <HotelDetailsTab :form-data="formData" />
                 <USeparator />
                 <LocationTab :form-data="formData" />
+                <HotelFormInfoActions
+                  :is-editing="isEditing"
+                  :loading="isSubmitting"
+                  @submit="submit"
+                />
               </div>
             </template>
             <MediaTab v-else-if="item.value === 'gallery'" />
@@ -45,6 +53,7 @@
             <AmenitiesTab
               v-else-if="item.value === 'amenities'"
               :form-data="formData"
+              :hotel-id="formData.id"
             />
           </div>
         </template>
@@ -56,26 +65,14 @@
         <HotelDetailsTab :form-data="formData" />
         <USeparator />
         <LocationTab :form-data="formData" />
+        <HotelFormInfoActions
+          :is-editing="isEditing"
+          :loading="isSubmitting"
+          @submit="submit"
+        />
         <USeparator />
-        <AmenitiesTab :form-data="formData" />
+        <AmenitiesTab :form-data="formData" :hotel-id="formData.id" />
       </div>
-
-      <template #footer>
-        <div class="flex items-center justify-end gap-3">
-          <div class="flex gap-3">
-            <UButton
-              color="neutral"
-              variant="outline"
-              @click="navigateTo('/admin/hotels')"
-            >
-              انصراف
-            </UButton>
-            <UButton color="primary" :loading="isSubmitting" @click="submit">
-              {{ isEditing ? "بروزرسانی هتل" : "ثبت هتل" }}
-            </UButton>
-          </div>
-        </div>
-      </template>
     </UCard>
   </div>
 </template>
@@ -85,6 +82,7 @@ import type { TabsItem } from "@nuxt/ui";
 import type { AdminHotel } from "~~/types/hotel/admin";
 import { useHotelForm } from "~/composables/dashboard/useHotelForm";
 import { useHotel } from "~/composables/dashboard/useHotel";
+import HotelFormInfoActions from "~/components/dashboard/hotel/HotelFormInfoActions.vue";
 import BasicInfoTab from "~/components/dashboard/hotel/tabs/BasicInfoTab.vue";
 import HotelDetailsTab from "~/components/dashboard/hotel/tabs/PricingTab.vue";
 import LocationTab from "~/components/dashboard/hotel/tabs/LocationTab.vue";
@@ -166,6 +164,10 @@ const submit = async () => {
   });
 
   isSubmitting.value = false;
-  navigateTo("/admin/hotels");
+
+  debugger;
+  if (!isEditing.value) {
+    navigateTo("/admin/hotels");
+  }
 };
 </script>

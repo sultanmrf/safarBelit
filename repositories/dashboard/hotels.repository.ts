@@ -5,6 +5,10 @@ import type {
   HotelPayload,
   HotelsAdminQuery,
 } from "~~/types/hotel/admin";
+import type {
+  MediaDeleteResponse,
+  MediaMutationResponse,
+} from "~~/types/media";
 
 const ADMIN_HOTELS_PATH = "/admin/hotels";
 
@@ -12,7 +16,7 @@ function buildAdminParams(
   query: HotelsAdminQuery = {},
 ): HotelsAdminQuery {
   const params: HotelsAdminQuery = {};
-debugger;
+
   const search = query.q?.trim();
   if (search) {
     params.q = search;
@@ -45,8 +49,13 @@ debugger;
   return params;
 }
 
+export interface HotelAmenityMutationResponse {
+  data: Record<string, never> | unknown;
+  message: string;
+}
+
 export const useAdminHotelsRepository = () => {
-  const { get, post, put, error } = useHttp();
+  const { get, post, put, del, error } = useHttp();
 
   const list = (query: HotelsAdminQuery = {}) => {
     return get<AdminHotelsListResponse>(ADMIN_HOTELS_PATH, {
@@ -94,6 +103,44 @@ export const useAdminHotelsRepository = () => {
     return put<HotelMutationResponse>(`${ADMIN_HOTELS_PATH}/${id}`, payload);
   };
 
+  const attachAmenity = (hotelId: number, amenityId: number) => {
+    return post<HotelAmenityMutationResponse>(
+      `${ADMIN_HOTELS_PATH}/${hotelId}/amenities/${amenityId}`,
+    );
+  };
+
+  const detachAmenity = (hotelId: number, amenityId: number) => {
+    return del<HotelAmenityMutationResponse>(
+      `${ADMIN_HOTELS_PATH}/${hotelId}/amenities/${amenityId}`,
+    );
+  };
+
+  const hotelFeaturedImagePath = (hotelId: number) =>
+    `${ADMIN_HOTELS_PATH}/${hotelId}/featured-image`;
+
+  const hotelIntroVideoPath = (hotelId: number) =>
+    `${ADMIN_HOTELS_PATH}/${hotelId}/intro-video`;
+
+  const uploadFeaturedImage = (hotelId: number, file: File) => {
+    const body = new FormData();
+    body.append("file", file);
+    return post<MediaMutationResponse>(hotelFeaturedImagePath(hotelId), body);
+  };
+
+  const deleteFeaturedImage = (hotelId: number) => {
+    return del<MediaDeleteResponse>(hotelFeaturedImagePath(hotelId));
+  };
+
+  const uploadIntroVideo = (hotelId: number, file: File) => {
+    const body = new FormData();
+    body.append("file", file);
+    return post<MediaMutationResponse>(hotelIntroVideoPath(hotelId), body);
+  };
+
+  const deleteIntroVideo = (hotelId: number) => {
+    return del<MediaDeleteResponse>(hotelIntroVideoPath(hotelId));
+  };
+
   return {
     list,
     getAll,
@@ -101,6 +148,12 @@ export const useAdminHotelsRepository = () => {
     show,
     create,
     update,
+    attachAmenity,
+    detachAmenity,
+    uploadFeaturedImage,
+    deleteFeaturedImage,
+    uploadIntroVideo,
+    deleteIntroVideo,
     error,
   };
 };

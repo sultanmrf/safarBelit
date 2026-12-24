@@ -11,7 +11,7 @@ import type {
 } from "~~/types/media";
 
 export const useAmentiesRepository = () => {
-  const { post, put, del, error } = useHttp();
+  const { get, post, put, del, error } = useHttp();
 
   const config = useRuntimeConfig();
 
@@ -43,6 +43,23 @@ export const useAmentiesRepository = () => {
         showLoading: false,
       },
     );
+  };
+
+  const list = (query: AmenitiesQuery = {}) => {
+    const params: AmenitiesQuery = {
+      page: query.page ?? 1,
+      per_page: query.per_page ?? 100,
+    };
+
+    const search = query.q?.trim();
+    if (search) {
+      params.q = search;
+    }
+
+    return get<AmenitiesListResponse>(baseUrl, {
+      params,
+      showLoading: false,
+    });
   };
 
   const getById = (id: number) => {
@@ -83,6 +100,7 @@ export const useAmentiesRepository = () => {
 
   return {
     getAll,
+    list,
     getById,
     create,
     update,

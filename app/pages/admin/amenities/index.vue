@@ -45,10 +45,10 @@
       <UTable v-else :data="amenities" :columns="columns" class="w-full">
         <template #image-cell="{ row }">
           <img
-            v-if="row.original.image?.url"
-            :src="row.original.image.url"
+            v-if="row.original.image_url"
+            :src="row.original.image_url"
             :alt="row.original.name"
-            class="w-16 h-16 object-cover rounded"
+            class="w-16 h-16 object-cover rounded "
             loading="lazy"
           />
           <span v-else class="text-sm text-gray-400">بدون تصویر</span>

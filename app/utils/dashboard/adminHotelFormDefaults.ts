@@ -22,6 +22,9 @@ export function createDefaultAdminHotelForm(): AdminHotelFormData {
     isHunt: false,
     isActive: true,
     isPublished: true,
+    amenities: [],
     amenityIds: [],
+    featuredImageUrl: null,
+    introVideoUrl: null,
   };
 }

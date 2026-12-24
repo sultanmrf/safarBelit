@@ -33,7 +33,10 @@ export interface AdminHotelFormData {
   isHunt: boolean;
   isActive: boolean;
   isPublished: boolean;
+  amenities: Amenities[];
   amenityIds: number[];
+  featuredImageUrl: string | null;
+  introVideoUrl: string | null;
 }
 
 export interface AdminHotel {

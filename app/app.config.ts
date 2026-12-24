@@ -293,8 +293,8 @@ export default defineAppConfig({
         },
         overlay: {
           true: {
-            overlay: 'bg-elevated/75'
-          }
+            overlay: "bg-black/50",
+          },
         },
         scrollable: {
           true: {

@@ -33,6 +33,7 @@ export function useHotelForm(
     if (!snapshot.slug) {
       snapshot.slug = generateSlug(snapshot.name);
     }
+    snapshot.amenities = [...formData.value.amenities];
     snapshot.amenityIds = [...formData.value.amenityIds];
     return snapshot;
   };

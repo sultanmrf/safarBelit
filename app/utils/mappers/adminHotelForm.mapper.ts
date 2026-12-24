@@ -8,6 +8,8 @@ import { createDefaultAdminHotelForm } from "~/utils/dashboard/adminHotelFormDef
 export function mapAdminHotelToFormData(
   admin: AdminHotel,
 ): AdminHotelFormData {
+
+  debugger;
   const defaults = createDefaultAdminHotelForm();
 
   return {
@@ -33,7 +35,10 @@ export function mapAdminHotelToFormData(
     isHunt: admin.is_hunt,
     isActive: admin.is_active,
     isPublished: admin.is_published,
+    amenities: [...(admin.amenities ?? [])],
     amenityIds: (admin.amenities ?? []).map((amenity) => amenity.id),
+    featuredImageUrl: admin.featured_image?.url ?? null,
+    introVideoUrl: admin.intro_video?.url ?? null,
   };
 }
 
