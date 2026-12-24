@@ -23,6 +23,8 @@ export interface AdminHotelFormData {
   shortDescription: string;
   starRating: number | undefined;
   address: string;
+  latitude: number | null;
+  longitude: number | null;
   yearBuilt: number | null;
   yearRenovated: number | null;
   floorCount: number | null;
@@ -51,6 +53,8 @@ export interface AdminHotel {
   short_description: string | null;
   star_rating: number | null;
   address: string | null;
+  latitude: number | null;
+  longitude: number | null;
   year_built: number | null;
   year_renovated: number | null;
   floor_count: number | null;
@@ -83,6 +87,8 @@ export interface HotelPayload {
   short_description?: string | null;
   star_rating?: number | null;
   address?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   year_built?: number | null;
   year_renovated?: number | null;
   floor_count?: number | null;

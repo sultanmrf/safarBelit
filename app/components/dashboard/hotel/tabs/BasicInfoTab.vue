@@ -9,7 +9,7 @@
         />
       </UFormField>
 
-      <UFormField label="نام کامل هتل" name="fullName">
+      <UFormField label="نام کامل هتل" name="fullName" required>
         <UInput
           v-model.trim="formData.fullName"
           placeholder="نام کامل هتل را وارد کنید"
@@ -28,7 +28,7 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <UFormField label="نوع هتل" name="hotelTypeId">
+      <UFormField label="نوع هتل" name="hotelTypeId" required>
         <USelect
           v-model="formData.hotelTypeId"
           :items="hotelTypeOptions"

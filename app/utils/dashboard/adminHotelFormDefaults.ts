@@ -12,6 +12,8 @@ export function createDefaultAdminHotelForm(): AdminHotelFormData {
     shortDescription: "",
     starRating: undefined,
     address: "",
+    latitude: null,
+    longitude: null,
     yearBuilt: null,
     yearRenovated: null,
     floorCount: null,

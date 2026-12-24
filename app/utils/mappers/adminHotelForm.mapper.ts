@@ -5,12 +5,33 @@ import type {
 } from "~~/types/hotel/admin";
 import { createDefaultAdminHotelForm } from "~/utils/dashboard/adminHotelFormDefaults";
 
+function normalizeCoordinates(
+  latitude: number | null | undefined,
+  longitude: number | null | undefined,
+): { latitude: number | null; longitude: number | null } {
+  const validLatitude =
+    typeof latitude === "number" &&
+    Number.isFinite(latitude) &&
+    latitude >= -90 &&
+    latitude <= 90;
+  const validLongitude =
+    typeof longitude === "number" &&
+    Number.isFinite(longitude) &&
+    longitude >= -180 &&
+    longitude <= 180;
+
+  if (!validLatitude || !validLongitude) {
+    return { latitude: null, longitude: null };
+  }
+
+  return { latitude, longitude };
+}
+
 export function mapAdminHotelToFormData(
   admin: AdminHotel,
 ): AdminHotelFormData {
-
-  debugger;
   const defaults = createDefaultAdminHotelForm();
+  const coordinates = normalizeCoordinates(admin.latitude, admin.longitude);
 
   return {
     ...defaults,
@@ -25,6 +46,8 @@ export function mapAdminHotelToFormData(
     shortDescription: admin.short_description ?? "",
     starRating: admin.star_rating ?? undefined,
     address: admin.address ?? "",
+    latitude: coordinates.latitude,
+    longitude: coordinates.longitude,
     yearBuilt: admin.year_built,
     yearRenovated: admin.year_renovated,
     floorCount: admin.floor_count,
@@ -56,6 +79,7 @@ export function mapAdminHotelFormToHotelPayload(
   const shortDescription =
     form.shortDescription?.trim() ||
     (form.description ? form.description.slice(0, 500) : null);
+  const coordinates = normalizeCoordinates(form.latitude, form.longitude);
 
   return {
     city_id: form.cityId,
@@ -68,6 +92,8 @@ export function mapAdminHotelFormToHotelPayload(
     short_description: shortDescription || null,
     star_rating: form.starRating && form.starRating > 0 ? form.starRating : null,
     address: form.address || null,
+    latitude: coordinates.latitude,
+    longitude: coordinates.longitude,
     year_built: form.yearBuilt,
     year_renovated: form.yearRenovated,
     floor_count: form.floorCount,
