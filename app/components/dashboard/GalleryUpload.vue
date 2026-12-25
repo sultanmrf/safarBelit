@@ -1,249 +1,229 @@
 <template>
-  <div class="space-y-4">
-    <div
-      v-if="modelValue.length"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-    >
-      <div
-        v-for="(image, index) in modelValue"
-        :key="image"
-        class="relative group"
-      >
-        <img
-          :src="image"
-          :alt="`تصویر ${index + 1}`"
-          class="w-full h-40 object-cover rounded-lg"
-        />
+  <div
+    class="rounded-2xl border border-sky-200 bg-sky-50/60 p-4 sm:p-5"
+  >
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-start">
+      <div class="flex-1 min-w-0">
         <div
-          class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center gap-2"
+          class="relative flex min-h-40 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-sky-300 bg-white/70 px-6 py-10 text-center transition-colors hover:border-sky-500 hover:bg-sky-50"
+          :class="isDragging ? 'border-sky-500 bg-sky-100/80' : ''"
+          @dragover.prevent="isDragging = true"
+          @dragleave.prevent="isDragging = false"
+          @drop.prevent="handleDrop"
+          @click="triggerFileInput"
         >
-          <UButton
-            icon="i-heroicons-arrow-path"
-            color="neutral"
-            size="sm"
-            @click="triggerReplace(index)"
-          >
-            تغییر
-          </UButton>
-          <UButton
-            icon="i-heroicons-trash"
-            color="error"
-            size="sm"
-            @click="removeImage(index)"
-          >
-            حذف
-          </UButton>
-        </div>
-      </div>
-    </div>
+          <input
+            ref="fileInput"
+            type="file"
+            :accept="accept"
+            multiple
+            class="hidden"
+            @change="handleFileChange"
+          />
 
-    <div
-      v-if="uploading.length"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-    >
-      <div
-        v-for="item in uploading"
-        :key="item.name"
-        class="h-40 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg flex flex-col items-center justify-center gap-2 p-3"
-      >
-        <UIcon
-          name="i-heroicons-arrow-path"
-          class="w-8 h-8 text-primary-500 animate-spin"
-        />
-        <p class="text-xs text-gray-500 truncate w-full text-center">
-          {{ item.name }}
+          <div
+            class="flex size-14 items-center justify-center rounded-2xl bg-sky-100 text-sky-600"
+          >
+            <UIcon
+              :name="submitting ? 'i-heroicons-arrow-path' : 'i-heroicons-cloud-arrow-up'"
+              class="size-7"
+              :class="submitting ? 'animate-spin' : ''"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <p class="text-sm font-semibold text-slate-800">
+              عکس‌ها را اینجا بکشید و رها کنید یا برای انتخاب فایل کلیک کنید
+            </p>
+            <p class="text-xs text-slate-500">
+              فرمت‌های مجاز: WebP — حداکثر {{ maxSizeMb.toLocaleString("fa-IR") }} مگابایت برای هر فایل
+            </p>
+            <p class="text-xs text-sky-700">
+              {{ selectedFiles.length.toLocaleString("fa-IR") }} تصویر انتخاب شده
+            </p>
+          </div>
+        </div>
+
+        <p v-if="localError" class="mt-2 text-sm text-red-600">
+          {{ localError }}
         </p>
-      </div>
-    </div>
 
-    <div
-      class="relative border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-6 hover:border-primary-500 transition-colors cursor-pointer"
-      :class="{
-        'border-primary-500 bg-primary-50 dark:bg-primary-950': isDragging,
-      }"
-      @dragover.prevent="isDragging = true"
-      @dragleave.prevent="isDragging = false"
-      @drop.prevent="handleDrop"
-      @click="triggerFileInput"
-    >
-      <input
-        ref="fileInput"
-        type="file"
-        accept="image/jpeg,image/png,image/webp"
-        multiple
-        class="hidden"
-        @change="handleFileChange"
-      />
-      <div class="flex flex-col items-center justify-center gap-3">
-        <UIcon name="i-heroicons-photo" class="w-12 h-12 text-gray-400" />
-        <div class="text-center">
-          <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
-            کلیک کنید یا چند فایل را بکشید
+        <div
+          v-if="previewItems.length"
+          class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4"
+        >
+          <div
+            v-for="(item, index) in previewItems"
+            :key="item.key"
+            class="group relative overflow-hidden rounded-xl border border-slate-200 bg-white"
+          >
+            <img
+              :src="item.url"
+              :alt="item.name"
+              class="h-28 w-full object-cover"
+            />
+            <div
+              class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/75 to-transparent px-2 pb-2 pt-8"
+            >
+              <p class="truncate text-[11px] text-white">{{ item.name }}</p>
+            </div>
+            <UButton
+              icon="i-heroicons-x-mark"
+              color="error"
+              variant="solid"
+              size="xs"
+              class="absolute left-2 top-2 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+              aria-label="حذف تصویر"
+              :disabled="submitting"
+              @click.stop="removeSelected(index)"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="w-full rounded-xl lg:w-72 xl:w-80 lg:shrink-0 py-2"
+      >
+        <div class="space-y-4">
+          <div>
+            <p class="text-sm font-bold text-slate-900">دسته‌بندی عکس‌ها</p>
+            <p class="mt-1 text-xs text-slate-500">
+              برای ثبت، یک دسته‌بندی انتخاب کنید.
+            </p>
+          </div>
+
+          <UFormField label="دسته‌بندی" name="gallery_category_id" required>
+            <USelect
+              v-model="selectedCategoryId"
+              :items="categoryItems"
+              :loading="categoriesLoading"
+              :disabled="submitting"
+              value-key="value"
+              placeholder="انتخاب دسته‌بندی..."
+              class="w-full"
+              size="lg"
+            />
+          </UFormField>
+
+          <p v-if="!categoriesLoading && !categoryItems.length" class="text-xs text-amber-700">
+            دسته‌بندی‌ای ثبت نشده است. ابتدا از مدیریت دسته‌بندی گالری یک دسته ایجاد کنید.
           </p>
-          <p class="text-xs text-gray-500 mt-1">
-            {{ modelValue.length }}/{{ max }} عکس
-          </p>
+
+          <UButton
+            icon="i-heroicons-plus"
+            color="primary"
+            block
+            size="xl"
+            :loading="submitting"
+            :disabled="!canSubmit"
+            @click="submit"
+          >
+            ثبت عکس ها و دسته بندی
+          </UButton>
         </div>
       </div>
     </div>
-
-    <p v-if="error" class="text-sm text-red-500">
-      {{ error }}
-    </p>
   </div>
 </template>
 
 <script setup lang="ts">
+interface CategorySelectItem {
+  label: string;
+  value: number;
+}
+
+interface PreviewItem {
+  key: string;
+  url: string;
+  name: string;
+}
+
 const props = withDefaults(
   defineProps<{
-    modelValue: string[];
-    max?: number;
+    categoryItems: CategorySelectItem[];
+    categoriesLoading?: boolean;
+    submitting?: boolean;
+    maxSizeMb?: number;
+    accept?: string;
   }>(),
-  { max: 100 },
+  {
+    categoriesLoading: false,
+    submitting: false,
+    maxSizeMb: 1,
+    accept: "image/webp",
+  },
 );
 
 const emit = defineEmits<{
-  "update:modelValue": [value: string[]];
+  submit: [payload: { galleryCategoryId: number; files: File[] }];
 }>();
 
-const isDragging = ref(false);
 const fileInput = ref<HTMLInputElement | null>(null);
-const error = ref<string | null>(null);
-const uploading = ref<{ name: string }[]>([]);
-const replaceIndex = ref<number | null>(null);
+const isDragging = ref(false);
+const localError = ref<string | null>(null);
+const selectedFiles = ref<File[]>([]);
+const selectedCategoryId = ref<number | undefined>(undefined);
 
-const sessionUploaded = new Set<string>();
+const allowedTypes = ["image/webp"];
+const maxSizeBytes = computed(() => props.maxSizeMb * 1024 * 1024);
+
+const previewItems = computed<PreviewItem[]>(() =>
+  selectedFiles.value.map((file, index) => ({
+    key: `${file.name}-${file.size}-${file.lastModified}-${index}`,
+    url: URL.createObjectURL(file),
+    name: file.name,
+  })),
+);
+
+watchEffect((onCleanup) => {
+  const urls = previewItems.value.map((item) => item.url);
+  onCleanup(() => {
+    urls.forEach((url) => URL.revokeObjectURL(url));
+  });
+});
+
+const canSubmit = computed(
+  () =>
+    !props.submitting &&
+    !props.categoriesLoading &&
+    selectedCategoryId.value !== undefined &&
+    selectedFiles.value.length > 0,
+);
 
 const triggerFileInput = (): void => {
+  if (props.submitting) return;
   fileInput.value?.click();
 };
 
-const validateFile = (file: File): boolean => {
-  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-  const maxSize = 5 * 1024 * 1024;
-
+const validateFile = (file: File): string | null => {
   if (!allowedTypes.includes(file.type)) {
-    error.value = "فرمت فایل باید JPG، PNG یا WebP باشد";
-    return false;
+    return `فرمت فایل «${file.name}» مجاز نیست. فقط WebP پشتیبانی می‌شود.`;
   }
 
-  if (file.size > maxSize) {
-    error.value = "حجم هر فایل نباید بیشتر از 5MB باشد";
-    return false;
+  if (file.size > maxSizeBytes.value) {
+    return `حجم فایل «${file.name}» بیشتر از ${props.maxSizeMb.toLocaleString("fa-IR")} مگابایت است.`;
   }
 
-  return true;
+  return null;
 };
 
-const uploadOne = async (file: File): Promise<string | null> => {
-  const formData = new FormData();
-  formData.append("file", file);
-  formData.append("folder", "hotels");
+const addFiles = (files: File[]): void => {
+  if (props.submitting || !files.length) return;
 
-  try {
-    const response = await $fetch<{ url: string }>("/api/upload", {
-      method: "POST",
-      body: formData,
-    });
-    sessionUploaded.add(response.url);
-    return response.url;
-  } catch (err) {
-    error.value = "خطا در آپلود فایل";
-    console.error("Upload error:", err);
-    return null;
-  }
-};
+  localError.value = null;
+  const accepted: File[] = [];
 
-const removeFromUploading = (item: { name: string }): void => {
-  const index = uploading.value.indexOf(item);
-  if (index !== -1) {
-    uploading.value.splice(index, 1);
-  }
-};
-
-const uploadFiles = async (files: File[]): Promise<void> => {
-  const validFiles = files.filter((file) => validateFile(file));
-  if (!validFiles.length) {
-    return;
-  }
-
-  const remaining = props.max - props.modelValue.length - uploading.value.length;
-  debugger;
-  if (remaining <= 0) {
-    error.value = `حداکثر ${props.max} عکس مجاز است`;
-    return;
-  }
-
-  const selected = validFiles.slice(0, remaining);
-  const items = selected.map((file) => ({ name: file.name }));
-  uploading.value.push(...items);
-  
-  error.value = null;
-
-  const uploadedUrls: string[] = [];
-  let failed = 0;
-
-  await Promise.all(
-    selected.map(async (file, i) => {
-      const url = await uploadOne(file);
-      if (url) {
-        uploadedUrls.push(url);
-      } else {
-        failed++;
-      }
-      removeFromUploading(items[i]);
-    }),
-  );
-
-  if (uploadedUrls.length) {
-    emit("update:modelValue", [...props.modelValue, ...uploadedUrls]);
-  }
-
-  if (failed) {
-    error.value = `${failed} فایل با خطا مواجه شد`;
-  }
-};
-
-const replaceImage = async (index: number, file: File): Promise<void> => {
-  if (!validateFile(file)) {
-    return;
-  }
-
-  const oldUrl = props.modelValue[index];
-  const item = { name: file.name };
-  uploading.value.push(item);
-  error.value = null;
-
-  const url = await uploadOne(file);
-  removeFromUploading(item);
-
-  if (url) {
-    const list = [...props.modelValue];
-    list[index] = url;
-    emit("update:modelValue", list);
-
-    if (oldUrl && sessionUploaded.has(oldUrl)) {
-      try {
-        await $fetch("/api/upload", { method: "DELETE", body: { url: oldUrl } });
-      } catch {
-        console.error("Failed to delete old image:", oldUrl);
-      }
+  for (const file of files) {
+    const validationError = validateFile(file);
+    if (validationError) {
+      localError.value = validationError;
+      continue;
     }
+    accepted.push(file);
   }
-};
 
-const removeImage = async (index: number): Promise<void> => {
-  const url = props.modelValue[index];
-  const list = [...props.modelValue];
-  list.splice(index, 1);
-  emit("update:modelValue", list);
-
-  if (url && sessionUploaded.has(url)) {
-    try {
-      await $fetch("/api/upload", { method: "DELETE", body: { url } });
-    } catch {
-      console.error("Failed to delete image:", url);
-    }
+  if (accepted.length) {
+    selectedFiles.value = [...selectedFiles.value, ...accepted];
   }
 };
 
@@ -251,28 +231,58 @@ const handleFileChange = (event: Event): void => {
   const target = event.target as HTMLInputElement;
   const files = Array.from(target.files ?? []);
   target.value = "";
-
-  if (replaceIndex.value !== null) {
-    const index = replaceIndex.value;
-    replaceIndex.value = null;
-    if (files[0]) {
-      replaceImage(index, files[0]);
-    }
-  } else {
-    uploadFiles(files);
-  }
+  addFiles(files);
 };
 
 const handleDrop = (event: DragEvent): void => {
   isDragging.value = false;
+  if (props.submitting) return;
   const files = Array.from(event.dataTransfer?.files ?? []);
-  if (files.length) {
-    uploadFiles(files);
+  addFiles(files);
+};
+
+const removeSelected = (index: number): void => {
+  if (props.submitting) return;
+  const next = [...selectedFiles.value];
+  next.splice(index, 1);
+  selectedFiles.value = next;
+};
+
+const submit = (): void => {
+  localError.value = null;
+
+  if (selectedCategoryId.value === undefined) {
+    localError.value = "انتخاب دسته‌بندی الزامی است.";
+    return;
+  }
+
+  if (!selectedFiles.value.length) {
+    localError.value = "حداقل یک تصویر انتخاب کنید.";
+    return;
+  }
+
+  const invalid = selectedFiles.value.map(validateFile).find(Boolean);
+
+  if (invalid) {
+    localError.value = invalid;
+    return;
+  }
+
+  emit("submit", {
+    galleryCategoryId: selectedCategoryId.value,
+    files: [...selectedFiles.value],
+  });
+};
+
+const reset = (): void => {
+  selectedFiles.value = [];
+  selectedCategoryId.value = undefined;
+  localError.value = null;
+  isDragging.value = false;
+  if (fileInput.value) {
+    fileInput.value.value = "";
   }
 };
 
-const triggerReplace = (index: number): void => {
-  replaceIndex.value = index;
-  triggerFileInput();
-};
+defineExpose({ reset });
 </script>

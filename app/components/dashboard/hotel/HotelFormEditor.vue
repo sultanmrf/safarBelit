@@ -48,7 +48,10 @@
                 />
               </div>
             </template>
-            <MediaTab v-else-if="item.value === 'gallery'" />
+            <MediaTab
+              v-else-if="item.value === 'gallery'"
+              :hotel-id="formData.id"
+            />
             <HotelRoomsTab v-else-if="item.value === 'rooms'" />
             <AmenitiesTab
               v-else-if="item.value === 'amenities'"

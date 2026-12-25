@@ -123,6 +123,20 @@
         </NuxtLink>
 
         <NuxtLink
+          to="/admin/gallery-categories"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
+          active-class="bg-gradient-to-l from-primary to-secondary text-white shadow-lg shadow-primary/30 font-semibold"
+          @click="sidebarOpen = false"
+        >
+          <span
+            class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/10 group-hover:bg-white/20 transition-colors shrink-0"
+          >
+            <UIcon name="i-heroicons-folder-open" class="w-5 h-5" />
+          </span>
+          <span>مدیریت دسته بندی گالری</span>
+        </NuxtLink>
+
+        <NuxtLink
           to="/admin/typeResidence"
           class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/10 active:scale-[0.98] group text-sm"
           active-class="bg-gradient-to-l from-primary to-secondary text-white shadow-lg shadow-primary/30 font-semibold"

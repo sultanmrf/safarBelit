@@ -27,7 +27,7 @@
       </UFormField>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
       <UFormField label="نوع هتل" name="hotelTypeId" required>
         <USelect
           v-model="formData.hotelTypeId"
@@ -42,6 +42,15 @@
           v-model="formData.cityId"
           :items="cityOptions"
           placeholder="شهر را انتخاب کنید"
+          class="w-full"
+        />
+      </UFormField>
+
+         <UFormField label="خیابان" name="streetId" required>
+        <USelect
+          v-model="formData.streetId"
+          :items="streetOptions"
+          placeholder="خیابان را انتخاب کنید"
           class="w-full"
         />
       </UFormField>
@@ -81,14 +90,20 @@ import type { AdminHotelFormData } from "~~/types/hotel/admin";
 import { HOTEL_STARS } from "~/utils/dashboard/hotelOptions";
 import { useCities } from "~/composables/dashboard/useCities";
 import { useActiveHotelTypes } from "~/composables/dashboard/useActiveHotelTypes";
+import { useStreets } from "~/composables/dashboard/useStreets";
 
 defineProps<{ formData: AdminHotelFormData }>();
 
 const { cities } = useCities();
 const { hotelTypes } = useActiveHotelTypes();
+const {streets} = useStreets();
 
 const cityOptions = computed(() =>
   cities.value.map((city) => ({ label: city.name, value: city.id })),
+);
+
+const streetOptions = computed(() =>
+  streets.value.map((street) => ({ label: street.name, value: street.id })),
 );
 
 const hotelTypeOptions = computed(() =>

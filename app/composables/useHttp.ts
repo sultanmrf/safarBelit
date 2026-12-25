@@ -79,6 +79,13 @@ export function useHttp() {
       body,
     });
 
+  const patch = <T>(url: string, body?: unknown, options: HttpOptions = {}) =>
+    request<T>(url, {
+      ...options,
+      method: "PATCH",
+      body,
+    });
+
   const del = <T>(url: string, options: HttpOptions = {}) =>
     request<T>(url, {
       ...options,
@@ -90,6 +97,7 @@ export function useHttp() {
     get,
     post,
     put,
+    patch,
     del,
   };
 };
