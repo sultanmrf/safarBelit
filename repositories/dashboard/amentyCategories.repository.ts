@@ -14,7 +14,7 @@ export const useAmenityCategoriesRepository = () => {
 
   const getAll = (query: AmenityCategoriesQuery = {}) => {
     return useAPIFetch<AmenityCategoriesListResponse>(
-      `${config.public.apiBase}/admin/amenity-categories`,
+      `/admin/amenity-categories`,
       {
         key: "amenity-categories",
         query: computed(() => {
@@ -38,7 +38,7 @@ export const useAmenityCategoriesRepository = () => {
 
   const getById = (id: number) => {
     return useAPIFetch<AmenityCategoryResponse>(
-      `${config.public.apiBase}/admin/amenity-categories/${id}`,
+      `/admin/amenity-categories/${id}`,
       {
         key: `amenity-category-${id}`,
         showLoading: false,
@@ -48,21 +48,21 @@ export const useAmenityCategoriesRepository = () => {
 
   const create = (payload: AmenityCategoryPayload) => {
     return post<AmenityCategoryMutationResponse>(
-      `${config.public.apiBase}/admin/amenity-categories`,
+      `/admin/amenity-categories`,
       payload,
     );
   };
 
   const update = (id: number, payload: AmenityCategoryPayload) => {
     return put<AmenityCategoryMutationResponse>(
-      `${config.public.apiBase}/admin/amenity-categories/${id}`,
+      `/admin/amenity-categories/${id}`,
       payload,
     );
   };
 
   const remove = (id: number) => {
     return del<AmenityCategoryMutationResponse>(
-      `${config.public.apiBase}/admin/amenity-categories/${id}`,
+      `/admin/amenity-categories/${id}`,
     );
   };
 

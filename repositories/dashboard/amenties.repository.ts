@@ -15,7 +15,7 @@ export const useAmentiesRepository = () => {
 
   const config = useRuntimeConfig();
 
-  const baseUrl = `${config.public.apiBase}/admin/amenities`;
+  const baseUrl = `/admin/amenities`;
 
   const imageUrl = (id: number) => `${baseUrl}/${id}/image`;
 

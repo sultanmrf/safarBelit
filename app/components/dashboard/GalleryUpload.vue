@@ -84,7 +84,7 @@
       <div
         class="w-full rounded-xl lg:w-72 xl:w-80 lg:shrink-0 py-2"
       >
-        <div class="space-y-4">
+        <div class="space-y-7">
           <div>
             <p class="text-sm font-bold text-slate-900">دسته‌بندی عکس‌ها</p>
             <p class="mt-1 text-xs text-slate-500">
