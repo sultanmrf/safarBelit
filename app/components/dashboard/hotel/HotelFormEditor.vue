@@ -52,7 +52,10 @@
               v-else-if="item.value === 'gallery'"
               :hotel-id="formData.id"
             />
-            <HotelRoomsTab v-else-if="item.value === 'rooms'" />
+            <HotelRoomsTab
+              v-else-if="item.value === 'rooms'"
+              :hotel-id="formData.id"
+            />
             <AmenitiesTab
               v-else-if="item.value === 'amenities'"
               :form-data="formData"
@@ -104,7 +107,16 @@ const { formData, isSubmitting, buildPayload } = useHotelForm(
 const { createHotel, updateHotel, mutationError, listError } = useHotel();
 const toast = useToast();
 
-const activeTab = ref("info");
+const route = useRoute();
+
+const allowedTabs = ["info", "gallery", "rooms", "amenities"] as const;
+const initialTab = route.query.tab;
+const activeTab = ref(
+  typeof initialTab === "string" &&
+    (allowedTabs as readonly string[]).includes(initialTab)
+    ? initialTab
+    : "info",
+);
 
 const tabs: TabsItem[] = [
   {
