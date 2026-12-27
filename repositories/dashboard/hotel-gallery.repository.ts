@@ -3,6 +3,8 @@ import type {
   GalleryMediaListResponse,
   GalleryMediaResponse,
   GalleryMediaUploadResponse,
+  GalleryReorderItem,
+  GalleryReorderResponse,
 } from "~~/types/hotel-gallery";
 
 const hotelGalleryMediaPath = (hotelId: number) =>
@@ -12,7 +14,15 @@ const hotelGalleryMediaItemPath = (hotelId: number, mediaId: number) =>
   `${hotelGalleryMediaPath(hotelId)}/${mediaId}`;
 
 export const useHotelGalleryRepository = () => {
-  const { get, post, patch, del, error } = useHttp();
+  const { get, post, put, patch, del, error } = useHttp();
+
+  const reorder = (hotelId: number, media: GalleryReorderItem[]) => {
+    return put<GalleryReorderResponse>(
+      `${hotelGalleryMediaPath(hotelId)}/order`,
+      { media },
+      { showLoading: false },
+    );
+  };
 
   const list = (hotelId: number, page = 1) => {
     return get<GalleryMediaListResponse>(hotelGalleryMediaPath(hotelId), {
@@ -25,14 +35,10 @@ export const useHotelGalleryRepository = () => {
     hotelId: number,
     galleryCategoryId: number,
     files: File[],
-    sortOrder: 1,
   ) => {
-    
     const body = new FormData();
-    debugger;
 
     body.append("gallery_category_id", String(galleryCategoryId));
-    body.append("sort_order", String(sortOrder));
 
     files.forEach((file) => {
       body.append("files[]", file);
@@ -90,6 +96,7 @@ export const useHotelGalleryRepository = () => {
 
   return {
     list,
+    reorder,
     uploadImages,
     uploadSingleImage,
     detach,

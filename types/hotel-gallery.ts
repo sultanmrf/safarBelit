@@ -32,3 +32,13 @@ export interface GalleryMediaDeleteResponse {
   data: Record<string, never> | unknown[];
   message: string;
 }
+
+export interface GalleryReorderItem {
+  id: number;
+  sort_order: number;
+}
+
+export interface GalleryReorderResponse {
+  data: GalleryMedia[];
+  message: string;
+}
