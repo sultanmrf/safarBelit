@@ -75,11 +75,11 @@
             <UButton
               icon="i-heroicons-magnifying-glass"
               size="sm"
-              color="success"
+              color="info"
               variant="soft"
               aria-label="تنظیم SEO"
               @click="navigateTo(`/admin/province/${row.original.id}/seo`)"
-            />
+            >تنظیم سئو</UButton>
             <UButton
               icon="i-heroicons-trash"
               size="sm"

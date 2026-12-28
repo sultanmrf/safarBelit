@@ -156,7 +156,7 @@ const formatHint = computed(() => {
   if (types.includes("image/png")) labels.push("PNG");
   if (types.includes("image/webp")) labels.push("WebP");
   if (types.includes("image/gif")) labels.push("GIF");
-  if (types.includes("image/gif")) labels.push("SVG");
+  if (types.includes("image/xml")) labels.push("SVG");
   return labels.join("، ");
 });
 

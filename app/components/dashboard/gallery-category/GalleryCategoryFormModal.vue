@@ -33,7 +33,6 @@
           >
             <UInput
               v-model="slug"
-              dir="ltr"
               placeholder="room-view"
               class="w-full"
             />
@@ -49,7 +48,7 @@
               type="number"
               min="0"
               max="65535"
-              dir="ltr"
+              dir="ltr
               placeholder="0"
               class="w-full"
             />

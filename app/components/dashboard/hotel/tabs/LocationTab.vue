@@ -61,7 +61,6 @@
             max="90"
             placeholder="مثال: 35.6892"
             class="w-full"
-            dir="ltr"
           />
         </UFormField>
 
@@ -78,7 +77,6 @@
             max="180"
             placeholder="مثال: 51.3890"
             class="w-full"
-            dir="ltr"
           />
         </UFormField>
       </div>
@@ -150,7 +148,6 @@
               :loading="isUploadingVideoPoster"
               :disabled="!canUploadVideoPoster"
               :disabled-hint="videoPosterDisabledHint"
-              :max-size-bytes="hotelIntroVideoPosterMaxBytes"
               preview-height-class="h-58"
               :upload-file="uploadIntroVideoPosterFile"
               :remove-file="removeIntroVideoPosterFile"
@@ -265,7 +262,6 @@ const videoPosterDisabledHint = computed(() => {
 });
 
 const hotelIntroVideoMaxBytes = 20 * 1024 * 1024;
-const hotelIntroVideoPosterMaxBytes = 4 * 1024 * 1024;
 const hotelIntroVideoMimeTypes = ["video/mp4", "video/webm", "video/ogg"];
 
 const getMutationMessage = (): string =>
@@ -301,9 +297,9 @@ const removeFeaturedFile = async (): Promise<boolean> => {
   const id = hotelId.value;
   if (!id) return false;
 
-  const ok = await removeFeaturedImage(id);
+  const res = await removeFeaturedImage(id);
 
-  if (!ok) {
+  if (!res) {
     toast.add({
       title: "خطا",
       description: getMutationMessage(),
@@ -355,9 +351,9 @@ const removeIntroVideoFile = async (): Promise<boolean> => {
   const id = hotelId.value;
   if (!id) return false;
 
-  const ok = await removeIntroVideo(id);
+  const res = await removeIntroVideo(id);
 
-  if (!ok) {
+  if (!res) {
     toast.add({
       title: "خطا",
       description: getMutationMessage(),
@@ -410,9 +406,9 @@ const removeIntroVideoPosterFile = async (): Promise<boolean> => {
   const id = hotelId.value;
   if (!id) return false;
 
-  const ok = await removeIntroVideoPoster(id);
+  const res = await removeIntroVideoPoster(id);
 
-  if (!ok) {
+  if (!res) {
     toast.add({
       title: "خطا",
       description: getMutationMessage(),

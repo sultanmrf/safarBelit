@@ -110,7 +110,6 @@
             label="تصویر OG"
             preview-height-class="aspect-[16/9] min-h-30 md:h-[21.2rem] w-full"
             :max-size-bytes="1 * 1024 * 1024"
-            :allowed-mime-types="ogMimeTypes"
             :loading="ogImageLoading"
             :upload-file="ogUploadFile"
             :remove-file="ogRemoveFile"
@@ -191,6 +190,4 @@ withDefaults(
     ogImageLoading: false,
   },
 );
-
-const ogMimeTypes = ["image/jpeg", "image/png", "image/webp"];
 </script>

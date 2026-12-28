@@ -50,14 +50,14 @@
         </UButton>
       </div>
 
-      <div v-else-if="!filteredCategories.length" class="py-16 text-center space-y-3">
+      <div v-else-if="!categories.length" class="py-16 text-center space-y-3">
         <UIcon name="i-heroicons-inbox" class="size-12 mx-auto text-gray-300" />
         <p class="text-gray-500">
           {{ search.trim() ? "دسته‌بندی‌ای یافت نشد" : "دسته‌بندی گالری ثبت نشده است" }}
         </p>
       </div>
 
-      <UTable v-else :data="filteredCategories" :columns="columns" class="w-full">
+      <UTable v-else :data="categories" :columns="columns" class="w-full">
         <template #name-cell="{ row }">
           <span class="font-medium text-gray-900">{{ row.original.name }}</span>
         </template>

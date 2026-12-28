@@ -166,7 +166,6 @@
             <UInput
               v-model.number="homepageSortOrder"
               type="number"
-              dir="ltr"
               placeholder="0"
               class="w-full"
               size="lg"
@@ -177,7 +176,6 @@
             <UInput
               v-model.number="blogSortOrder"
               type="number"
-              dir="ltr"
               placeholder="0"
               class="w-full"
               size="lg"

@@ -77,7 +77,7 @@
             </UFormField>
 
             <UFormField label="ترتیب" class="sm:col-span-2">
-              <UInput v-model.number="plan.sort_order" type="number" min="0" dir="ltr" class="w-full" />
+              <UInput v-model.number="plan.sort_order" type="number" min="0" class="w-full" />
             </UFormField>
 
             <UFormField label="قیمت پایه" class="sm:col-span-3">
@@ -320,7 +320,7 @@ const submitRoom = handleSubmit(async (values) => {
       icon: "i-heroicons-check-circle",
     });
     await navigateTo(
-      `/admin/hotels/${props.hotelId}/rooms/${result.id}/edit`,
+      `/admin/hotels/${props.hotelId}/roomsedit?tab=rooms`,
     );
     return;
   }
@@ -352,6 +352,9 @@ const submitRoom = handleSubmit(async (values) => {
     color: "success",
     icon: "i-heroicons-check-circle",
   });
+  await navigateTo(
+      `/admin/hotels/${props.hotelId}/edit?tab=rooms`,
+    );
 });
 
 </script>

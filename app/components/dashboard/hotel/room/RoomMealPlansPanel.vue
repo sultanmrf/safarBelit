@@ -90,12 +90,12 @@
           <UButton
             icon="i-heroicons-power"
             size="sm"
-            :color="row.original.is_active ? 'warning' : 'success'"
+            color="info"
             variant="soft"
             aria-label="تغییر وضعیت"
             :loading="togglingId === row.original.id"
             @click="toggleActive(row.original)"
-          />
+          >تغییر وضعیت</UButton>
           <UButton
             icon="i-heroicons-trash"
             size="sm"
@@ -266,7 +266,6 @@ const { value: sortOrder, errorMessage: sortOrderError } =
 const { value: isActive } = useField<boolean>("is_active");
 
 const formTypeItems = computed(() => {
-  debugger;
   if (editingPlan.value) {
     return allTypeItems.value.filter(
       (item) =>

@@ -76,8 +76,6 @@
           :loading="isSubmitting"
           @submit="submit"
         />
-        <USeparator />
-        <AmenitiesTab :form-data="formData" :hotel-id="formData.id" />
       </div>
     </UCard>
   </div>
@@ -179,8 +177,7 @@ const submit = async () => {
   });
 
   isSubmitting.value = false;
-
-  debugger;
+debugger;
   if (!isEditing.value) {
     navigateTo("/admin/hotels");
   }
