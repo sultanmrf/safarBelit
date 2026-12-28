@@ -141,12 +141,11 @@
               :error="basePriceError"
             >
               <UInput
-                v-model.number="basePrice"
-                type="number"
-                min="0"
+                :model-value="formatNumber(basePrice)"
                 dir="ltr"
-                placeholder="مثلاً ۵۰۰۰۰۰"
+                placeholder="مثلاً 500,000"
                 class="w-full"
+                @update:model-value="basePrice = parseFormattedNumber($event)"
               />
             </UFormField>
 
@@ -267,6 +266,7 @@ const { value: sortOrder, errorMessage: sortOrderError } =
 const { value: isActive } = useField<boolean>("is_active");
 
 const formTypeItems = computed(() => {
+  debugger;
   if (editingPlan.value) {
     return allTypeItems.value.filter(
       (item) =>

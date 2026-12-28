@@ -81,22 +81,22 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <UFormField label="قیمت اصلی (تومان)" name="price">
           <UInput
-            v-model.number="formData.price"
-            type="number"
-            min="0"
-            placeholder="500000"
+            :model-value="formatNumber(formData.price)"
+            placeholder="500,000"
             required
             class="w-full"
+            @update:model-value="formData.price = parseFormattedNumber($event) ?? 0"
           />
         </UFormField>
 
         <UFormField label="قیمت با تخفیف (تومان)" name="discountedPrice">
           <UInput
-            v-model.number="formData.discountedPrice"
-            type="number"
-            min="0"
-            placeholder="450000"
+            :model-value="formatNumber(formData.discountedPrice)"
+            placeholder="450,000"
             class="w-full"
+            @update:model-value="
+              formData.discountedPrice = parseFormattedNumber($event) ?? undefined
+            "
           />
         </UFormField>
       </div>

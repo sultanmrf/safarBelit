@@ -85,7 +85,7 @@
 
           <template #capacity-cell="{ row }">
             <span class="text-sm text-gray-700" dir="ltr">
-              {{ row.original.base_capacity }}+{{
+              ظرفیت {{ row.original.base_capacity }} نفر +{{
                 row.original.extra_capacity
               }}
             </span>
@@ -121,12 +121,12 @@
               <UButton
                 icon="i-heroicons-power"
                 size="sm"
-                :color="row.original.is_active ? 'warning' : 'success'"
+                color="info"
                 variant="soft"
                 aria-label="تغییر وضعیت"
                 :loading="togglingId === row.original.id"
                 @click="toggleRoomActive(row.original)"
-              />
+              >تغییر وضعیت</UButton>
               <UButton
                 icon="i-heroicons-trash"
                 size="sm"

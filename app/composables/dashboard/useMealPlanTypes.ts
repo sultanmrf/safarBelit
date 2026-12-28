@@ -5,7 +5,7 @@ export const useMealPlanTypes = () => {
   const repository = useMealPlanTypesRepository();
 
   const { data, pending, error: fetchError, refresh } = repository.getAll();
-
+debugger;
   const options = computed<MealPlanTypeOption[]>(() => data.value?.data ?? []);
 
   const optionItems = computed(() =>

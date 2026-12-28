@@ -1,28 +1,5 @@
 import * as yup from "yup";
 
-const mealPlanItemSchema = yup.object({
-  meal_plan_type: yup
-    .string()
-    .trim()
-    .required("نوع پلن غذایی الزامی است"),
-  base_price: yup
-    .number()
-    .nullable()
-    .transform((value, originalValue) =>
-      originalValue === "" || originalValue === null ? null : value,
-    )
-    .typeError("قیمت پایه باید عدد باشد")
-    .integer("قیمت پایه باید عدد صحیح باشد")
-    .min(0, "قیمت پایه نمی‌تواند منفی باشد")
-    .optional(),
-  is_active: yup.boolean().optional(),
-  sort_order: yup
-    .number()
-    .integer("ترتیب باید عدد صحیح باشد")
-    .min(0, "ترتیب نمی‌تواند کمتر از صفر باشد")
-    .optional(),
-});
-
 const roomBaseFields = {
   name: yup
     .string()
@@ -69,15 +46,7 @@ const roomBaseFields = {
     .default(0),
 };
 
-export const adminHotelRoomCreateSchema = yup.object({
-  ...roomBaseFields,
-  createMealPlans: yup
-    .array()
-    .of(mealPlanItemSchema)
-    .min(1, "حداقل یک پلن غذایی برای اتاق جدید لازم است")
-    .max(20, "حداکثر ۲۰ پلن در زمان ایجاد مجاز است")
-    .required("حداقل یک پلن غذایی الزامی است"),
-});
+export const adminHotelRoomCreateSchema = yup.object(roomBaseFields);
 
 export const adminHotelRoomUpdateSchema = yup.object(roomBaseFields);
 
