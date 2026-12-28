@@ -127,8 +127,8 @@
           />
         </UFormField>
 
-        <div class="grid grid-cols-2 gap-10">
-           <UFormField label="ویدیوی معرفی" name="introVideo">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <UFormField label="ویدیوی معرفی" name="introVideo">
             <VideoUpload
               v-model="formData.introVideoUrl"
               label="ویدیوی معرفی هتل"
@@ -141,20 +141,21 @@
               :upload-file="uploadIntroVideoFile"
               :remove-file="removeIntroVideoFile"
             />
-        </UFormField>
+          </UFormField>
 
-         <UFormField label="پوستر ویدیو" name="featuredImage">
-          <ImageUpload
-            v-model="formData.featuredImageUrl"
-            label="پوستر ویدیو"
-            :loading="isUploadingImage"
-            :disabled="!canUploadMedia"
-            disabled-hint="پس از ثبت هتل، پوستر ویدیو فعال می‌شود"
-            preview-height-class="h-58"
-            :upload-file="uploadFeaturedFile"
-            :remove-file="removeFeaturedFile"
-          />
-        </UFormField>
+          <UFormField label="پوستر ویدیو" name="introVideoPoster">
+            <ImageUpload
+              v-model="formData.introVideoPosterUrl"
+              label="پوستر ویدیوی معرفی"
+              :loading="isUploadingVideoPoster"
+              :disabled="!canUploadVideoPoster"
+              :disabled-hint="videoPosterDisabledHint"
+              :max-size-bytes="hotelIntroVideoPosterMaxBytes"
+              preview-height-class="h-58"
+              :upload-file="uploadIntroVideoPosterFile"
+              :remove-file="removeIntroVideoPosterFile"
+            />
+          </UFormField>
         </div>
       </div>
     </div>
@@ -174,11 +175,14 @@ const toast = useToast();
 const {
   isUploadingImage,
   isUploadingVideo,
+  isUploadingVideoPoster,
   mutationError,
   uploadFeaturedImage,
   removeFeaturedImage,
   uploadIntroVideo,
   removeIntroVideo,
+  uploadIntroVideoPoster,
+  removeIntroVideoPoster,
 } = useHotelPresentationMedia();
 
 const defaultCenter: [number, number] = [35.6892, 51.389];
@@ -240,9 +244,28 @@ const onMapClick = (event: { latlng: { lat: number; lng: number } }) => {
 
 const hotelId = computed(() => props.formData.id);
 
-const canUploadMedia = computed(() => typeof hotelId.value === "number" && hotelId.value > 0);
+const canUploadMedia = computed(
+  () => typeof hotelId.value === "number" && hotelId.value > 0,
+);
 
-const hotelIntroVideoMaxBytes = 100 * 1024 * 1024;
+const hasIntroVideo = computed(() => !!props.formData.introVideoUrl?.trim());
+
+const canUploadVideoPoster = computed(
+  () => canUploadMedia.value && hasIntroVideo.value,
+);
+
+const videoPosterDisabledHint = computed(() => {
+  if (!canUploadMedia.value) {
+    return "پس از ثبت هتل، بارگذاری پوستر فعال می‌شود";
+  }
+  if (!hasIntroVideo.value) {
+    return "ابتدا ویدیوی معرفی را بارگذاری کنید";
+  }
+  return undefined;
+});
+
+const hotelIntroVideoMaxBytes = 20 * 1024 * 1024;
+const hotelIntroVideoPosterMaxBytes = 4 * 1024 * 1024;
 const hotelIntroVideoMimeTypes = ["video/mp4", "video/webm", "video/ogg"];
 
 const getMutationMessage = (): string =>
@@ -316,6 +339,8 @@ const uploadIntroVideoFile = async (file: File): Promise<string | null> => {
     return null;
   }
 
+  props.formData.introVideoPosterUrl = null;
+
   toast.add({
     title: "موفقیت",
     description: "ویدیوی معرفی با موفقیت بارگذاری شد.",
@@ -342,9 +367,64 @@ const removeIntroVideoFile = async (): Promise<boolean> => {
     return false;
   }
 
+  props.formData.introVideoUrl = null;
+  props.formData.introVideoPosterUrl = null;
+
   toast.add({
     title: "موفقیت",
     description: "ویدیوی معرفی حذف شد.",
+    color: "success",
+    icon: "i-heroicons-check-circle",
+  });
+
+  return true;
+};
+
+const uploadIntroVideoPosterFile = async (file: File): Promise<string | null> => {
+  const id = hotelId.value;
+  if (!id || !hasIntroVideo.value) return null;
+
+  const media = await uploadIntroVideoPoster(id, file);
+
+  if (!media) {
+    toast.add({
+      title: "خطا",
+      description: getMutationMessage(),
+      color: "error",
+      icon: "i-heroicons-x-circle",
+    });
+    return null;
+  }
+
+  toast.add({
+    title: "موفقیت",
+    description: "پوستر ویدیو با موفقیت بارگذاری شد.",
+    color: "success",
+    icon: "i-heroicons-check-circle",
+  });
+
+  return media.url;
+};
+
+const removeIntroVideoPosterFile = async (): Promise<boolean> => {
+  const id = hotelId.value;
+  if (!id) return false;
+
+  const ok = await removeIntroVideoPoster(id);
+
+  if (!ok) {
+    toast.add({
+      title: "خطا",
+      description: getMutationMessage(),
+      color: "error",
+      icon: "i-heroicons-x-circle",
+    });
+    return false;
+  }
+
+  toast.add({
+    title: "موفقیت",
+    description: "پوستر ویدیو حذف شد.",
     color: "success",
     icon: "i-heroicons-check-circle",
   });

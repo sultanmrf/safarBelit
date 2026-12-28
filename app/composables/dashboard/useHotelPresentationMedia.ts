@@ -18,6 +18,7 @@ export const useHotelPresentationMedia = () => {
   const repository = useAdminHotelsRepository();
   const isUploadingImage = ref(false);
   const isUploadingVideo = ref(false);
+  const isUploadingVideoPoster = ref(false);
 
   const mutationError = computed(() =>
     readMutationMessage(repository.error.value),
@@ -57,13 +58,33 @@ export const useHotelPresentationMedia = () => {
     return !!result;
   };
 
+  const uploadIntroVideoPoster = async (
+    hotelId: number,
+    file: File,
+  ): Promise<MediaResource | null> => {
+    isUploadingVideoPoster.value = true;
+    const result = await repository.uploadIntroVideoPoster(hotelId, file);
+    isUploadingVideoPoster.value = false;
+    return result?.data ?? null;
+  };
+
+  const removeIntroVideoPoster = async (hotelId: number): Promise<boolean> => {
+    isUploadingVideoPoster.value = true;
+    const result = await repository.deleteIntroVideoPoster(hotelId);
+    isUploadingVideoPoster.value = false;
+    return !!result;
+  };
+
   return {
     isUploadingImage,
     isUploadingVideo,
+    isUploadingVideoPoster,
     mutationError,
     uploadFeaturedImage,
     removeFeaturedImage,
     uploadIntroVideo,
     removeIntroVideo,
+    uploadIntroVideoPoster,
+    removeIntroVideoPoster,
   };
 };
