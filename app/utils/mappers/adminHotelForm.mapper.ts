@@ -62,6 +62,7 @@ export function mapAdminHotelToFormData(
     amenityIds: (admin.amenities ?? []).map((amenity) => amenity.id),
     featuredImageUrl: admin.featured_image?.url ?? null,
     introVideoUrl: admin.intro_video?.url ?? null,
+    introVideoPosterUrl: admin.intro_video_poster?.url ?? null,
   };
 }
 

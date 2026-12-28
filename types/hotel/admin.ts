@@ -39,6 +39,7 @@ export interface AdminHotelFormData {
   amenityIds: number[];
   featuredImageUrl: string | null;
   introVideoUrl: string | null;
+  introVideoPosterUrl: string | null;
 }
 
 export interface AdminHotel {
@@ -71,6 +72,7 @@ export interface AdminHotel {
   street?: HotelStreetEmbed | null;
   featured_image?: MediaResource | null;
   intro_video?: MediaResource | null;
+  intro_video_poster?: MediaResource | null;
   amenities?: Amenities[];
   created_at: string;
   updated_at: string;

@@ -28,5 +28,6 @@ export function createDefaultAdminHotelForm(): AdminHotelFormData {
     amenityIds: [],
     featuredImageUrl: null,
     introVideoUrl: null,
+    introVideoPosterUrl: null,
   };
 }

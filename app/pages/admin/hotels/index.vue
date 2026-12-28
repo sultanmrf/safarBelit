@@ -184,13 +184,24 @@
       </template>
 
       <template #actions-cell="{ row }">
-        <UButton
-          icon="i-heroicons-pencil"
-          size="sm"
-          color="neutral"
-          variant="soft"
-          @click="navigateTo(`/admin/hotels/${row.original.id}/edit`)"
-        />
+        <div class="flex flex-wrap gap-2">
+          <UButton
+            icon="i-heroicons-pencil"
+            size="sm"
+            color="neutral"
+            variant="soft"
+            aria-label="ویرایش"
+            @click="navigateTo(`/admin/hotels/${row.original.id}/edit`)"
+          />
+          <UButton
+            icon="i-heroicons-magnifying-glass"
+            size="sm"
+            color="success"
+            variant="soft"
+            aria-label="تنظیم SEO"
+            @click="navigateTo(`/admin/hotels/${row.original.id}/seo`)"
+          />
+        </div>
       </template>
     </UTable>
 

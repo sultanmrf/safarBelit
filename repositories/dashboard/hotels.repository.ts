@@ -121,6 +121,9 @@ export const useAdminHotelsRepository = () => {
   const hotelIntroVideoPath = (hotelId: number) =>
     `${ADMIN_HOTELS_PATH}/${hotelId}/intro-video`;
 
+  const hotelIntroVideoPosterPath = (hotelId: number) =>
+    `${ADMIN_HOTELS_PATH}/${hotelId}/intro-video-poster`;
+
   const uploadFeaturedImage = (hotelId: number, file: File) => {
     const body = new FormData();
     body.append("file", file);
@@ -141,6 +144,16 @@ export const useAdminHotelsRepository = () => {
     return del<MediaDeleteResponse>(hotelIntroVideoPath(hotelId));
   };
 
+  const uploadIntroVideoPoster = (hotelId: number, file: File) => {
+    const body = new FormData();
+    body.append("file", file);
+    return post<MediaMutationResponse>(hotelIntroVideoPosterPath(hotelId), body);
+  };
+
+  const deleteIntroVideoPoster = (hotelId: number) => {
+    return del<MediaDeleteResponse>(hotelIntroVideoPosterPath(hotelId));
+  };
+
   return {
     list,
     getAll,
@@ -154,6 +167,8 @@ export const useAdminHotelsRepository = () => {
     deleteFeaturedImage,
     uploadIntroVideo,
     deleteIntroVideo,
+    uploadIntroVideoPoster,
+    deleteIntroVideoPoster,
     error,
   };
 };
