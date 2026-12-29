@@ -17,7 +17,7 @@
         <UPagination v-if="hotelMeta && hotelMeta.last_page > 1" v-model:page="hotelPage" :total="hotelMeta.total" :items-per-page="hotelMeta.per_page" :disabled="hotelLoading" />
         <div v-if="hotelId" class="flex flex-wrap gap-2">
           <UButton :to="`/admin/hotels/${hotelId}/edit`" variant="outline" color="neutral">ویرایش هتل</UButton>
-          <UButton :to="`/admin/hotels/${hotelId}/policies`" variant="soft">قوانین هتل</UButton>
+          <UButton :to="`/admin/hotels/${hotelId}/edit?tab=policies`" variant="soft">قوانین هتل</UButton>
           <UButton :to="`/admin/hotels/${hotelId}/child-age-ranges`" variant="soft">بازه‌های سنی کودک</UButton>
         </div>
         <UFormField v-if="hotelId" label="اتاق">

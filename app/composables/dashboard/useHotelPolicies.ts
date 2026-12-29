@@ -2,7 +2,7 @@ import type { HotelPolicy, HotelPolicyPayload } from "~~/types/hotel/admin-polic
 import type { PaginationMeta } from "~~/types/common/pagination";
 import { useHotelPoliciesRepository } from "~~/repositories/dashboard/hotel-policies.repository";
 
-export const useHotelPolicies = (hotelId: number) => {
+export const useHotelPolicies = (hotelId: MaybeRefOrGetter<number | undefined>) => {
   const repository = useHotelPoliciesRepository();
   const items = ref<HotelPolicy[]>([]);
   const meta = ref<PaginationMeta | null>(null);
@@ -10,6 +10,10 @@ export const useHotelPolicies = (hotelId: number) => {
   const loading = ref(false);
   const isSubmitting = ref(false);
   const listError = ref<string | null>(null);
+  const resolvedHotelId = computed(() => {
+    const id = toValue(hotelId);
+    return typeof id === "number" && Number.isSafeInteger(id) && id > 0 ? id : null;
+  });
   const mutationError = computed(() => {
     const error = repository.error.value;
     if (typeof error === "string") return error;
@@ -23,10 +27,17 @@ export const useHotelPolicies = (hotelId: number) => {
   });
 
   const fetchItems = async () => {
-    if (!Number.isSafeInteger(hotelId) || hotelId <= 0 || loading.value) return;
+    const currentHotelId = resolvedHotelId.value;
+    if (!currentHotelId) {
+      items.value = [];
+      meta.value = null;
+      listError.value = null;
+      return;
+    }
+    if (loading.value) return;
     loading.value = true;
     listError.value = null;
-    const result = await repository.list(hotelId, page.value);
+    const result = await repository.list(currentHotelId, page.value);
     if (result) {
       items.value = result.data;
       meta.value = result.meta;
@@ -40,12 +51,13 @@ export const useHotelPolicies = (hotelId: number) => {
   };
 
   const saveItem = async (id: number | null, payload: HotelPolicyPayload) => {
-    if (isSubmitting.value || loading.value || !Number.isSafeInteger(hotelId) || hotelId <= 0) return false;
+    const currentHotelId = resolvedHotelId.value;
+    if (isSubmitting.value || loading.value || !currentHotelId) return false;
     isSubmitting.value = true;
     try {
       const result = id === null
-        ? await repository.create(hotelId, payload)
-        : await repository.update(hotelId, id, payload);
+        ? await repository.create(currentHotelId, payload)
+        : await repository.update(currentHotelId, id, payload);
       if (!result?.data) return false;
       await fetchItems();
       return true;
@@ -55,10 +67,11 @@ export const useHotelPolicies = (hotelId: number) => {
   };
 
   const deleteItem = async (id: number) => {
-    if (isSubmitting.value || loading.value || !Number.isSafeInteger(hotelId) || hotelId <= 0) return false;
+    const currentHotelId = resolvedHotelId.value;
+    if (isSubmitting.value || loading.value || !currentHotelId) return false;
     isSubmitting.value = true;
     try {
-      const result = await repository.destroy(hotelId, id);
+      const result = await repository.destroy(currentHotelId, id);
       if (!result) return false;
       await fetchItems();
       return true;
@@ -67,7 +80,11 @@ export const useHotelPolicies = (hotelId: number) => {
     }
   };
 
-  watch(page, fetchItems, { immediate: true });
+  watch(
+    () => [resolvedHotelId.value, page.value] as const,
+    fetchItems,
+    { immediate: true },
+  );
 
   return { items, meta, page, loading, isSubmitting, listError, mutationError, fetchItems, saveItem, deleteItem };
 };
