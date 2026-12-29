@@ -48,7 +48,7 @@
               type="number"
               min="0"
               max="65535"
-              dir="ltr
+              dir="ltr"
               placeholder="0"
               class="w-full"
             />
