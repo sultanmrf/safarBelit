@@ -1,5 +1,6 @@
 export type {
   HotelCityEmbed,
+  HotelFoodMenuType,
   HotelGalleryCategory,
   HotelGalleryMedia,
   HotelPriceBasis,
@@ -27,10 +28,7 @@ export type {
 
 export type {
   AdminHotel,
-  AdminHotelFormAmenity,
   AdminHotelFormData,
-  AdminHotelFormExtraFields,
-  AdminHotelFormTransportType,
   AdminHotelResponse,
   AdminHotelsListResponse,
   HotelMutationResponse,

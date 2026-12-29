@@ -52,6 +52,15 @@
             class="w-full"
           />
         </UFormField>
+
+        <UFormField label="منوی غذایی" name="foodMenu">
+          <USelect
+            v-model="formData.foodMenu"
+            :items="HOTEL_FOOD_MENU_OPTIONS"
+            placeholder="منوی غذایی را انتخاب کنید"
+            class="w-full"
+          />
+        </UFormField>
       </div>
     </div>
 
@@ -67,6 +76,7 @@
 
 <script setup lang="ts">
 import type { AdminHotelFormData } from "~~/types/hotel/admin";
+import { HOTEL_FOOD_MENU_OPTIONS } from "~/utils/dashboard/hotelOptions";
 
 defineProps<{ formData: AdminHotelFormData }>();
 </script>

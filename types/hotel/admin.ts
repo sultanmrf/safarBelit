@@ -6,6 +6,7 @@ import type {
 import type { MediaResource } from "../media";
 import type {
   HotelCityEmbed,
+  HotelFoodMenuType,
   HotelProvinceEmbed,
   HotelStreetEmbed,
   HotelTypeEmbed,
@@ -21,6 +22,7 @@ export interface AdminHotelFormData {
   fullName: string;
   description: string;
   shortDescription: string;
+  foodMenu: HotelFoodMenuType | undefined;
   starRating: number | undefined;
   address: string;
   latitude: number | null;
@@ -52,6 +54,7 @@ export interface AdminHotel {
   slug: string;
   description: string | null;
   short_description: string | null;
+  food_menu?: string | null;
   star_rating: number | null;
   address: string | null;
   latitude: number | null;
@@ -87,6 +90,7 @@ export interface HotelPayload {
   full_name?: string | null;
   description?: string | null;
   short_description?: string | null;
+  food_menu?: HotelFoodMenuType | null;
   star_rating?: number | null;
   address?: string | null;
   latitude?: number | null;

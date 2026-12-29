@@ -4,6 +4,7 @@ import type {
   HotelPayload,
 } from "~~/types/hotel/admin";
 import { createDefaultAdminHotelForm } from "~/utils/dashboard/adminHotelFormDefaults";
+import { isHotelFoodMenuType } from "~/utils/dashboard/hotelOptions";
 
 function normalizeCoordinates(
   latitude: number | null | undefined,
@@ -44,6 +45,7 @@ export function mapAdminHotelToFormData(
     fullName: admin.full_name ?? "",
     description: admin.description ?? "",
     shortDescription: admin.short_description ?? "",
+    foodMenu: isHotelFoodMenuType(admin.food_menu) ? admin.food_menu : undefined,
     starRating: admin.star_rating ?? undefined,
     address: admin.address ?? "",
     latitude: coordinates.latitude,
@@ -91,6 +93,7 @@ export function mapAdminHotelFormToHotelPayload(
     full_name: form.fullName.trim() || null,
     description: form.description || null,
     short_description: shortDescription || null,
+    food_menu: form.foodMenu ?? null,
     star_rating: form.starRating && form.starRating > 0 ? form.starRating : null,
     address: form.address || null,
     latitude: coordinates.latitude,

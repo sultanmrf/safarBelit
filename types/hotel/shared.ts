@@ -29,6 +29,12 @@ export interface HotelStreetEmbed {
 
 export type HotelPriceBasis = "base_price" | "stay_average";
 
+export type HotelFoodMenuType =
+  | "بدون غذا"
+  | "صبحانه"
+  | "سلف سرویس"
+  | "بوفه";
+
 export interface RoomMealPlan {
   id: number;
   meal_plan_type: string;

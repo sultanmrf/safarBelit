@@ -77,6 +77,7 @@ export interface HotelDetail {
   slug: string;
   description: string | null;
   short_description: string | null;
+  food_menu?: string | null;
   star_rating: number | null;
   address: string | null;
   year_built: number | null;

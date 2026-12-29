@@ -10,6 +10,7 @@ export function createDefaultAdminHotelForm(): AdminHotelFormData {
     fullName: "",
     description: "",
     shortDescription: "",
+    foodMenu: undefined,
     starRating: undefined,
     address: "",
     latitude: null,
