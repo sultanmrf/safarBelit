@@ -80,7 +80,7 @@
 
     <UModal v-model:open="formOpen" :dismissible="!busy" :title="editingId === null ? 'ایجاد بنر' : 'ویرایش بنر'">
       <template #body>
-        <form class="space-y-5" @submit.prevent="onSubmit">
+        <form id="banner-form-modal" class="space-y-5" @submit.prevent="onSubmit">
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <UFormField label="عنوان" name="title" required :error="titleError">
               <UInput v-model="title" class="w-full" :disabled="busy" />
@@ -92,12 +92,68 @@
               <UInput v-model="linkUrl" dir="ltr" placeholder="https://..." class="w-full" :disabled="busy" />
             </UFormField>
             <UFormField label="شروع نمایش (اختیاری)" name="starts_at" :error="startsAtError">
-              <UInput v-model="startsAt" dir="ltr" placeholder="2027-01-01T00:00:00+03:30" class="w-full" :disabled="busy" />
+              <div class="relative">
+                <UiDatePicker
+                  v-model="startsAtDate"
+                  custom-input="#banner-starts-at-input"
+                  append-to="#banner-form-modal"
+                />
+                <UInput
+                  id="banner-starts-at-input"
+                  :model-value="formatShamsiDate(startsAtDate)"
+                  dir="ltr"
+                  placeholder="انتخاب تاریخ شمسی"
+                  readonly
+                  class="w-full"
+                >
+                  <template #trailing>
+                    <UButton
+                      v-if="startsAtDate"
+                      type="button"
+                      icon="i-heroicons-x-mark"
+                      color="neutral"
+                      variant="link"
+                      size="xs"
+                      aria-label="پاک کردن تاریخ شروع"
+                      :disabled="busy"
+                      @click.stop="startsAtDate = ''"
+                    />
+                  </template>
+                </UInput>
+              </div>
             </UFormField>
             <UFormField label="پایان نمایش (اختیاری)" name="ends_at" :error="endsAtError">
-              <UInput v-model="endsAt" dir="ltr" placeholder="2027-01-02T00:00:00+03:30" class="w-full" :disabled="busy" />
+              <div class="relative">
+                <UiDatePicker
+                  v-model="endsAtDate"
+                  custom-input="#banner-ends-at-input"
+                  append-to="#banner-form-modal"
+                  :min="startsAtDate || undefined"
+                />
+                <UInput
+                  id="banner-ends-at-input"
+                  :model-value="formatShamsiDate(endsAtDate)"
+                  dir="ltr"
+                  placeholder="انتخاب تاریخ شمسی"
+                  readonly
+                  class="w-full"
+                >
+                  <template #trailing>
+                    <UButton
+                      v-if="endsAtDate"
+                      type="button"
+                      icon="i-heroicons-x-mark"
+                      color="neutral"
+                      variant="link"
+                      size="xs"
+                      aria-label="پاک کردن تاریخ پایان"
+                      :disabled="busy"
+                      @click.stop="endsAtDate = ''"
+                    />
+                  </template>
+                </UInput>
+              </div>
             </UFormField>
-            <p class="text-xs text-gray-500 sm:col-span-2">زمان‌ها به میلادی همراه با اختلاف ساعت یا Z وارد شوند. لحظه پایان در بازه نمایش محسوب نمی‌شود.</p>
             <UFormField label="ترتیب نمایش" name="sort_order" required :error="sortOrderError">
               <UInput v-model.number="sortOrder" type="number" min="0" dir="ltr" class="w-full" :disabled="busy" />
             </UFormField>
@@ -113,8 +169,7 @@
               :label="title"
               :loading="isUploadingImage"
               :disabled="editingId === null || busy"
-              :allowed-mime-types="['image/jpeg', 'image/png', 'image/webp']"
-              :max-size-bytes="4 * 1024 * 1024"
+              :allowed-mime-types="['image/webp']"
               :upload-file="handleUploadImage"
               :remove-file="handleRemoveImage"
             />
@@ -182,6 +237,20 @@ const { value: placement, errorMessage: placementError } = useField<string>("pla
 const { value: linkUrl, errorMessage: linkError } = useField<string | null>("link_url");
 const { value: startsAt, errorMessage: startsAtError } = useField<string | null>("starts_at");
 const { value: endsAt, errorMessage: endsAtError } = useField<string | null>("ends_at");
+
+const startsAtDate = computed<string>({
+  get: () => toGregorianDate(startsAt.value),
+  set: (value) => {
+    startsAt.value = toStartOfDayIso(value);
+  },
+});
+
+const endsAtDate = computed<string>({
+  get: () => toGregorianDate(endsAt.value),
+  set: (value) => {
+    endsAt.value = toEndOfDayIso(value);
+  },
+});
 const { value: sortOrder, errorMessage: sortOrderError } = useField<number>("sort_order");
 const { value: isActive } = useField<boolean>("is_active");
 

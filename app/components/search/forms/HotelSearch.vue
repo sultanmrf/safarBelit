@@ -22,24 +22,6 @@ const listIcons = {
   iconUsers: "/images/icons/tedad-nafar.webp",
 };
 
-const formatDisplayDate = (date: string | undefined) => {
-  if (!date) return "";
-
-  if (date.includes("/")) return date;
-
-  try {
-    const gDate = new Date(date);
-    return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      numberingSystem: "latn",
-    }).format(gDate);
-  } catch (e) {
-    return date;
-  }
-};
-
 const overlay = useOverlayManager();
 
 const isVisible = computed({
@@ -66,12 +48,11 @@ const isVisible = computed({
         <UiDatePicker v-model="checkin" custom-input=".input-checkin" />
 
         <UiInputsSearchField
-          :model-value="formatDisplayDate(checkin)"
+          :model-value="formatShamsiDate(checkin)"
           placeholder="تاریخ ورود"
           :error="checkinError"
           input-class="input-checkin"
           readonly
-          @update:model-value="checkin = $event"
         >
           <template #icon>
             <NuxtImg :src="listIcons.iconDateIn" class="w-4 h-4.75" />
@@ -84,9 +65,8 @@ const isVisible = computed({
           placeholder="تاریخ خروج"
           input-class="input-checkout"
           :error="checkoutError"
-          :model-value="formatDisplayDate(checkout)"
+          :model-value="formatShamsiDate(checkout)"
           readonly
-          @update:model-value="checkout = $event"
         >
           <template #icon>
             <NuxtImg :src="listIcons.iconDateOut" class="w-4 h-4.75" />

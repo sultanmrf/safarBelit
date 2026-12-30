@@ -22,24 +22,6 @@ const listIcons = {
   iconUsers: "/images/icons/tedad-nafar.webp",
 };
 
-const formatDisplayDate = (date: string | undefined) => {
-  if (!date) return "";
-
-  if (date.includes("/")) return date;
-
-  try {
-    const gDate = new Date(date);
-    return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      numberingSystem: "latn",
-    }).format(gDate);
-  } catch (e) {
-    return date;
-  }
-};
-
 const overlay = useOverlayManager();
 
 const isVisible = computed({
@@ -64,31 +46,29 @@ const isVisible = computed({
     <div class="form-section-hotel__date grid grid-cols-2 gap-3">
       <div class="form-section-hotel__date__in">
         <UiInputsSearchField
-          :model-value="formatDisplayDate(checkin)"
+          :model-value="formatShamsiDate(checkin)"
           placeholder="تاریخ ورود"
           :error="checkinError"
-          input-class="input-villa-checkin"
+          input-class="input-panel-villa-checkin"
           readonly
-          @update:model-value="checkin = $event"
         >
           <template #icon>
             <NuxtImg :src="listIcons.iconDateIn" class="w-4 h-4.75" />
           </template>
         </UiInputsSearchField>
 
-        <UiDatePicker v-model="checkin" custom-input=".input-villa-checkin" />
+        <UiDatePicker v-model="checkin" custom-input=".input-panel-villa-checkin" />
       </div>
 
       <div class="form-section-hotel__date__out">
-        <UiDatePicker v-model="checkout" custom-input=".input-villa-checkout" />
+        <UiDatePicker v-model="checkout" custom-input=".input-panel-villa-checkout" />
 
         <UiInputsSearchField
           placeholder="تاریخ خروج"
-          input-class="input-villa-checkout"
+          input-class="input-panel-villa-checkout"
           :error="checkoutError"
-          :model-value="formatDisplayDate(checkout)"
+          :model-value="formatShamsiDate(checkout)"
           readonly
-          @update:model-value="checkout = $event"
         >
           <template #icon>
             <NuxtImg :src="listIcons.iconDateOut" class="w-4 h-4.75" />

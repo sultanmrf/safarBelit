@@ -101,24 +101,6 @@ const tabs = [
     active: "shadow-gray-1 !text-dark border-b-2 border-white",
   },
 ];
-
-const formatDisplayDate = (date: string | undefined) => {
-  if (!date) return "";
-
-  if (date.includes("/")) return date;
-
-  try {
-    const gDate = new Date(date);
-    return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      numberingSystem: "latn",
-    }).format(gDate);
-  } catch (e) {
-    return date;
-  }
-};
 </script>
 
 <template>
@@ -160,9 +142,8 @@ const formatDisplayDate = (date: string | undefined) => {
             <div class="md:col-span-2">
               <UiDatePicker v-model="hotelCheckin" custom-input=".input-hotel-checkin" />
 
-              <UiInputsSearchField :model-value="formatDisplayDate(hotelCheckin)" placeholder="تاریخ ورود"
-                :error="hotelCheckinError" input-class="input-hotel-checkin" readonly
-                @update:model-value="hotelCheckin = $event">
+              <UiInputsSearchField :model-value="formatShamsiDate(hotelCheckin)" placeholder="تاریخ ورود"
+                :error="hotelCheckinError" input-class="input-hotel-checkin" readonly>
                 <template #icon>
                   <NuxtImg :src="listIcons.iconDateIn" class="w-4 h-4.75" />
                 </template>
@@ -172,9 +153,8 @@ const formatDisplayDate = (date: string | undefined) => {
             <div class="md:col-span-2">
               <UiDatePicker v-model="hotelCheckout" custom-input=".input-hotel-checkout" />
 
-              <UiInputsSearchField :model-value="formatDisplayDate(hotelCheckout)" placeholder="تاریخ خروج"
-                input-class="input-hotel-checkout" :error="hotelCheckoutError" readonly
-                @update:model-value="hotelCheckout = $event">
+              <UiInputsSearchField :model-value="formatShamsiDate(hotelCheckout)" placeholder="تاریخ خروج"
+                input-class="input-hotel-checkout" :error="hotelCheckoutError" readonly>
                 <template #icon>
                   <NuxtImg :src="listIcons.iconDateOut" class="w-4 h-4.75" />
                 </template>
@@ -245,9 +225,8 @@ const formatDisplayDate = (date: string | undefined) => {
             <div class="md:col-span-2">
               <UiDatePicker v-model="tourCheckin" custom-input=".input-tour-checkin" />
 
-              <UiInputsSearchField :model-value="formatDisplayDate(tourCheckin)" placeholder="تاریخ ورود"
-                :error="tourCheckinError" input-class="input-tour-checkin" readonly
-                @update:model-value="tourCheckin = $event">
+              <UiInputsSearchField :model-value="formatShamsiDate(tourCheckin)" placeholder="تاریخ ورود"
+                :error="tourCheckinError" input-class="input-tour-checkin" readonly>
                 <template #icon>
                   <NuxtImg :src="listIcons.iconDateIn" class="w-4 h-4.75" />
                 </template>
@@ -257,9 +236,8 @@ const formatDisplayDate = (date: string | undefined) => {
             <div class="md:col-span-2">
               <UiDatePicker v-model="tourCheckout" custom-input=".input-tour-checkout" />
 
-              <UiInputsSearchField :model-value="formatDisplayDate(tourCheckout)" placeholder="تاریخ خروج"
-                input-class="input-tour-checkout" :error="tourCheckoutError" readonly
-                @update:model-value="tourCheckout = $event">
+              <UiInputsSearchField :model-value="formatShamsiDate(tourCheckout)" placeholder="تاریخ خروج"
+                input-class="input-tour-checkout" :error="tourCheckoutError" readonly>
                 <template #icon>
                   <NuxtImg :src="listIcons.iconDateOut" class="w-4 h-4.75" />
                 </template>
@@ -315,9 +293,8 @@ const formatDisplayDate = (date: string | undefined) => {
             <div class="md:col-span-2">
               <UiDatePicker v-model="villaCheckin" custom-input=".input-villa-checkin" />
 
-              <UiInputsSearchField :model-value="formatDisplayDate(villaCheckin)" placeholder="تاریخ ورود"
-                :error="villaCheckinError" input-class="input-villa-checkin" readonly
-                @update:model-value="villaCheckin = $event">
+              <UiInputsSearchField :model-value="formatShamsiDate(villaCheckin)" placeholder="تاریخ ورود"
+                :error="villaCheckinError" input-class="input-villa-checkin" readonly>
                 <template #icon>
                   <NuxtImg :src="listIcons.iconVillaDateIn" class="w-4 h-4.75" />
                 </template>
@@ -327,9 +304,8 @@ const formatDisplayDate = (date: string | undefined) => {
             <div class="md:col-span-2">
               <UiDatePicker v-model="villaCheckout" custom-input=".input-villa-checkout" />
 
-              <UiInputsSearchField :model-value="formatDisplayDate(villaCheckout)" placeholder="تاریخ خروج"
-                input-class="input-villa-checkout" :error="villaCheckoutError" readonly
-                @update:model-value="villaCheckout = $event">
+              <UiInputsSearchField :model-value="formatShamsiDate(villaCheckout)" placeholder="تاریخ خروج"
+                input-class="input-villa-checkout" :error="villaCheckoutError" readonly>
                 <template #icon>
                   <NuxtImg :src="listIcons.iconVillaDateOut" class="w-4 h-4.75" />
                 </template>

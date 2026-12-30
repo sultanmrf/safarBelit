@@ -11,11 +11,13 @@ export function useTourSearchForm() {
   });
 
   const { value: cityOrigin, errorMessage: cityOriginError } =
-    useField("cityOrigin");
+    useField<string>("cityOrigin");
   const { value: cityDestination, errorMessage: cityDestinationError } =
-    useField("cityDestination");
-  const { value: checkin, errorMessage: checkinError } = useField("checkin");
-  const { value: checkout, errorMessage: checkoutError } = useField("checkout");
+    useField<string>("cityDestination");
+  const { value: checkin, errorMessage: checkinError } =
+    useField<string>("checkin");
+  const { value: checkout, errorMessage: checkoutError } =
+    useField<string>("checkout");
   const { value: guests, errorMessage: guestsError } = useField<number>(
     "guests",
     undefined,

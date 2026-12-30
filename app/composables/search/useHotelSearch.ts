@@ -10,9 +10,11 @@ export function useHotelSearchForm() {
     validateOnChange: true,
   });
 
-  const { value: city, errorMessage: cityError } = useField("city");
-  const { value: checkin, errorMessage: checkinError } = useField("checkin");
-  const { value: checkout, errorMessage: checkoutError } = useField("checkout");
+  const { value: city, errorMessage: cityError } = useField<string>("city");
+  const { value: checkin, errorMessage: checkinError } =
+    useField<string>("checkin");
+  const { value: checkout, errorMessage: checkoutError } =
+    useField<string>("checkout");
   const { value: guests, errorMessage: guestsError } = useField<number>(
     "guests",
     undefined,

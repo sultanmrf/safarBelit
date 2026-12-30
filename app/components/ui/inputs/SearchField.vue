@@ -8,6 +8,7 @@ interface Props {
   modelValue?: string | number | null;
   inputClass?: string;
   disabled?: boolean;
+  readonly?: boolean;
   error?: string;
   options?: string[];
 
@@ -15,7 +16,7 @@ interface Props {
 const props = defineProps<Props>();
 
 const emit = defineEmits<{
-  (e: "update:modelValue", value: string | number | null): void;
+  (e: "update:modelValue", value: string | number | null | undefined): void;
 }>();
 
 const model = computed({
@@ -80,6 +81,7 @@ let errorClass = "border border-red-600 placeholder:text-[12px]";
         v-model="model"
         :placeholder="placeholder"
         :disabled="disabled"
+        :readonly="readonly"
         :class="[
           'h-14 w-full text-xs rounded-xl px-3',
           'bg-[#F9FAFC]',
