@@ -27,6 +27,12 @@ export const useAdminBannersRepository = () => {
   const show = (bannerId: number) =>
     get<AdminBannerResponse>(bannerPath(bannerId), { showLoading: false });
 
+  const getById = (bannerId: number) =>
+    useAPIFetch<AdminBannerResponse>(bannerPath(bannerId), {
+      key: `admin-banner-${bannerId}`,
+      showLoading: false,
+    });
+
   const create = (payload: AdminBannerPayload) =>
     post<AdminBannerResponse>(BANNERS_PATH, payload);
 
@@ -51,6 +57,7 @@ export const useAdminBannersRepository = () => {
   return {
     getAll,
     show,
+    getById,
     create,
     update,
     patchBanner,
