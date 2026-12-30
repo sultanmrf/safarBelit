@@ -369,7 +369,6 @@ const handleUpload = async (payload: {
   files: File[];
 }): Promise<void> => {
   
-  debugger;
   if (!props.hotelId || submitting.value || replacingId.value !== null) return;
 
   submitting.value = true;

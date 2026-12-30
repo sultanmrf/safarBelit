@@ -60,6 +60,10 @@
               v-else-if="item.value === 'policies'"
               :hotel-id="formData.id"
             />
+            <FaqTab
+              v-else-if="item.value === 'faqs'"
+              :hotel-id="formData.id"
+            />
             <AmenitiesTab
               v-else-if="item.value === 'amenities'"
               :form-data="formData"
@@ -98,6 +102,7 @@ import AmenitiesTab from "~/components/dashboard/hotel/tabs/AmenitiesTab.vue";
 import MediaTab from "~/components/dashboard/hotel/tabs/MediaTab.vue";
 import HotelRoomsTab from "~/components/dashboard/hotel/tabs/HotelRoomsTab.vue";
 import Policies from "./tabs/Policies.vue";
+import FaqTab from "./tabs/Faq.vue";
 
 const props = defineProps<{
   adminHotel?: AdminHotel | null;
@@ -112,7 +117,14 @@ const toast = useToast();
 
 const route = useRoute();
 
-const allowedTabs = ["info", "gallery", "rooms", "policies", "amenities"] as const;
+const allowedTabs = [
+  "info",
+  "gallery",
+  "rooms",
+  "policies",
+  "faqs",
+  "amenities",
+] as const;
 const initialTab = route.query.tab;
 const activeTab = ref(
   typeof initialTab === "string" &&
@@ -141,6 +153,11 @@ const tabs: TabsItem[] = [
     value: "policies",
     label: "قوانین",
     icon: "i-heroicons-document-text",
+  },
+  {
+    value: "faqs",
+    label: "سؤالات متداول",
+    icon: "i-heroicons-question-mark-circle",
   },
   {
     value: "amenities",
