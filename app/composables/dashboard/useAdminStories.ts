@@ -36,6 +36,7 @@ function useStoryCollection<T extends { id: number }, P>(
     error: Ref<unknown>;
   },
   enabled = true,
+  loadList = true,
 ) {
   const items = shallowRef<T[]>([]);
   const meta = ref<PaginationMeta | null>(null);
@@ -52,7 +53,7 @@ function useStoryCollection<T extends { id: number }, P>(
     deletingId.value !== null || loadingId.value !== null);
 
   const fetchItems = async () => {
-    if (!enabled || loading.value) return;
+    if (!enabled || !loadList || loading.value) return;
     loading.value = true;
     listError.value = null;
     try {
@@ -142,7 +143,7 @@ function useStoryCollection<T extends { id: number }, P>(
     await fetchItems();
   };
 
-  onMounted(fetchItems);
+  if (loadList) onMounted(fetchItems);
 
   return {
     items, meta, query, loading, busy, listError, mutationError, isSubmitting,
@@ -151,7 +152,7 @@ function useStoryCollection<T extends { id: number }, P>(
   };
 }
 
-export const useAdminStoryGroups = () => {
+export const useAdminStoryGroups = (loadList = true) => {
   const repository = useStoryGroupsRepository();
   return useStoryCollection<AdminStoryGroup, AdminStoryGroupPayload>({
     list: repository.list,
@@ -162,10 +163,10 @@ export const useAdminStoryGroups = () => {
     upload: repository.uploadCover,
     remove: repository.deleteCover,
     error: repository.error,
-  });
+  }, true, loadList);
 };
 
-export const useAdminStoryItems = (groupId: number) => {
+export const useAdminStoryItems = (groupId: number, loadList = true) => {
   const repository = useStoryGroupsRepository();
   return useStoryCollection<AdminStoryItem, AdminStoryItemPayload>({
     list: (query) => repository.listItems(groupId, query),
@@ -176,5 +177,5 @@ export const useAdminStoryItems = (groupId: number) => {
     upload: (id, file) => repository.uploadItemMedia(groupId, id, file),
     remove: (id) => repository.deleteItemMedia(groupId, id),
     error: repository.error,
-  }, Number.isSafeInteger(groupId) && groupId > 0);
+  }, Number.isSafeInteger(groupId) && groupId > 0, loadList);
 };

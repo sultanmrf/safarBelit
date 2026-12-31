@@ -106,6 +106,7 @@ const props = withDefaults(
     loading?: boolean;
     maxSizeBytes?: number;
     allowedMimeTypes?: string[];
+    allowedExtensions?: string[];
     previewHeightClass?: string;
     uploadFile: (file: File) => Promise<string | null>;
     removeFile: () => Promise<boolean>;
@@ -135,7 +136,7 @@ const showLoadingOverlay = computed(
 );
 
 const acceptAttribute = computed(() =>
-  props.allowedMimeTypes.join(","),
+  [...props.allowedMimeTypes, ...(props.allowedExtensions ?? [])].join(","),
 );
 
 const maxSizeLabel = computed(() => {
@@ -152,7 +153,7 @@ const maxSizeLabel = computed(() => {
 const formatHint = computed(() => {
   const types = props.allowedMimeTypes;
   const labels: string[] = [];
-  if (types.includes("video/mp4")) labels.push("MP4");
+  if (types.includes("video/mp4") || types.includes("application/mp4")) labels.push("MP4");
   if (types.includes("video/webm")) labels.push("WebM");
   if (types.includes("video/ogg")) labels.push("OGG");
   return labels.length ? labels.join("، ") : "ویدیو";
@@ -174,7 +175,16 @@ const onDragLeave = (): void => {
 };
 
 const validateFile = (file: File): boolean => {
-  if (!props.allowedMimeTypes.includes(file.type)) {
+  const extensionAllowed = props.allowedExtensions?.some((extension) =>
+    file.name.toLowerCase().endsWith(extension),
+  );
+  const mimeAllowed = props.allowedMimeTypes.includes(file.type.toLowerCase());
+  const unknownMime = !file.type || file.type.toLowerCase() === "application/octet-stream";
+
+  if (
+    (props.allowedExtensions && !extensionAllowed) ||
+    (!mimeAllowed && !(extensionAllowed && unknownMime))
+  ) {
     error.value = `فرمت فایل باید ${formatHint.value} باشد`;
     return false;
   }
@@ -189,7 +199,7 @@ const validateFile = (file: File): boolean => {
 };
 
 const processFile = async (file: File): Promise<void> => {
-  if (!validateFile(file)) return;
+  if (props.disabled || showLoadingOverlay.value || !validateFile(file)) return;
 
   isUploading.value = true;
   try {
