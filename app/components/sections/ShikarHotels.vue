@@ -10,29 +10,31 @@
           قیمت منصفانه نسبت به کیفیت و امکانات
         </p>
       </div>
-
       <UButton to="/hotels" label="مشاهده همه" color="neutral" variant="outline" class="text-md" />
     </div>
 
     <div class="section-shikar-hotels__body">
-      <SwiperBaseSlider :items="hotels" :classSwiperSlide="['!w-auto']" :breakpoints="{
-        0: { slidesPerView: 'auto', spaceBetween: 12 },
-      }">
-        <template #default="{ item }">
-          <CardsHotelCard :title="item.title" :src="item.thumbnail" :link="'/hotels/' + item.city + '/' + item.slug"
-            :address="item.location?.address" :price="item.price" :rate="item.rating" :reviews="item.reviewCount"
-            :stars="item.stars" class="my-3" />
-        </template>
-      </SwiperBaseSlider>
+    <div v-if="loading && !hotels.length" class="flex gap-3 overflow-hidden" role="status" aria-label="در حال بارگذاری هتل‌ها">
+      <SkeletonHotelCardSkeleton v-for="index in 4" :key="index" class="w-[279px] shrink-0" />
+    </div>
+    <p v-else-if="failed" role="alert" class="text-sm text-muted">دریافت هتل‌ها ناموفق بود.</p>
+    <p v-else-if="!hotels.length" class="text-sm text-muted">هتلی برای نمایش وجود ندارد.</p>
+    <SwiperBaseSlider :timer="false" v-else :items="hotels" :classSwiperSlide="['!w-auto']" :spaceBetween="12">
+      <template #default="{ item }">
+        <HotelCard :title="item.name" :src="item.featured_image?.url ?? ''"
+          :link="`/hotels/${encodeURIComponent(item.city.slug)}/${encodeURIComponent(item.slug)}`"
+          :address="item.address ?? ''"
+          :price="item.display_price === null ? '—' : new Intl.NumberFormat('fa-IR').format(item.display_price)"
+          :rate="item.average_rating ?? 0" :reviews="item.reviews_count" :stars="item.star_rating ?? 0" />
+      </template>
+    </SwiperBaseSlider>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import type { HotelListItem } from "~~/types/hotel/public";
+import HotelCard from "../cards/HotelCard.vue";
 
-const { hotels, fetchInitialHotels } = useHotels();
-
-await fetchInitialHotels();
-
-
+defineProps<{ hotels: HotelListItem[]; loading: boolean; failed: boolean }>();
 </script>

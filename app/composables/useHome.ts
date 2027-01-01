@@ -1,36 +1,34 @@
-import { useHomeStore } from "~~/stores/home";
 import { useHomeRepository } from "~~/repositories/home.repository";
 
 export const useHome = () => {
-  const store = useHomeStore();
   const repo = useHomeRepository();
 
-  const fetchHomeData = async () => {
-    try {
-      const { data: cities } = await useAsyncData(
-        "home-cities",
-        () => repo.getCities(),
-        {
-          server: true,
-          lazy: false,
-        },
-      );
+  const { data, status, error: asyncError, refresh } = useAsyncData(
+    "homepage",
+    async () => {
+      const response = await repo.getHomepage();
+      return {
+        content: response ? {
+          banners: response.data.banners,
+          featured_cities: response.data.featured_cities,
+          featured_hotels: response.data.featured_hotels,
+        } : null,
+        failed: response === null,
+      };
+    },
+    { server: true, lazy: false },
+  );
 
-      if (cities.value) {
-        store.setCities(cities.value);
-      } // store.setBlog(cities);
-      // store.setCities(cities);
-      // store.setTours(tours);
-      // store.setHotels(hotels);
-    } catch (error) {
-      console.error("خطای سمت سرور", error);
-    }
-  };
+  const banners = computed(() => data.value?.content?.banners ?? []);
+  const cities = computed(() => (data.value?.content?.featured_cities ?? []).map((city) => ({
+    title: city.name,
+    slug: city.slug,
+    thumbnail: city.featured_image?.url ?? "",
+    link: `/hotels/${encodeURIComponent(city.slug)}`,
+  })));
+  const hotels = computed(() => data.value?.content?.featured_hotels ?? []);
+  const loading = computed(() => status.value === "pending");
+  const error = computed(() => asyncError.value ?? (data.value?.failed ? "خطا در دریافت اطلاعات صفحه اصلی" : null));
 
-  return {
-    tours: computed(() => store.popularTours),
-    hotels: computed(() => store.popularHotels),
-    cities: computed(() => store.cities),
-    fetchHomeData,
-  };
+  return { banners, cities, hotels, loading, error, refresh };
 };

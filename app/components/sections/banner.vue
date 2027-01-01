@@ -1,92 +1,30 @@
 <template>
-
-  <section class="w-full flex mx-auto flex-col gap-3 mb-8" dir="rtl">
-    <div class="section-banner__top-row grid grid-cols-1 lg:grid-cols-[1fr_0.25fr]  gap-3">
-      <div class="section-banner__main relative rounded-2xl overflow-hidden h-auto lg:h-100">
+  <section v-if="loading || banners?.length" class="mx-auto mb-8 flex w-full flex-col gap-3" dir="rtl">
+    <USkeleton v-if="loading && !banners.length" class="h-44 w-full rounded-3xl" />
+    <div v-else class="section-banner__top-row w-full min-w-0 gap-3">
+      <div class="section-banner__main relative w-full min-w-0 overflow-hidden rounded-2xl">
         <SwiperBaseSlider :items="banners" :pagination="{ clickable: true }" :autoplay="{
           delay: 2500,
           disableOnInteraction: false,
         }" :timer="false" :breakpoints="{
-        0: { slidesPerView: 1, spaceBetween: 12 },
-        768: { slidesPerView: 1, spaceBetween: 12 },
-      }">
+          0: { slidesPerView: 1, spaceBetween: 20 },
+          768: { slidesPerView: 2, spaceBetween: 20 },
+        }" class-swiper="h-[17.7rem]" >
           <template #default="{ item }">
-            <ULink to="/hotels/">
-              <NuxtImg :src="item.image" :alt="item.alt || 'بنر تبلیغاتی'" height="170" preload loading="eager"
-                fetchpriority="high" decoding="async" class="w-full h-full max-h-100 object-cover rounded-3xl" />
+            <ULink :to="item.link_url || undefined" class="block h-full w-full">
+              <NuxtImg v-if="item.image" :src="item.image.url" :alt="item.image.name"
+                height="170" loading="eager" decoding="async"
+                class="h-full w-full max-h-100 rounded-3xl object-cover" />
             </ULink>
           </template>
         </SwiperBaseSlider>
       </div>
-
-      <div class="section-banner__secondary relative rounded-2xl hidden lg:block overflow-hidden min-h-[200px]">
-        <video ref="videoRef" autoplay loop muted playsinline preload="none"
-          poster="/images/banners/site-main-banner.webp"
-          class="section-banner__secondary-image absolute inset-0 w-full h-full object-cover">
-          <source src="/images/banners/banner-tablig.webm" type="video/webm">
-        </video>
-
-      </div>
-    </div>
-
-    <div class="section-banner__bottom relative rounded-2xl hidden lg:block overflow-hidden min-h-[200px]">
-      <NuxtLink to="https://www.instagram.com/safarbelit">
-        <NuxtImg src="/images/banners/site-down-banner.webp" alt="بنر پایین" loading="lazy" decoding="async"
-          class="section-banner__bottom-image absolute inset-0 w-full h-full object-cover" />
-      </NuxtLink>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-const videoRef = ref<HTMLVideoElement | null>(null);
+import type { HomepageBanner } from "~~/types/homepage";
 
-useHead({
-  link: [
-    {
-      rel: "preload",
-      as: "image",
-      href: "/images/banners/site-main-banner.webp",
-      fetchpriority: "high",
-    },
-  ],
-});
-
-useIntersectionObserver(
-  videoRef,
-  ([entry]) => {
-    if (entry.isIntersecting) {
-      videoRef.value?.play();
-    } else {
-      videoRef.value?.pause();
-    }
-  },
-  { threshold: 0.15 },
-);
-
-let banners = [
-  {
-    image: "/images/banners/site-main-banner.webp",
-    alt: "-",
-    title: "ali",
-    description: "ali dd d",
-  },
-  {
-    image: "/images/banners/site-main-banner2.webp",
-    alt: "-",
-    title: "ali",
-    description: "ali dd d",
-  },
-];
+defineProps<{ banners: HomepageBanner[]; loading: boolean }>();
 </script>
-
-<style scoped>
-.base-slider :deep(.swiper-pagination-bullet) {
-  background: #ffffffa9;
-  opacity: 1;
-}
-
-.base-slider :deep(.swiper-pagination-bullet-active) {
-  background: #fff !important;
-}
-</style>

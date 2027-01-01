@@ -23,13 +23,13 @@
           : 'transform 0.4s cubic-bezier(0.17, 0.67, 0.83, 0.67)',
       }" @mousedown="startMouseDrag" @touchstart="startTouchDrag">
       <div class="h-full max-w-7xl mx-auto px-4 overflow-hidden pt-15 pb-[120px] lg:pb-0" ref="contentRef">
-        <SectionsBanner />
+        <SectionsBanner :banners="banners" :loading="homeLoading" />
 
         <!-- <SectionsSelectionBasedOnPrice /> -->
 
-        <SectionsPopularCities />
+        <SectionsPopularCities :cities="cities" :loading="homeLoading" :failed="!!homeError" />
 
-        <SectionsShikarHotels />
+        <SectionsShikarHotels :hotels="hotels" :loading="homeLoading" :failed="!!homeError" />
 
         <!-- <SectionsPopularTours /> -->
 
@@ -45,7 +45,6 @@
 
         <SectionsBannerFooter />
 
-
         <!-- <SectionsLanding /> -->
 
         <LayoutFooter />
@@ -54,13 +53,13 @@
 
 
     <div v-if="!isMobile" class="main-content overflow-y-auto overflow-x-hidden px-12">
-      <SectionsBanner />
+      <SectionsBanner :banners="banners" :loading="homeLoading" />
 
       <!-- <SectionsSelectionBasedOnPrice /> -->
 
-      <SectionsPopularCities />
+      <SectionsPopularCities :cities="cities" :loading="homeLoading" :failed="!!homeError" />
 
-      <SectionsShikarHotels />
+      <SectionsShikarHotels :hotels="hotels" :loading="homeLoading" :failed="!!homeError" />
 
       <!-- <SectionsPopularTours /> -->
 
@@ -86,9 +85,11 @@
 import Hero from "~/components/sections/Hero.vue";
 import { useHomeSeo } from "~/composables/seo/useHomeSeo";
 
+
 definePageMeta({
   layout: false,
 });
+
 
 const {
   panelTranslateY,
@@ -111,6 +112,8 @@ let content = {
   descrition:
     "سفر همیشه با خودش یک «حال خوش» داره، با لبریز از انرژی هستی و دل به جاده می‌زنی یا سفر می‌کنی تا این «حال خوش» را در جایی دورتر و زیر آسمانی آبی‌تر پیدا کنی. اگر اینجایی، یعنی به دنبال همین «حال خوش سفر» آمده‌ای! اینجا دستت برای اجاره ویلا در هر جای ایران، از شمال تا جنوب، از شرق تا غرب ایران زیبا و با هر امکاناتی باز است؛ به فکر اجاره ویلا در شمال برای خوشگذرانی لب دریا هستی؟ یک کلبه جنگلی دنج یا ویلا استخردار برای سفر با دوستان می‌خواهی؟…",
 };
+
+const { banners, cities, hotels, loading: homeLoading, error: homeError } = useHome();
 
 const { setupSeo } = useHomeSeo();
 setupSeo();

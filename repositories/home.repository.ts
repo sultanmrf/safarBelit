@@ -1,11 +1,10 @@
-export const useHomeRepository = () => {
-  const {get} = useHttp();
+import type { HomepageResponse } from "~~/types/homepage";
 
-  return {
-    getCities: () => get("/cities"),
-    // getPopularTours: () => api.get("/tours/popular"),
-    // getPopularHotels: () => api.get("/hotels/popular"),
-    // getVillaCategories: () => api.get("/villa/categories"),
-    // getBlog: () => api.get("/villa/categories"),
-  };
+export const useHomeRepository = () => {
+  const { get } = useHttp();
+
+  const getHomepage = () =>
+    get<HomepageResponse>("/homepage", { showLoading: false });
+
+  return { getHomepage };
 };
